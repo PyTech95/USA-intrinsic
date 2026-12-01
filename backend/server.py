@@ -43,6 +43,7 @@ from scripts.seed_manufacturing_case_study import UPDATE as MANUFACTURING_CASE_S
 from scripts.seed_legal_case_study import UPDATE as LEGAL_CASE_STUDY
 from content_updates import apply_content_updates
 import docx_import
+from inquiry_guard import InquiryGuard
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -143,6 +144,9 @@ async def get_current_admin(authorization: str = Header(None)) -> dict:
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
+# Spam protection for the public forms (inquiry_guard.py): the form token and the held-as-spam routes.
+inquiry_guard = InquiryGuard(db, JWT_SECRET)
+app.include_router(inquiry_guard.create_router(get_current_admin, notify=lambda doc: send_inquiry_notification(doc)))
 
 class LoginInput(BaseModel):
     email: str
@@ -160,6 +164,8 @@ class InquiryInput(BaseModel):
     message: str = ""
     type: str = "contact"
     details: dict = {}
+    form_token: str = ""       # issued by /api/inquiries/form-token (inquiry_guard.py)
+    subject_line: str = ""    # hidden trap field; real visitors leave it empty
 
 @api_router.get("/")
 async def root():
@@ -346,7 +352,7 @@ async def send_test_email(body: TestEmailInput, admin: dict = Depends(get_curren
 
 # ---- Inquiries (public contact form) ----
 @api_router.post("/inquiries")
-async def create_inquiry(body: InquiryInput, background_tasks: BackgroundTasks):
+async def create_inquiry(body: InquiryInput, background_tasks: BackgroundTasks, request: Request):
     if not body.name.strip() or not body.email.strip():
         raise HTTPException(status_code=400, detail="Name and email are required")
     doc = {
@@ -361,6 +367,13 @@ async def create_inquiry(body: InquiryInput, background_tasks: BackgroundTasks):
         "status": "new",
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
+    verdict = await inquiry_guard.screen(request, doc, body.form_token, body.subject_line)
+    if verdict.duplicate_of:                      # the same submission is already here
+        return {"success": True, "id": verdict.duplicate_of}
+    doc["content_hash"] = verdict.content_hash
+    if verdict.spam:                              # held for review; no email, and the form still says "sent"
+        await inquiry_guard.hold(doc, verdict)
+        return {"success": True, "id": doc["id"], "review": True}
     await db.inquiries.insert_one(dict(doc))
     doc.pop("_id", None)
     background_tasks.add_task(
@@ -372,13 +385,16 @@ async def create_inquiry(body: InquiryInput, background_tasks: BackgroundTasks):
     return {"success": True, "id": doc["id"]}
 
 @api_router.get("/inquiries")
-async def list_inquiries(kind: Literal['inquiries', 'applications'] | None = None, admin: dict = Depends(get_current_admin)):
+async def list_inquiries(kind: Literal['inquiries', 'applications'] | None = None, spam: bool = False, admin: dict = Depends(get_current_admin)):
+    if spam:
+        return await inquiry_guard.list_held(kind)
     query = {'type': 'application'} if kind == 'applications' else {'type': {'$ne': 'application'}} if kind == 'inquiries' else {}
     return await db.inquiries.find(query, {"_id": 0}).sort("created_at", -1).to_list(1000)
 
 @api_router.delete("/inquiries/{item_id}")
 async def delete_inquiry(item_id: str, admin: dict = Depends(get_current_admin)):
     await db.inquiries.delete_one({"id": item_id})
+    await inquiry_guard.delete_held(item_id)
     return {"deleted": True}
 
 # ---- Job applications (public; optional resume upload) ----
@@ -393,10 +409,14 @@ async def create_application(
     role: str = Form(""),
     cover_letter: str = Form(""),
     resume: UploadFile = File(None),
+    form_token: str = Form(""),
+    subject_line: str = Form(""),
+    request: Request = None,
 ):
     if not name.strip() or not email.strip():
         raise HTTPException(status_code=400, detail="Name and email are required")
     resume_path = ""
+    upload = None
     if resume is not None and resume.filename:
         ext = (resume.filename.rsplit(".", 1)[-1] if "." in resume.filename else "").lower()
         if ext not in RESUME_MIME:
@@ -404,22 +424,33 @@ async def create_application(
         data = await resume.read()
         if len(data) > 8 * 1024 * 1024:
             raise HTTPException(status_code=400, detail="Resume must be under 8MB")
-        path = f"{APP_NAME}/resumes/{uuid.uuid4()}.{ext}"
-        ctype = resume.content_type or RESUME_MIME[ext]
-        result = put_object(path, data, ctype)
-        resume_path = result["path"]
-        await db.files.insert_one({"id": str(uuid.uuid4()), "storage_path": resume_path,
-                                   "content_type": ctype, "is_deleted": False,
-                                   "created_at": datetime.now(timezone.utc).isoformat()})
+        upload = (f"{APP_NAME}/resumes/{uuid.uuid4()}.{ext}", data, resume.content_type or RESUME_MIME[ext])
     doc = {
         "id": str(uuid.uuid4()),
         "name": name.strip(), "email": email.strip(), "phone": phone.strip(),
         "company": "", "message": cover_letter.strip(),
         "type": "application",
-        "details": {"role": role.strip(), "resume": resume_path},
+        "details": {"role": role.strip(), "resume": ""},
         "status": "new",
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
+    # Screened before the file is stored, so a repeat or a flood leaves nothing behind.
+    verdict = await inquiry_guard.screen(request, doc, form_token, subject_line,
+                                         extra=f"{resume.filename}:{len(upload[1])}" if upload else "")
+    if verdict.duplicate_of:
+        return {"success": True, "id": verdict.duplicate_of}
+    if upload:
+        path, data, ctype = upload
+        result = put_object(path, data, ctype)
+        resume_path = result["path"]
+        await db.files.insert_one({"id": str(uuid.uuid4()), "storage_path": resume_path,
+                                   "content_type": ctype, "is_deleted": False,
+                                   "created_at": datetime.now(timezone.utc).isoformat()})
+        doc["details"]["resume"] = resume_path
+    doc["content_hash"] = verdict.content_hash
+    if verdict.spam:                              # kept with its file, so a wrongly held application loses nothing
+        await inquiry_guard.hold(doc, verdict)
+        return {"success": True, "id": doc["id"], "review": True}
     await db.inquiries.insert_one(dict(doc))
     return {"success": True, "id": doc["id"]}
 
@@ -431,9 +462,11 @@ class BriefLeadInput(BaseModel):
     company: str
     phone: str = ""
     message: str
+    form_token: str = ""
+    subject_line: str = ""
 
 @api_router.post("/brief-download")
-async def brief_download(body: BriefLeadInput, background_tasks: BackgroundTasks):
+async def brief_download(body: BriefLeadInput, background_tasks: BackgroundTasks, request: Request):
     if not all(value.strip() for value in (body.name, body.company, body.message)):
         raise HTTPException(status_code=400, detail="Name, company, email, and message are required")
     brief = await db.service_briefs.find_one({"id": body.brief_id}, {"_id": 0})
@@ -453,10 +486,18 @@ async def brief_download(body: BriefLeadInput, background_tasks: BackgroundTasks
         "status": "new",
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
+    download = {"success": True, "file": brief["file"], "title": brief.get("title", "")}
+    verdict = await inquiry_guard.screen(request, doc, body.form_token, body.subject_line)
+    if verdict.duplicate_of:
+        return download
+    doc["content_hash"] = verdict.content_hash
+    if verdict.spam:
+        await inquiry_guard.hold(doc, verdict)
+        return {**download, "review": True}
     await db.inquiries.insert_one(dict(doc))
     doc.pop("_id", None)
     background_tasks.add_task(send_inquiry_notification, dict(doc))
-    return {"success": True, "file": brief["file"], "title": brief.get("title", "")}
+    return download
 
 # ---- Generic content CRUD ----
 COLLECTIONS = {"blogs": db.blogs, "testimonials": db.testimonials, "case-studies": db.case_studies,
@@ -1536,6 +1577,7 @@ async def seed():
 
 @app.on_event("startup")
 async def on_startup():
+    await inquiry_guard.initialize()
     await db.users.create_index("email", unique=True)
     await db.typography_presets.create_index('name_key', unique=True)
     await initialize_analytics(db)

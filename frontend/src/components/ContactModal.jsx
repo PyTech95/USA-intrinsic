@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { X, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { api, errMsg } from "../lib/api";
+import { FormGuard } from "./FormGuard";
 
 const EMPTY = { name: "", email: "", company: "", phone: "", message: "" };
 
@@ -33,8 +34,8 @@ const ContactModal = ({ open, onClose }) => {
     if (!form.name.trim() || !form.email.trim()) { setError("Please enter your name and email."); return; }
     setLoading(true);
     try {
-      await api.post("/inquiries", form);
-      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "generate_lead", form_id: "contact" });
+      const { data: sent } = await api.post("/inquiries", form);
+      window.dataLayer = window.dataLayer || []; if (!sent?.review) window.dataLayer.push({ event: "generate_lead", form_id: "contact" });
       setDone(true);
     } catch (err) { setError(errMsg(err)); }
     finally { setLoading(false); }
@@ -109,6 +110,7 @@ const ContactModal = ({ open, onClose }) => {
                   <span>{loading ? "Sending..." : "Let's Connect"}</span>
                   {!loading && <span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span>}
                 </button>
+                <FormGuard />
               </form>
             </>
           )}

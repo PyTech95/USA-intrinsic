@@ -1,4 +1,5 @@
 import axios from "axios";
+import { attachFormGuard } from "./formGuard";
 
 export const BACKEND = process.env.REACT_APP_BACKEND_URL;
 export const API = `${BACKEND}/api`;
@@ -15,6 +16,10 @@ api.interceptors.request.use((c) => {
   if (t) c.headers.Authorization = `Bearer ${t}`;
   return c;
 });
+
+// Invisible spam protection for the public forms; the job application form posts with the default instance.
+attachFormGuard(api);
+attachFormGuard(axios);
 
 export const errMsg = (e) => {
   const d = e?.response?.data?.detail;
