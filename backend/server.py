@@ -33,6 +33,7 @@ import base64
 from bson import ObjectId, json_util
 from pymongo.errors import DuplicateKeyError
 from analytics import create_analytics_router, initialize_analytics
+from visitors import VisitorIdentification
 from custom_css import CustomCssInput, CustomCssPublic, CustomCssDocument, validate_custom_css
 from migration import create_migration_router
 from email_service import notify_inquiry, INQUIRY_NOTIFY_EMAIL
@@ -1193,7 +1194,9 @@ async def modes_stats(admin: dict = Depends(get_current_admin)):
     }
 
 app.include_router(api_router)
-app.include_router(create_analytics_router(db, get_current_admin))
+visitor_identification = VisitorIdentification(db)
+app.include_router(create_analytics_router(db, get_current_admin, visitor_identification))
+app.include_router(visitor_identification.create_router(get_current_admin))
 app.include_router(create_migration_router(db, get_current_admin, put_object, get_object))
 
 @app.middleware("http")
@@ -1539,6 +1542,7 @@ async def on_startup():
     await db.users.create_index("email", unique=True)
     await db.typography_presets.create_index('name_key', unique=True)
     await initialize_analytics(db)
+    await visitor_identification.initialize()
     await seed()
     try:
         await apply_content_updates(db)

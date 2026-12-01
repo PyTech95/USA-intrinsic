@@ -1,10 +1,11 @@
 """First-party, anonymous website analytics and admin overview."""
 import asyncio
+import re
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
 from pydantic import BaseModel, Field, field_validator
 from pymongo.errors import DuplicateKeyError
 from typography import BaseDocument
@@ -14,6 +15,18 @@ class PageViewInput(BaseModel):
     event_id: UUID
     visitor_id: UUID
     path: str = Field(min_length=1, max_length=300)
+    # Sent with the first page of a visit and used only by visitor identification (visitors.py):
+    # the host name of the referring site (never its full address) and the utm_source tag.
+    referrer: str = ''
+    utm_source: str = ''
+
+    @field_validator('referrer', 'utm_source', mode='before')
+    @classmethod
+    def short_token(cls, value, info):
+        text = str(value or '').strip()
+        pattern = r'[a-z0-9.-]{1,100}' if info.field_name == 'referrer' else r'[A-Za-z0-9._-]{1,60}'
+        text = text.lower() if info.field_name == 'referrer' else text
+        return text if re.fullmatch(pattern, text) else ''      # anything unexpected is dropped, not rejected
 
     @field_validator('path')
     @classmethod
@@ -55,12 +68,12 @@ async def initialize_analytics(db):
     await db.settings.update_one({'key': 'analytics'}, {'$setOnInsert': state.to_mongo()}, upsert=True)
 
 
-def create_analytics_router(db, admin_dependency):
+def create_analytics_router(db, admin_dependency, visitors=None):
     router = APIRouter(prefix='/api/analytics', tags=['analytics'])
 
     @router.post('/pageview', status_code=202)
-    async def pageview(body: PageViewInput, request: Request):
-        # Respect browser privacy preferences; no IP, user-agent, or referrer is stored.
+    async def pageview(body: PageViewInput, request: Request, background: BackgroundTasks):
+        # Respect browser privacy preferences; no IP, user-agent, or referrer is stored in page_views.
         if request.headers.get('dnt') == '1' or request.headers.get('sec-gpc') == '1':
             return {'tracked': False}
         doc = PageViewDocument(event_id=str(body.event_id), visitor_id=str(body.visitor_id), path=body.path)
@@ -68,6 +81,10 @@ def create_analytics_router(db, admin_dependency):
             await db.page_views.insert_one(doc.to_mongo())
         except DuplicateKeyError:
             return {'tracked': False}
+        if visitors is not None:
+            # Company-level identification (off unless an administrator switched it on); runs after
+            # the response so the page-view beacon is never slowed down. See visitors.py.
+            background.add_task(visitors.record, visitors.capture(request, body))
         return {'tracked': True}
 
     @router.get('/overview')

@@ -5,16 +5,20 @@ import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
 
 const UPDATED = "June 1, 2026";
+// The privacy policy changed with the organization lookup paragraph (Cookies & Analytics).
+// Set this to the day that change goes live.
+const PRIVACY_UPDATED = "December 1, 2026";
 
 const PRIVACY = {
   title: "Privacy Policy",
+  updated: PRIVACY_UPDATED,
   intro: "Intrinsic respects your privacy. This policy explains what information we collect through our website and services, how we use it, and the choices you have.",
   sections: [
     { h: "Information We Collect", p: ["Contact details you provide through forms (name, email address, phone number, company, and message content).", "Information submitted through the Security Risk Assessment and career application forms, including uploaded documents.", "Technical and usage data such as pages visited, referring URL, browser type, device type, and approximate location, collected through first‑party analytics."] },
     { h: "How We Use Information", p: ["To respond to enquiries, schedule consultations, and deliver requested assessments or reports.", "To evaluate job applications.", "To understand how our website is used so we can improve content, performance, and security.", "To meet legal, regulatory, and contractual obligations."] },
     { h: "Sharing of Information", p: ["We do not sell personal information. We share it only with service providers that help us operate the website and deliver services (for example hosting, email delivery, and analytics), and only to the extent required. These providers are bound by confidentiality obligations.", "We may disclose information where required by law or to protect the rights, property, or safety of Intrinsic, our clients, or others."] },
     { h: "Data Retention & Security", p: ["Information is retained only as long as necessary for the purpose it was collected or as required by law. We apply administrative, technical, and physical safeguards appropriate to the sensitivity of the information, including encryption in transit, access controls, and monitoring."] },
-    { h: "Cookies & Analytics", p: ["Our website uses essential cookies for functionality and first‑party analytics to measure page views and visitor trends. You can control cookies through your browser settings."] },
+    { h: "Cookies & Analytics", p: ["Our website uses essential cookies for functionality and first‑party analytics to measure page views and visitor trends. You can control cookies through your browser settings.", "To understand which organizations are interested in our services, we may look up the network address (IP address) of a visit with a network data provider (IPinfo) to learn which organization or internet service provider operates that network, and its country. The result is kept with the visit record for up to 90 days. The IP address itself is not saved with it, and we do not use this to identify individual people. Visits from browsers that send a Do Not Track or Global Privacy Control signal are not included."] },
     { h: "Your Rights", p: ["Depending on your jurisdiction, you may have the right to access, correct, or delete your personal information, or to object to certain processing. To make a request, contact us using the details below."] },
     { h: "Contact", p: ["Questions about this policy or your information can be sent through our contact page. We aim to respond within five business days."] },
   ],
@@ -46,7 +50,7 @@ const LegalPage = ({ kind }) => {
             <p className="cyber-eyebrow text-royal inline-flex items-center gap-4 animate-fade-up"><span className="inline-block w-8 h-[2px] bg-[#f2a91c]" />Legal</p>
             <h1 className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>{d.title}</h1>
             <p className="text-[#2e3745] text-[16px] leading-[1.7] mt-6 animate-fade-up" style={{ animationDelay: "200ms" }}>{d.intro}</p>
-            <p className="text-[#4b5766] text-[13px] mt-5 animate-fade-up" style={{ animationDelay: "280ms" }} data-testid="legal-updated">Last updated: {UPDATED}</p>
+            <p className="text-[#4b5766] text-[13px] mt-5 animate-fade-up" style={{ animationDelay: "280ms" }} data-testid="legal-updated">Last updated: {d.updated || UPDATED}</p>
           </div>
         </section>
         <section className="bg-white py-12 lg:py-16" data-testid="legal-body">

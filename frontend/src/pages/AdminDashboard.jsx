@@ -6,6 +6,7 @@ import { AdminOverview } from "../components/admin/AdminOverview";
 import TypographySettings from "../components/editor/TypographySettings";
 import CustomCssPanel from "../components/admin/CustomCssPanel";
 import MigrationPanel from "../components/admin/MigrationPanel";
+import AdminVisitors from "../components/admin/AdminVisitors";
 import { api, getToken, clearToken, errMsg, imgUrl } from "../lib/api";
 import { FeedbackView } from "./FeedbackView";
 import { ModesView } from "./ModesView";
@@ -566,7 +567,7 @@ const AdminDashboard = () => {
   return (
     <>
       <AdminLayout tab={tab} onSelect={setTab} onPassword={() => setShowPwd(true)} onLogout={logout}>
-        {tab === 'overview' ? <AdminOverview onSelect={setTab} /> : tab === 'custom-css' ? <CustomCssPanel /> : tab === 'migration' ? <MigrationPanel /> : tab === "typography" ? <div className="bg-white border border-powder rounded-lg p-4 sm:p-7"><TypographySettings /></div> : tab === "site" ? <SiteEditor /> : tab === "inquiries" || tab === 'applications' ? <InquiriesView key={tab} applications={tab === 'applications'} selectedId={params.get('submission')} /> : tab === "feedback" ? <FeedbackView /> : tab === "email" ? <EmailSettings /> : tab === "seo" ? <SeoManager /> : tab === "modes" ? <ModesView /> : <CollectionEditor name={tab} key={tab} />}
+        {tab === 'overview' ? <AdminOverview onSelect={setTab} /> : tab === 'visitors' ? <AdminVisitors /> : tab === 'custom-css' ? <CustomCssPanel /> : tab === 'migration' ? <MigrationPanel /> : tab === "typography" ? <div className="bg-white border border-powder rounded-lg p-4 sm:p-7"><TypographySettings /></div> : tab === "site" ? <SiteEditor /> : tab === "inquiries" || tab === 'applications' ? <InquiriesView key={tab} applications={tab === 'applications'} selectedId={params.get('submission')} /> : tab === "feedback" ? <FeedbackView /> : tab === "email" ? <EmailSettings /> : tab === "seo" ? <SeoManager /> : tab === "modes" ? <ModesView /> : <CollectionEditor name={tab} key={tab} />}
       </AdminLayout>
       {showPwd && <ChangePasswordModal onClose={() => setShowPwd(false)} />}
     </>
