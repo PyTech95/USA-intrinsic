@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LayoutDashboard, Inbox, FileUser, FileText, FileDown, Quote, BriefcaseBusiness, Briefcase, Layers, Type, MessageSquare, Mail, Globe, SlidersHorizontal, LogOut, KeyRound, Menu, ArrowUpRight, MousePointer2, ShieldCheck, Search, X, Code2, DatabaseBackup } from 'lucide-react';
+import { LayoutDashboard, Inbox, FileUser, Building2, FileText, FileDown, Quote, BriefcaseBusiness, Briefcase, Layers, Type, MessageSquare, Mail, Globe, SlidersHorizontal, LogOut, KeyRound, Menu, ArrowUpRight, MousePointer2, ShieldCheck, Search, X, Code2, DatabaseBackup } from 'lucide-react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Sheet, SheetPortal, SheetOverlay, SheetTitle, SheetDescription, SheetClose } from '../ui/sheet';
 import { Button } from '../ui/button';
@@ -7,7 +7,7 @@ import logoWhite from '../../assets/logo-white.png';
 import './admin.css';
 
 const GROUPS = [
-  { label: 'Workspace', items: [['overview', 'Overview', LayoutDashboard], ['inquiries', 'Inquiries', Inbox], ['applications', 'Job applications', FileUser]] },
+  { label: 'Workspace', items: [['overview', 'Overview', LayoutDashboard], ['inquiries', 'Inquiries', Inbox], ['applications', 'Job applications', FileUser], ['visitors', 'Visitors', Building2]] },
   { label: 'Website content', items: [['blogs', 'Blogs', FileText], ['service-briefs', 'Service briefs', FileDown], ['case-studies', 'Case studies', BriefcaseBusiness], ['testimonials', 'Testimonials', Quote], ['jobs', 'Job listings', Briefcase], ['site', 'Hero & text', Layers]] },
   { label: 'Manage', items: [['typography', 'Typography', Type], ['custom-css', 'Custom CSS', Code2], ['feedback', 'Feedback', MessageSquare], ['email', 'Email settings', Mail], ['seo', 'SEO & GEO', Globe], ['modes', 'Editor & review', SlidersHorizontal], ['migration', 'Export / Import', DatabaseBackup]] },
 ];

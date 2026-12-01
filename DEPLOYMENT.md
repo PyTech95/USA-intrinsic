@@ -84,6 +84,34 @@ NOT production numbers.
   `cd backend && python -m pytest tests/test_docx_import.py tests/test_content_updates.py -n 0` (needs `python-docx`, `mongomock-motor`);
   `cd frontend && yarn test --watchAll=false src/lib/__tests__/richtext.test.js`.
 
+## 8. Release notes — Visitors (company identification) (Dec 2026)
+Adds Admin > Visitors: which organizations visit the website and which pages they view. It names the
+organization or internet provider that owns the visitor's network, never a person. Code: `backend/visitors.py`,
+`frontend/src/components/admin/AdminVisitors.jsx`. **It is off after deploy and stays off until an administrator
+switches it on in Admin > Visitors.**
+
+- No new packages. Rebuild the frontend (Section 1) and restart the backend. Re-run the prerender so the Privacy
+  Policy snapshot carries the new paragraph.
+- Set `IPINFO_TOKEN` in `backend/.env` (a free IPinfo Lite token from https://ipinfo.io/signup is enough) and restart.
+  Without it the admin page shows "Not set up yet" and nothing is looked up. Optional: `VISITOR_RETENTION_DAYS`
+  (default 90; the Privacy Policy says "up to 90 days", so keep the two in step), `IPINFO_ENDPOINT` (default
+  `https://api.ipinfo.io/lite/{ip}`), `VISITOR_IP_HEADER` (only when a CDN is put in front, e.g. `cf-connecting-ip`).
+- The server must be allowed to reach `api.ipinfo.io` over HTTPS (outbound). The browser never calls it, so the
+  Content-Security-Policy does not change.
+- The backend needs the visitor address from nginx. `deploy/nginx-intrinsic.conf` already sends `X-Real-IP` and
+  `X-Forwarded-For` for `/api/`; check the live config has the same two lines. If it does not, Admin > Visitors shows
+  a warning and records nothing.
+- Privacy Policy: `frontend/src/pages/LegalPage.jsx` gains one paragraph under "Cookies & Analytics" and its own
+  "Last updated" date (`PRIVACY_UPDATED`). Set that date to the day this goes live. Do not switch the feature on
+  before the paragraph is live and Intrinsic has approved it.
+- What is stored (`company_visits`, removed automatically after the retention period): network owner name and domain,
+  network type, country, pages viewed, where the visit came from, and the random browser ID already used by
+  `page_views`. The IP address is not stored, and it is not written to the application log by this feature.
+  Browsers sending Do Not Track or Global Privacy Control, signed-in administrators, crawlers and the networks listed
+  under "Networks that are not counted" are skipped.
+- IPinfo Lite requires attribution; the admin page carries "IP address data is powered by IPinfo". Keep it.
+- Unit tests (no server, database or network needed): `cd backend && python -m pytest tests/test_visitors.py -n 0`.
+
 ## Access-dependent items the agent could NOT perform here
 - VPS build/flip, nginx reload, SSL — commands above.
 - Production Lighthouse + live-domain re-checks — Section 4.
