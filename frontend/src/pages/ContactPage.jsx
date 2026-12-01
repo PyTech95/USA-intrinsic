@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
 import { api, errMsg, imgUrl } from "../lib/api";
+import { FormGuard } from "../components/FormGuard";
 
 const Eyebrow = ({ children, color = "#12306e", line = "#f2a91c" }) => (
   <p className="ct-eyebrow" style={{ color }}><span className="ct-eyebrow-line" style={{ background: line }} />{children}</p>
@@ -89,8 +90,8 @@ const ContactForm = ({ briefId }) => {
         const { data } = await api.post("/brief-download", { ...payload, brief_id: briefId });
         setDownload({ url: imgUrl(data.file), title: data.title });
       } else {
-        await api.post("/inquiries", { ...payload, type: "contact" });
-        window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "generate_lead", form_id: "contact" });
+        const { data: sent } = await api.post("/inquiries", { ...payload, type: "contact" });
+        window.dataLayer = window.dataLayer || []; if (!sent?.review) window.dataLayer.push({ event: "generate_lead", form_id: "contact" });
       }
       setDone(true);
     } catch (err) { setError(errMsg(err)); } finally { setLoading(false); }
@@ -127,6 +128,7 @@ const ContactForm = ({ briefId }) => {
           <span>{loading ? "Sending…" : briefId ? "Submit & Get the Brief" : "Send Message"}</span><ArrowRight size={16} strokeWidth={2.2} />
         </button>
       </div>
+      <FormGuard />
     </form>
   );
 };

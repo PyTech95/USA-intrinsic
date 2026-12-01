@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Plus, Trash2, Save, Upload, KeyRound, X, Send, Search, RefreshCw, Inbox, FileUser, FileText, ExternalLink, CheckCircle2 } from "lucide-react";
+import { Plus, Trash2, Save, Upload, KeyRound, X, Send, Search, RefreshCw, Inbox, FileUser, FileText, ExternalLink, CheckCircle2, ShieldAlert, Undo2 } from "lucide-react";
 import { AdminLayout, ADMIN_TABS } from "../components/admin/AdminLayout";
 import { AdminOverview } from "../components/admin/AdminOverview";
 import TypographySettings from "../components/editor/TypographySettings";
@@ -464,19 +464,28 @@ const InquiriesView = ({ applications = false, selectedId }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [search, setSearch] = useState('');
+  // Submissions the spam filter held back (backend/inquiry_guard.py). They are kept apart for 30 days.
+  const [spam, setSpam] = useState(false);
+  const [heldCount, setHeldCount] = useState(0);
   const kind = applications ? 'applications' : 'inquiries';
   const load = useCallback(async () => {
     setLoading(true); setError('');
-    try { const { data } = await api.get('/inquiries', { params: { kind } }); setItems(data); }
+    try {
+      const [inbox, held] = await Promise.all([api.get('/inquiries', { params: { kind } }), api.get('/inquiries', { params: { kind, spam: true } })]);
+      setItems(spam ? held.data : inbox.data); setHeldCount(held.data.length);
+    }
     catch (err) { setError(errMsg(err)); }
     finally { setLoading(false); }
-  }, [kind]);
+  }, [kind, spam]);
+  const move = async (id, action) => {
+    try { await api.post(`/inquiries/${id}/${action}`); await load(); } catch (err) { setError(errMsg(err)); }
+  };
   useEffect(() => { load(); }, [load]);
   useEffect(() => {
     if (!loading && selectedId) document.getElementById(`submission-${selectedId}`)?.scrollIntoView({ block: 'start' });
   }, [loading, selectedId]);
   const remove = async (id) => {
-    if (!window.confirm(`Delete this ${applications ? 'application' : 'inquiry'}? This cannot be undone.`)) return;
+    if (!window.confirm(`Delete this ${spam ? 'held submission' : applications ? 'application' : 'inquiry'}? This cannot be undone.`)) return;
     try { await api.delete(`/inquiries/${id}`); await load(); } catch (err) { setError(errMsg(err)); }
   };
   const filtered = items.filter(item => [item.name, item.email, item.company, item.details?.role].filter(Boolean).join(' ').toLowerCase().includes(search.toLowerCase().trim()));
@@ -486,15 +495,22 @@ const InquiriesView = ({ applications = false, selectedId }) => {
     <p className="text-sm text-slate-500 mb-6">{applications ? 'Meet the people who want to be part of your team.' : 'Contact requests and assessment submissions, all in one place.'}</p>
     <div className="ad-submission-tools">
       <div className="ad-submission-search"><Search size={16} /><input aria-label={`Search ${kind}`} placeholder={applications ? 'Search name, email, or role…' : 'Search name, email, or company…'} value={search} onChange={e => setSearch(e.target.value)} data-testid={`${kind}-search`} /></div>
-      <span className="ad-submission-count" data-testid={`${kind}-count`}>{loading ? 'Loading…' : `${filtered.length} ${kind}${items.length === 1000 ? ' · latest 1,000 records' : ''}`}</span>
+      <span className="ad-submission-count" data-testid={`${kind}-count`}>{loading ? 'Loading…' : `${filtered.length} ${spam ? 'held as spam' : kind}${items.length === 1000 ? ' · latest 1,000 records' : ''}`}</span>
+      <button className="ad-button" onClick={() => setSpam(value => !value)} aria-pressed={spam} data-testid={`${kind}-spam-toggle`}>{spam ? <><Inbox size={14} />Back to inbox</> : <><ShieldAlert size={14} />Spam ({heldCount})</>}</button>
       <button className="ad-button" onClick={load} disabled={loading} data-testid={`${kind}-refresh`}><RefreshCw size={14} />Refresh</button>
     </div>
+    {spam && <p className="text-sm text-slate-500 mb-4" data-testid={`${kind}-spam-note`}>Held by the spam filter. No email was sent for these. They are deleted automatically 30 days after they arrive. If one is real, choose “Not spam” to move it to the inbox.</p>}
     {error && <p className="ad-error mb-4" role="alert" data-testid={`${kind}-error`}>{error}</p>}
-    {loading ? <p className="text-slate-500 text-sm" data-testid={`${kind}-loading`}>Loading submissions…</p> : !filtered.length ? <div className="ad-panel ad-empty" data-testid={`${kind}-empty`}><EmptyIcon size={28} /><strong>{search ? 'No matching submissions' : `No ${kind} yet`}</strong><p>{search ? 'Try another name or email address.' : applications ? 'New candidates will appear here when they apply on your Careers page.' : 'New contact and assessment submissions will appear here.'}</p></div> : <div className="space-y-4">
+    {loading ? <p className="text-slate-500 text-sm" data-testid={`${kind}-loading`}>Loading submissions…</p> : !filtered.length ? <div className="ad-panel ad-empty" data-testid={`${kind}-empty`}><EmptyIcon size={28} /><strong>{search ? 'No matching submissions' : spam ? 'Nothing held as spam' : `No ${kind} yet`}</strong><p>{search ? 'Try another name or email address.' : spam ? 'Submissions the spam filter holds back will appear here.' : applications ? 'New candidates will appear here when they apply on your Careers page.' : 'New contact and assessment submissions will appear here.'}</p></div> : <div className="space-y-4">
       {filtered.map(it => <article id={`submission-${it.id}`} key={it.id} data-testid={`inquiry-${it.id}`} className={`ad-submission-card ${selectedId === it.id ? 'is-highlighted' : ''}`}>
         <div className="ad-submission-heading"><div><p className="ad-submission-name">{it.name}<span className={`ad-badge ${applications ? 'ad-badge-amber' : 'ad-badge-teal'}`}>{applications ? 'Application' : it.type === 'assessment' ? 'Assessment' : 'Contact'}</span></p>
           <div className="ad-submission-meta"><a href={`mailto:${it.email}`} data-testid={`inquiry-email-${it.id}`}>{it.email}</a>{it.phone && <span>{it.phone}</span>}{it.company && <span>{it.company}</span>}<time dateTime={it.created_at}>{new Date(it.created_at).toLocaleString()}</time></div></div>
-          <button onClick={() => remove(it.id)} className="ad-delete-button" data-testid={`inquiry-delete-${it.id}`} aria-label={`Delete submission from ${it.name}`}><Trash2 size={17} /></button></div>
+          <div className="flex items-center gap-2 shrink-0">
+            {spam ? <button onClick={() => move(it.id, 'not-spam')} className="ad-button" data-testid={`inquiry-not-spam-${it.id}`}><Undo2 size={13} />Not spam</button>
+              : <button onClick={() => move(it.id, 'spam')} className="ad-button" data-testid={`inquiry-spam-${it.id}`} title="Move to spam and hold future submissions from this sender"><ShieldAlert size={13} />Spam</button>}
+            <button onClick={() => remove(it.id)} className="ad-delete-button" data-testid={`inquiry-delete-${it.id}`} aria-label={`Delete submission from ${it.name}`}><Trash2 size={17} /></button>
+          </div></div>
+        {it.spam && <p className="text-xs text-slate-500 mt-2" data-testid={`inquiry-reasons-${it.id}`}>Held because: {(it.spam.reasons || []).join(', ')}.</p>}
         {it.details && <div className="ad-submission-details">{Object.entries(it.details).filter(([, value]) => value).map(([key, value]) => key === 'resume' ? <a key={key} href={imgUrl(value)} target="_blank" rel="noreferrer" className="ad-text-link" data-testid={`inquiry-resume-${it.id}`}>Download résumé</a> : <span key={key}><strong className="capitalize">{key.replace(/_/g, ' ')}: </strong>{String(value)}</span>)}</div>}
         {it.message && <p className="ad-submission-message">{it.message}</p>}
       </article>)}

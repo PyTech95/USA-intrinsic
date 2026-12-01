@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { X, ArrowRight, ShieldCheck, CheckCircle2, Loader2 } from "lucide-react";
 import { api, errMsg } from "../lib/api";
+import { FormGuard } from "./FormGuard";
 
 const EMPTY = { name: "", email: "", company: "", phone: "", company_size: "", concern: "", current_provider: "", message: "" };
 const SIZES = ["1–10 employees", "11–50 employees", "51–200 employees", "201–500 employees", "500+ employees"];
@@ -31,12 +32,12 @@ const AssessmentModal = ({ open, onClose }) => {
     if (!form.name.trim() || !form.email.trim()) { setError("Please enter your name and work email."); return; }
     setLoading(true);
     try {
-      await api.post("/inquiries", {
+      const { data: sent } = await api.post("/inquiries", {
         name: form.name, email: form.email, company: form.company, phone: form.phone,
         message: form.message, type: "assessment",
         details: { company_size: form.company_size, primary_concern: form.concern, current_provider: form.current_provider },
       });
-      window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: "generate_lead", form_id: "risk_assessment" });
+      window.dataLayer = window.dataLayer || []; if (!sent?.review) window.dataLayer.push({ event: "generate_lead", form_id: "risk_assessment" });
       setDone(true);
     } catch (err) { setError(errMsg(err)); }
     finally { setLoading(false); }
@@ -128,6 +129,7 @@ const AssessmentModal = ({ open, onClose }) => {
                   <span>{loading ? "Submitting..." : "Request Assessment"}</span>
                   {!loading && <span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span>}
                 </button>
+                <FormGuard />
               </form>
             </>
           )}

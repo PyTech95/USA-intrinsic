@@ -118,3 +118,26 @@ switches it on in Admin > Visitors.**
 - Legacy-URL 301 map values — needs your Search Console export (deploy/legacy-redirects.map).
 - Search Console / Bing submission + verification — Section 6.
 - Confirming the business facts already in schema (addresses, phone, email) are final.
+
+## Release notes — Spam protection for the public forms (Dec 2026)
+Contact, risk assessment, service-brief download and job application submissions are now screened for spam.
+There is no CAPTCHA and nothing on the forms looks or behaves differently for visitors. Code: `backend/inquiry_guard.py`,
+`frontend/src/lib/formGuard.js`, `frontend/src/components/FormGuard.jsx`.
+
+- No new packages and no new settings. Rebuild the frontend (Section 1), restart the backend, re-run the prerender.
+  It is active as soon as the backend restarts.
+- What happens to spam: it is not delivered and no email is sent. It is kept apart for 30 days (`inquiries_spam`, removed
+  automatically), and the form still answers "sent". Nothing is deleted on arrival except an exact repeat of a submission
+  received in the last 24 hours. Admin > Inquiries and Admin > Job applications have a "Spam (n)" button; "Not spam" moves
+  a held submission to the inbox and sends the usual notification. "Spam" on an inbox item moves it out and holds later
+  submissions from the same email address.
+- Signals used: a hidden form field, a signed form token fetched when a visitor first uses a form, the Origin/Referer and
+  User-Agent of the request, more than 5 submissions in 10 minutes or 20 in a day from one network, and the text itself
+  (links, markup, sales-pitch wording, junk keywords, unreadable names). One weak signal alone never holds a submission.
+- Rate limiting needs the visitor address from nginx (`X-Real-IP` / `X-Forwarded-For` for `/api/`, as in
+  `deploy/nginx-intrinsic.conf`). Only a keyed hash of the address is stored, for 24 hours (`inquiry_attempts`).
+- The token is signed with `JWT_SECRET`. Changing that secret makes forms that are already open send an invalid token once.
+- `INQUIRY_GUARD=off` in `backend/.env` switches the screening off. The older integration tests under `backend/tests/` post
+  with python-requests and no token, which is exactly the traffic this holds back: run those with `INQUIRY_GUARD=off`.
+- Google Analytics: `generate_lead` is no longer pushed for a submission that was held as spam.
+- Unit tests (no server, database, network or email needed): `cd backend && python -m pytest tests/test_inquiry_guard.py -n 0`.

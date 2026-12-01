@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
 import { ArrowLeft, ArrowRight, MapPin, Briefcase, Tag, CheckCircle2, Upload, Loader2, Check } from "lucide-react";
 import { BACKEND, errMsg, api } from "../lib/api";
+import { FormGuard } from "../components/FormGuard";
 import { usePageSeo } from "../lib/SeoContext";
 import { fitDescription } from "../lib/seoText";
 import axios from "axios";
@@ -220,6 +221,7 @@ const JobDetail = () => {
                         <span>{loading ? "Submitting..." : "Submit Application"}</span>
                         {!loading && <span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span>}
                       </button>
+                      <FormGuard />
                     </form>
                   </>
                 )}
