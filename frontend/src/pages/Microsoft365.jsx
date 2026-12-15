@@ -22,7 +22,7 @@ const Hero = () => (
         <div className="animate-fade-up"><Eyebrow>Microsoft 365</Eyebrow></div>
         <h1 className="font-serif text-[#1a44c4] font-normal text-[38px] sm:text-[46px] lg:text-[54px] leading-[1.08] tracking-[-0.01em] mt-4 animate-fade-up" style={{ animationDelay: "80ms" }}>Make More of the<br className="hidden sm:block" /> Platform You<br className="hidden sm:block" /> Already Have</h1>
         <p className="text-[#2e3745] text-[16px] leading-[1.45] mt-6 max-w-[520px] animate-fade-up" style={{ animationDelay: "160ms" }}>Microsoft 365 has become a core operating platform for communication, collaboration, information management, identity, and security.</p>
-        <p className="text-[#4a5568] text-[15px] leading-[1.5] mt-4 max-w-[520px] animate-fade-up" style={{ animationDelay: "220ms" }}>Intrinsic configures, secures, and manages Microsoft 365 across the organization—bringing administration, security, governance, licensing, and user support into a coordinated management model aligned with business requirements.</p>
+        <p className="text-[#4a5568] text-[15px] leading-[1.5] mt-4 max-w-[520px] animate-fade-up" style={{ animationDelay: "220ms" }}>Intrinsic Technology Group configures, secures, and manages Microsoft 365 across the organization—bringing administration, security, governance, licensing, and user support into a coordinated management model aligned with business requirements.</p>
         <div className="mt-7 animate-fade-up" style={{ animationDelay: "300ms" }}><Btn id="m365-hero-cta" /></div>
       </div>
       <div className="lg:col-span-7"><M365Mosaic className="w-full hidden md:block" /><div className="md:hidden"><M365PanelsMobile /></div></div>
@@ -57,7 +57,7 @@ const Management = () => (
         <Reveal className="lg:col-span-7">
           <Eyebrow>Microsoft 365 Management</Eyebrow>
           <h2 className="font-serif text-[#1a44c4] font-normal text-[36px] sm:text-[44px] lg:text-[50px] leading-[1.06] mt-4">Management Across<br className="hidden sm:block" /> the Platform</h2>
-          <p className="text-[#4a5568] text-[15px] leading-[1.5] mt-6 max-w-[560px]">Effective management of Microsoft 365 extends across the services people use every day, and the underlying controls that govern access, information, security, and administration. Intrinsic manages these capabilities as part of one Microsoft environment, maintaining appropriate configuration and oversight as users, business requirements, and the platform itself continue to change.</p>
+          <p className="text-[#4a5568] text-[15px] leading-[1.5] mt-6 max-w-[560px]">Effective management of Microsoft 365 extends across the services people use every day, and the underlying controls that govern access, information, security, and administration. Intrinsic Technology Group manages these capabilities as part of one Microsoft environment, maintaining appropriate configuration and oversight as users, business requirements, and the platform itself continue to change.</p>
         </Reveal>
         <Reveal className="lg:col-span-5 lg:justify-self-end lg:pt-1" delay={100}>
           <p className="m3-caption"><span className="m3-caption-bar" />A Unified Approach Across Microsoft 365</p>
@@ -84,7 +84,7 @@ const Management = () => (
 const CHIPS = ["Identity & Access", "Information Protection", "Collaboration", "Governance", "Retention", "Security"];
 const SEC_PARAS = [
   "Microsoft 365 holds and provides access to significant amounts of organizational information. How that information is accessed, shared, retained, and protected requires appropriate technical controls and ongoing governance.",
-  "Intrinsic incorporates security and information governance into the management of the platform.",
+  "Intrinsic Technology Group incorporates security and information governance into the management of the platform.",
   "Identity and access policies establish how users authenticate and under what conditions access is permitted. Security controls help protect accounts, communications, and information. Collaboration policies govern external access and sharing. Retention and information-governance controls establish how organizational data is maintained and managed.",
   "These controls are administered as part of the Microsoft 365 environment and integrated with the broader cybersecurity posture rather than treated as independent configuration tasks.",
 ];
@@ -119,7 +119,7 @@ const Ongoing = () => (
         <Eyebrow>Ongoing Management &amp; Oversight</Eyebrow>
         <h2 className="font-serif text-[#1a44c4] font-normal text-[36px] sm:text-[44px] lg:text-[48px] leading-[1.06] mt-4">Maintaining the Platform<br className="hidden sm:block" /> as Requirements Change</h2>
         <p className="text-[#4a5568] text-[14.5px] leading-[1.5] mt-6">Microsoft 365 requires continued management beyond initial configuration or migration. Users, permissions, licensing, applications, and collaboration requirements change over time. Microsoft introduces new capabilities and modifies existing services. Security configurations and governance policies must continue to reflect the organization and the way the platform is being used.</p>
-        <p className="text-[#4a5568] text-[14.5px] leading-[1.5] mt-4">Intrinsic maintains ongoing oversight across these areas.</p>
+        <p className="text-[#4a5568] text-[14.5px] leading-[1.5] mt-4">Intrinsic Technology Group maintains ongoing oversight across these areas.</p>
         <p className="text-[#4a5568] text-[14.5px] leading-[1.5] mt-4">We manage user and licensing changes, review security configurations, maintain access and governance settings, evaluate relevant platform changes, and provide day-to-day support across the Microsoft environment.</p>
         <p className="text-[#4a5568] text-[14.5px] leading-[1.5] mt-4">This ongoing management helps maintain a Microsoft 365 environment that remains controlled, current, and aligned with organizational requirements.</p>
         <div className="mt-7"><Btn id="m365-ongoing-cta" /></div>
@@ -140,7 +140,7 @@ const Integrated = () => (
         <h2 className="font-serif text-[#1a44c4] font-normal text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.1] mt-4">Microsoft 365 as Part of a Stronger IT Environment</h2>
         <div className="grid md:grid-cols-2 gap-8 mt-7">
           <p className="text-[#4a5568] text-[14.5px] leading-[1.5]">Microsoft 365 does not operate in isolation. It relies on and integrates with the broader IT environment, including identity, devices, applications, data, and security services.</p>
-          <p className="text-[#4a5568] text-[14.5px] leading-[1.5] md:border-l md:border-[#d5dce8] md:pl-8">Intrinsic manages Microsoft 365 in the context of this larger environment—helping to maintain alignment across systems, improve overall security and resilience, and support a more consistent and effective IT operation.</p>
+          <p className="text-[#4a5568] text-[14.5px] leading-[1.5] md:border-l md:border-[#d5dce8] md:pl-8">Intrinsic Technology Group manages Microsoft 365 in the context of this larger environment—helping to maintain alignment across systems, improve overall security and resilience, and support a more consistent and effective IT operation.</p>
         </div>
       </Reveal>
       <Reveal className="lg:col-span-3" delay={140}>

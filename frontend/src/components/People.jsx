@@ -32,7 +32,7 @@ const People = () => {
               how it operates.
             </p>
             <p className="text-slatesage text-[16px] leading-relaxed mt-4">
-              At Intrinsic, clients work with dedicated professionals who understand their business,
+              At Intrinsic Technology Group, clients work with dedicated professionals who understand their business,
               technology environment, and priorities. That continuity creates stronger operational
               knowledge, clearer accountability, and more informed technology management over time.
             </p>

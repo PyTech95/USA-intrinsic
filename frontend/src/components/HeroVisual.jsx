@@ -3,7 +3,7 @@ import { ShieldCheck, Cloud, Server, Cpu, DatabaseBackup, Network } from "lucide
 
 // Custom animated hero visual: a protected core with the core services
 // orbiting around it and live data flowing inward — communicating that
-// Intrinsic monitors, manages and secures the whole technology environment.
+// Intrinsic Technology Group monitors, manages and secures the whole technology environment.
 
 const NODES = [
   { icon: Cloud, label: "Cloud", x: 220, y: 42, d: "0ms" },
@@ -42,7 +42,7 @@ const HeroVisual = () => {
         <circle cx="220" cy="220" r="46" className="hv-ping" style={{ animationDelay: "2.8s" }} />
       </svg>
 
-      {/* central protected core — Intrinsic brand mark */}
+      {/* central protected core — Intrinsic Technology Group brand mark */}
       <div className="hv-core" data-testid="hero-visual-core">
         <img src="/favicon.svg" alt="Intrinsic Technology Group" className="hv-core-logo" />
       </div>

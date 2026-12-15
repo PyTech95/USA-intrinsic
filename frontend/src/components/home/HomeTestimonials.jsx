@@ -37,7 +37,7 @@ const HomeTestimonials = () => {
                 </p>
                 <footer className="mt-6 font-sans text-[14px]">
                   <span className="font-bold" style={{ color: C.deep }}>{t.role}</span>
-                  {t.since && <span className="text-[#5f7396]"> &nbsp;—&nbsp; {String(t.since).replace(/^ITG /, "Intrinsic ")}</span>}
+                  {t.since && <span className="text-[#5f7396]"> &nbsp;—&nbsp; {String(t.since).replace(/^ITG /, "Intrinsic Technology Group ")}</span>}
                 </footer>
               </motion.blockquote>
             </AnimatePresence>

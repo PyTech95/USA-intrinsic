@@ -29,7 +29,7 @@ const Hero = () => (
       <div className="px-5 sm:px-8 lg:pl-[max(2rem,calc((var(--vw)-1240px)/2+2rem))] lg:pr-14 py-12 lg:py-16 flex flex-col justify-center">
         <AiEyebrow light className="animate-fade-up">AI Governance</AiEyebrow>
         <h1 className="ai-h1 text-white mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Turning AI Opportunity Into Responsible Growth</h1>
-        <p className="ai-p text-white/90 mt-7 max-w-[520px] animate-fade-up" style={{ animationDelay: "160ms" }}>AI can create significant value—but it also introduces new risks, decisions, and responsibilities. Intrinsic helps organizations establish the governance, policies, and controls needed to use AI confidently and effectively within their business environment.</p>
+        <p className="ai-p text-white/90 mt-7 max-w-[520px] animate-fade-up" style={{ animationDelay: "160ms" }}>AI can create significant value—but it also introduces new risks, decisions, and responsibilities. Intrinsic Technology Group helps organizations establish the governance, policies, and controls needed to use AI confidently and effectively within their business environment.</p>
         <div className="mt-9 animate-fade-up" style={{ animationDelay: "300ms" }}><GoldBtn testId="aig-hero-cta">Talk to Our Team</GoldBtn></div>
       </div>
       <div className="relative min-h-[320px] lg:min-h-full" data-testid="aig-hero-visual">
@@ -47,7 +47,7 @@ const Foundation = () => (
         <h2 className="ai-h2 mt-6">From Individual Use to Organizational Control</h2>
         <p className="ai-p mt-6">AI adoption can begin in many places—an employee using a public AI service, a new capability appearing within an existing application, or a department introducing a specialized platform.</p>
         <p className="ai-p mt-4">Without a defined governance structure, these activities can develop independently, creating limited visibility into the applications being used, information being accessed, and controls being applied.</p>
-        <p className="ai-p mt-4">Intrinsic helps organizations establish a common framework for AI use, bringing together policy, ownership, technical controls, documentation, and oversight.</p>
+        <p className="ai-p mt-4">Intrinsic Technology Group helps organizations establish a common framework for AI use, bringing together policy, ownership, technical controls, documentation, and oversight.</p>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-6"><FrameworkMotion className="h-[300px] lg:h-[440px]" /></Reveal>
     </div>
@@ -61,7 +61,7 @@ const Visibility = () => (
         <AiEyebrow>AI Visibility</AiEyebrow>
         <h2 className="ai-h2 mt-6">Understanding Where AI Is Being Used</h2>
         <p className="ai-p mt-6">Effective governance begins with visibility.</p>
-        <p className="ai-p mt-4">Intrinsic helps organizations develop a clearer view of the AI capabilities operating across the business—including approved platforms, AI functionality embedded within existing applications, third-party services, integrations, users, and information access.</p>
+        <p className="ai-p mt-4">Intrinsic Technology Group helps organizations develop a clearer view of the AI capabilities operating across the business—including approved platforms, AI functionality embedded within existing applications, third-party services, integrations, users, and information access.</p>
         <p className="ai-p mt-4">This provides a basis for identifying areas requiring additional review, establishing appropriate controls, and maintaining a more complete view as AI use expands.</p>
       </Reveal>
       <Reveal delay={150} className="lg:col-span-6 lg:pl-8"><VisibilityMotion /></Reveal>
@@ -101,7 +101,7 @@ const Review = () => (
         <p className="ai-p mt-4">Third-party AI services are considered as part of this process, including how organizational information is handled, what systems are connected, and what access the application requires.</p>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-5">
-        <p className="text-[#1f3f8f] font-semibold text-[15px]">Intrinsic helps organizations evaluate AI use cases in context, considering:</p>
+        <p className="text-[#1f3f8f] font-semibold text-[15px]">Intrinsic Technology Group helps organizations evaluate AI use cases in context, considering:</p>
         <ol className="mt-6" data-testid="aig-considerations">
           {CONSIDER.map((c, i) => (
             <li key={c} className="ai-olist-row" style={{ "--i": i }}><span className="ai-num text-[30px]">0{i + 1}</span><span className="ai-h3 text-[16px]">{c}</span></li>
@@ -119,7 +119,7 @@ const Alignment = () => (
         <AiEyebrow>Governance &amp; Compliance Alignment</AiEyebrow>
         <h2 className="ai-h2 mt-6">Connecting AI to Existing Organizational Requirements</h2>
         <p className="ai-p mt-6">AI introduces new capabilities, but it does not replace existing responsibilities for security, privacy, information management, risk, and regulatory compliance.</p>
-        <p className="ai-p mt-4">Intrinsic helps organizations incorporate AI into their broader governance structure by aligning AI policies, technical controls, documentation, and oversight with existing organizational requirements.</p>
+        <p className="ai-p mt-4">Intrinsic Technology Group helps organizations incorporate AI into their broader governance structure by aligning AI policies, technical controls, documentation, and oversight with existing organizational requirements.</p>
         <p className="ai-p mt-4">Where appropriate, AI governance can also be informed by established and emerging frameworks, including the NIST AI Risk Management Framework, while remaining aligned with the organization's broader security and compliance program.</p>
         <div className="mt-8"><GoldBtn to="/services/security-governance-compliance" testId="aig-gov-link">Explore Governance &amp; Compliance</GoldBtn></div>
       </Reveal>
@@ -144,7 +144,7 @@ const Ongoing = () => (
         <h2 className="ai-h2 text-white mt-6">Maintaining Control as AI Evolves</h2>
         <p className="ai-p text-white/90 mt-6">AI governance needs to evolve alongside the technology.</p>
         <p className="ai-p text-white/90 mt-4">New applications, embedded AI capabilities, integrations, use cases, and regulatory expectations can change the organization's risk profile and introduce new requirements.</p>
-        <p className="ai-p text-white/90 mt-4">Intrinsic provides ongoing review to help organizations evaluate these changes, maintain policies and controls, document material decisions, and identify matters requiring technical or leadership attention.</p>
+        <p className="ai-p text-white/90 mt-4">Intrinsic Technology Group provides ongoing review to help organizations evaluate these changes, maintain policies and controls, document material decisions, and identify matters requiring technical or leadership attention.</p>
       </Reveal>
     </div>
   </section>

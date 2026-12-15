@@ -44,7 +44,7 @@ const Hero = () => (
         <Kicker color={HERO_BLUE} testId="industries-hero-eyebrow">Industries</Kicker>
         <h1 className="font-serif text-[36px] sm:text-[42px] lg:text-[44px] leading-[1.1] animate-fade-up" style={{ color: HERO_BLUE }} data-testid="industries-hero-title">Technology Management<br className="hidden lg:inline" /> Shaped by the Way<br className="hidden lg:inline" /> You Operate</h1>
         <p className="mt-5 text-[15px] leading-[1.55] animate-fade-up" style={{ color: HERO_INK }} data-testid="industries-hero-copy-1">Every organization operates within a distinct combination of systems, information, users, locations, risks, and regulatory requirements. These factors influence how technology should be managed, secured, governed, and maintained.</p>
-        <p className="mt-4 text-[15px] leading-[1.55] animate-fade-up" style={{ color: HERO_INK }} data-testid="industries-hero-copy-2">Intrinsic brings industry experience to managed IT, cybersecurity, cloud, governance, and business continuity—while building each technology environment around the organization itself.</p>
+        <p className="mt-4 text-[15px] leading-[1.55] animate-fade-up" style={{ color: HERO_INK }} data-testid="industries-hero-copy-2">Intrinsic Technology Group brings industry experience to managed IT, cybersecurity, cloud, governance, and business continuity—while building each technology environment around the organization itself.</p>
         <div className="mt-7 animate-fade-up"><FlatBtn testId="industries-hero-cta">Talk to Our Team</FlatBtn></div>
       </div>
       <div className="lg:col-span-7 flex justify-center lg:justify-end animate-fade-in">
@@ -110,7 +110,7 @@ const Defines = () => (
         <Kicker color="#00069b" testId="industries-requirements-eyebrow">Industry Experience Provides Context</Kicker>
         <H2 className="text-[#00009a]">Your Organization Defines the Requirements</H2>
         <P className="mt-5 text-[#1f53b5]">Organizations within the same industry can have materially different technology environments.</P>
-        <P className="mt-3 text-[#1f53b5]">Intrinsic considers your operating model, applications, information requirements, locations, business priorities, risk profile, and future plans when establishing technology priorities and recommending change.</P>
+        <P className="mt-3 text-[#1f53b5]">Intrinsic Technology Group considers your operating model, applications, information requirements, locations, business priorities, risk profile, and future plans when establishing technology priorities and recommending change.</P>
         <P className="mt-3 text-[#1f53b5]">Across managed IT, cybersecurity, cloud, governance and compliance, business continuity, and strategic IT advisory, we structure services around how your organization actually operates.</P>
       </Reveal>
     </div>
@@ -123,7 +123,7 @@ const CTA = () => (
       <Reveal className="lg:max-w-[620px] lg:pb-16 relative z-10">
         <Kicker color={AMBER} testId="industries-cta-eyebrow">Discuss Your Technology Requirements</Kicker>
         <h2 className="font-serif text-white leading-[1.15]">Start With How Your Organization Operates</h2>
-        <P light className="mt-4 text-[14px]">Intrinsic begins by understanding your operating environment, the technology supporting it today, and the operational, security, governance, and regulatory requirements that need to be addressed.</P>
+        <P light className="mt-4 text-[14px]">Intrinsic Technology Group begins by understanding your operating environment, the technology supporting it today, and the operational, security, governance, and regulatory requirements that need to be addressed.</P>
         <P light className="mt-3 text-[14px]">Whether you are evaluating your current provider, planning for growth, or addressing new security and compliance requirements, the conversation starts with how your organization operates.</P>
         <P light className="mt-3 text-[14px]">From there, we identify the technology priorities and services appropriate to your organization.</P>
         <div className="mt-6"><FlatBtn testId="industries-cta-btn">Talk to Our Team</FlatBtn></div>

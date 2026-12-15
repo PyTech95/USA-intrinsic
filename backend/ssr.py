@@ -15,6 +15,8 @@ import html as _html
 import re
 from pathlib import Path
 
+from location_pages import LOCATION_PAGES
+
 PREFERRED_BASE = "https://intrinsicamerica.com"
 
 # ---- Business facts (single source of truth, mirrors SEO settings) ----
@@ -76,8 +78,8 @@ ROUTES = {
     "/industries/healthcare": {"label": "Healthcare", "kind": "industry", "title": "IT for Healthcare", "description": "HIPAA-aligned managed IT and security for healthcare providers."},
     # New York and New Jersey: "title" is the heading on the page; "seo_title" is the title tag from
     # On-page Fix Pack 1, used as written (it already carries the brand).
-    "/service-areas/new-york": {"label": "New York IT Services", "kind": "location", "title": "Managed IT Services in New York City", "seo_title": "Managed IT Services NYC | On-site IT Support | Intrinsic", "description": "Managed IT, cybersecurity and cloud support for New York City organizations, from our 14 Wall Street office. On-site and remote. Talk to our team."},
-    "/service-areas/new-jersey": {"label": "New Jersey IT Services", "kind": "location", "title": "Managed IT Services in New Jersey", "seo_title": "Managed IT Services in New Jersey | Intrinsic", "description": "Managed IT, cybersecurity and cloud support for northern New Jersey organizations, on site and remote, with 24/7 monitoring and a help desk."},
+    "/service-areas/new-york": {"label": "New York IT Services", "kind": "location", "title": "Managed IT Services in New York City", "seo_title": "Managed IT Services NYC | On-site IT Support | Intrinsic Technology Group", "description": "Managed IT, cybersecurity and cloud support for New York City organizations, from our 14 Wall Street office. On-site and remote. Talk to our team."},
+    "/service-areas/new-jersey": {"label": "New Jersey IT Services", "kind": "location", "title": "Managed IT Services in New Jersey", "seo_title": "Managed IT Services in New Jersey | Intrinsic Technology Group", "description": "Managed IT, cybersecurity and cloud support for northern New Jersey organizations, on site and remote, with 24/7 monitoring and a help desk."},
 }
 
 # Extra intro paragraphs + "what it does / who it's for" for substantive pages.
@@ -96,7 +98,7 @@ INTRO = {
     "/industries/non-profit": ["We provide affordable, dependable technology for nonprofit organizations, helping mission-driven teams do more with limited budgets.", "We support nonprofits that need secure, grant-ready, and cost-effective IT."],
     "/service-areas/new-york": ["Intrinsic Technology Group is headquartered at 14 Wall Street in Lower Manhattan and provides on-site and remote managed IT, cybersecurity, and cloud services across the five boroughs and the greater New York City metro.", "Our local presence means fast on-site response in Manhattan and the surrounding area, combined with 24/7 remote monitoring and a responsive help desk for New York businesses in healthcare, financial services, legal, and nonprofit sectors."],
     "/service-areas/new-jersey": ["From our office at 46–48 Camden Avenue in Paterson, Intrinsic Technology Group supports New Jersey businesses with managed IT, cybersecurity, and cloud services—on site where needed and remotely for day-to-day support.", "We serve organizations across northern New Jersey that want a responsive, security-focused technology partner close to home."],
-    "/about": ["Intrinsic is a managed technology and cybersecurity partner providing ongoing management across IT infrastructure, cloud, security, users, and business continuity. We bring technical expertise, operational responsibility, and strategic direction together within one accountable technology relationship.", "Intrinsic Technology Group, Inc. is a proud women-owned and minority-owned business headquartered in New York City, serving healthcare, financial services, legal, construction, and nonprofit organizations."],
+    "/about": ["Intrinsic Technology Group is a managed technology and cybersecurity partner providing ongoing management across IT infrastructure, cloud, security, users, and business continuity. We bring technical expertise, operational responsibility, and strategic direction together within one accountable technology relationship.", "Intrinsic Technology Group, Inc. is a proud women-owned and minority-owned business headquartered in New York City, serving healthcare, financial services, legal, construction, and nonprofit organizations."],
 }
 
 # Visible buyer FAQs for core service / industry / location pages (SSR + schema).
@@ -144,6 +146,14 @@ FAQS = {
         ("Can you provide on-site visits in NJ?", "Yes, on-site visits are available across northern New Jersey, complemented by remote monitoring and help desk support."),
     ],
 }
+
+# City pages with their own full layout (Boston, Washington DC). Title, description, text and
+# FAQs come from location_pages.py, which holds the client's approved copy.
+for _path, _page in LOCATION_PAGES.items():
+    ROUTES[_path] = {"label": _page["label"], "kind": "location", "title": _page["title"],
+                     "seo_title": _page["seo_title"], "description": _page["description"]}
+    INTRO[_path] = list(_page["intro"])
+    FAQS[_path] = [(f["q"], f["a"]) for f in _page["faqs"]]
 
 # Legacy URL -> current path (301). Trailing-slash variants handled in normalize().
 REDIRECTS = {
@@ -234,7 +244,9 @@ def _nav_and_contact(base: str) -> str:
              ("/about", "About"), ("/resources", "Resources and Insights"), ("/contact", "Contact")]
     nav = "".join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in links)
     offices = "".join(f"<li>{esc(label)}: {esc(street)}, {esc(city)}, {esc(region)} {esc(zc)}</li>" for label, street, city, region, zc in OFFICES)
+    areas = "".join(f'<li><a href="{p}">{esc(r["label"])}</a></li>' for p, r in ROUTES.items() if r.get("kind") == "location")
     return (f'<nav aria-label="Primary"><ul>{nav}</ul></nav>'
+            f'<nav aria-label="Service areas"><ul>{areas}</ul></nav>'
             f'<section aria-label="Contact"><h2>Contact Intrinsic Technology Group</h2>'
             f'<p>Phone: <a href="tel:+12126434808">{esc(ORG["phone"])}</a> · '
             f'Email: <a href="mailto:{ORG["email"]}">{esc(ORG["email"])}</a></p>'

@@ -44,7 +44,7 @@ const Hero = () => (
         <p className="cyber-eyebrow text-slatesage inline-flex items-center gap-4 animate-fade-up"><span className="inline-block w-10 h-[2px] bg-[#f2a91c]" /> Strategic Leadership</p>
         <h1 className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>vCIO &amp; vCISO</h1>
         <p className="font-serif text-royal text-[22px] lg:text-[24px] leading-[1.3] mt-5 animate-fade-up" style={{ animationDelay: "160ms" }}>Distinct leadership for technology decisions and cybersecurity risk.</p>
-        <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-6 animate-fade-up" style={{ animationDelay: "240ms" }}>Intrinsic helps organizations set direction, make informed decisions, and maintain oversight of the work that follows. Each service has a distinct scope and can be engaged independently.</p>
+        <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-6 animate-fade-up" style={{ animationDelay: "240ms" }}>Intrinsic Technology Group helps organizations set direction, make informed decisions, and maintain oversight of the work that follows. Each service has a distinct scope and can be engaged independently.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "320ms" }}><Cta testId="vcio-hero-cta" /></div>
       </div>
       <div className="lg:col-span-7 flex justify-center lg:justify-end animate-fade-in lg:pr-[40px]" style={{ animationDelay: "200ms" }}>
@@ -78,7 +78,7 @@ const Vcio = () => (
         <Eyebrow color="text-slatesage">01 / vCIO</Eyebrow>
         <H2>Strategic technology leadership</H2>
         <p className="font-serif text-royal text-[20px] leading-[1.35] mt-4">Aligned with organizational priorities.</p>
-        <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-5">Intrinsic connects technology planning to your operations, goals, and budget. We develop an understanding of your current environment and upcoming needs, then work with leadership to establish priorities and guide investment decisions.</p>
+        <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-5">Intrinsic Technology Group connects technology planning to your operations, goals, and budget. We develop an understanding of your current environment and upcoming needs, then work with leadership to establish priorities and guide investment decisions.</p>
         <img src="/images/vcio-progress.png" alt="From priority to progress: priorities, decisions, delivery, review" className="w-full max-w-[420px] h-auto mt-9" width="1545" height="400" data-testid="vcio-progress-image" />
       </Reveal>
       <div className="lg:col-span-7 grid sm:grid-cols-2 gap-3">
@@ -95,7 +95,7 @@ const Vciso = () => (
         <Eyebrow color="text-slatesage">02 / vCISO</Eyebrow>
         <H2>Direction for your security program</H2>
         <p className="font-serif text-royal text-[20px] leading-[1.35] mt-4">Grounded in your risks and requirements.</p>
-        <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-5">Intrinsic reviews existing practices and relevant requirements, then develops a security plan with prioritized actions and clear responsibilities. Ongoing reviews help leadership monitor progress and respond to changing risks.</p>
+        <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-5">Intrinsic Technology Group reviews existing practices and relevant requirements, then develops a security plan with prioritized actions and clear responsibilities. Ongoing reviews help leadership monitor progress and respond to changing risks.</p>
         <div className="mt-8 border-l-[3px] border-[#f2a91c] pl-5 py-1" style={{ backgroundColor: CREAM }} data-testid="vciso-callout">
           <p className="text-[#2e3745] text-[15px] leading-[1.65] py-3 pr-4">A documented plan that gives leadership a clear view of open risks, actions underway, and decisions needed.</p>
         </div>
@@ -118,7 +118,7 @@ const Action = () => (
       </Reveal>
       <Reveal delay={120} className="lg:col-span-6">
         <Paras className="text-white/85" items={[
-          "Intrinsic meets regularly with your leadership team to review decisions, track agreed actions, and adjust priorities as your organization changes.",
+          "Intrinsic Technology Group meets regularly with your leadership team to review decisions, track agreed actions, and adjust priorities as your organization changes.",
           "The vCIO keeps the technology roadmap current; the vCISO maintains oversight of the security plan. The teams responsible for implementation have clear direction on what comes next.",
         ]} />
       </Reveal>

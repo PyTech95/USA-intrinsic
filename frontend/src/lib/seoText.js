@@ -1,17 +1,16 @@
 // Title tags and meta descriptions built from content the admin writes (case studies, jobs).
 // Google shows about 60 characters of a title and about 155 of a description, so longer text
 // is fitted here instead of being cut off mid-word in the search result.
-const BRAND_LONG = " | Intrinsic Technology Group";
-const BRAND_SHORT = " | Intrinsic";
+export const COMPANY = "Intrinsic Technology Group";
+const BRAND = ` | ${COMPANY}`;
 
-// The full title tag: with the long brand if it fits in 60 characters, else the short brand,
-// else the title alone. The title itself is never shortened.
+// The full title tag: with the company name if it fits in 60 characters, else the title alone.
+// The name is always written in full, and a title that already carries it is left as it is.
+// The title itself is never shortened.
 export function fitTitle(title, limit = 60) {
   const t = String(title || "").trim();
   if (!t) return "";
-  if ((t + BRAND_LONG).length <= limit) return t + BRAND_LONG;
-  if ((t + BRAND_SHORT).length <= limit) return t + BRAND_SHORT;
-  return t;
+  return !t.includes(COMPANY) && (t + BRAND).length <= limit ? t + BRAND : t;
 }
 
 // A description of at most `limit` characters: whole sentences if they fill enough of it,

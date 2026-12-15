@@ -4,16 +4,49 @@ import re
 from ssr import (ROUTES, INTRO, FAQS, REDIRECTS, REDIRECT_PREFIXES, OLD_JOB_PATHS, ORG, PREFERRED_BASE,
                  esc, titlecase, normalize, breadcrumb_ld, faq_ld, _ld,
                  _nav_and_contact, _faq_html, _crumbs_html)
+from location_pages import LOCATION_PAGES
 import md_html
+
+COMPANY = "Intrinsic Technology Group"
 
 # Service pages that link to a published article (rendered only while that article is published).
 _PARTNER = ("choosing-it-services-partner", "Choosing an IT services partner")
 _CYBER = ("cybersecurity-managed-it", "Cybersecurity as part of effective IT management")
+_CHANGE = ("when-to-change-it-service-provider", "When to change your IT service provider")
+_MODELS = ("managed-it-vs-co-managed-it", "Managed IT vs. co-managed IT")
+_WEALTH = ("cybersecurity-wealth-management-firms", "Cybersecurity for wealth management firms")
+# The pages each article's publishing brief asks to link from ("Links into the article").
 RELATED_ARTICLES = {
-    "/services/managed-it": [_PARTNER, _CYBER],
-    "/services/co-managed-it": [_PARTNER, _CYBER],
-    "/services/cybersecurity": [_CYBER],
+    "/services/managed-it": [_PARTNER, _CYBER, _CHANGE, _MODELS],
+    "/services/co-managed-it": [_PARTNER, _CYBER, _MODELS, _CHANGE],
+    "/services/cybersecurity": [_CYBER, _WEALTH],
+    "/services/security-governance-compliance": [_WEALTH],
+    "/industries/financial-services": [_WEALTH],
 }
+
+
+def _city_page_sections(page: dict) -> tuple[list[str], str]:
+    """Full text of a city page for the page source: (sections before the FAQs, closing section)."""
+    def section(title, inner):
+        return f"<section><h2>{esc(title)}</h2>{inner}</section>"
+    paras = lambda items: "".join(f"<p>{esc(x)}</p>" for x in items)
+    out = [f"<p><strong>{esc(page['tagline'])}</strong></p>", paras(page["intro"])]
+    cov = page["coverage"]
+    out.append(section(cov["title"], paras(([cov["lead"]] if cov.get("lead") else []) + cov["body"])))
+    svc = page["services"]
+    items = "".join(f'<li><h3><a href="{esc(it["to"])}">{esc(it["title"])}</a></h3><p>{esc(it["body"])}</p></li>' for it in svc["items"])
+    out.append(section(svc["title"], paras(svc["intro"]) + f"<ul>{items}</ul>"))
+    cs = page["case_study"]
+    out.append(section(cs["title"], paras(cs["body"]) + f'<p><a href="{esc(cs["to"])}">Read the Case Study</a></p>'))
+    if page.get("visibility"):
+        vis = page["visibility"]
+        out.append(section(vis["title"], paras(vis["body"]) + "<ul>" + "".join(f"<li>{esc(x)}</li>" for x in vis["points"]) + "</ul>"))
+    if page.get("steps"):
+        steps = page["steps"]
+        out.append(section(steps["title"], "<ol>" + "".join(f"<li><strong>{esc(x['title'])}</strong> {esc(x['body'])}</li>" for x in steps["items"]) + "</ol>"))
+    cta = page["cta"]
+    closing = section(cta["title"], paras([cta["body"]]) + '<p><a href="/contact">Talk to Our Team</a></p>')
+    return out, closing
 
 
 def _slug(s: str) -> str:
@@ -141,6 +174,8 @@ def _full_title(r: dict, seo: dict, override: dict = None) -> str:
     override = override or {}
     tmpl = seo.get("title_template") or "{title} | Intrinsic Technology Group"
     custom = (override.get("title") or "").strip()
+    if COMPANY in custom:
+        return custom                  # the saved title already names the company: used as written
     if r.get("kind") == "home":
         if custom:
             return tmpl.replace("{title}", custom)
@@ -215,16 +250,25 @@ async def _static_body(p: str, r: dict, base: str, db, seo: dict):
         if teasers:
             parts.append(f'<section aria-label="Case studies"><h2>Client case studies</h2><ul>{"".join(teasers)}</ul></section>')
     else:
-        for para in INTRO.get(p, [r["description"]]):
-            parts.append(f"<p>{esc(para)}</p>")
+        city = LOCATION_PAGES.get(p)
+        closing = ""
+        if city:
+            sections, closing = _city_page_sections(city)
+            parts += sections
+        else:
+            for para in INTRO.get(p, [r["description"]]):
+                parts.append(f"<p>{esc(para)}</p>")
         faqs = FAQS.get(p)
         if faqs:
             parts.append(_faq_html(faqs))
             extra_ld.append(faq_ld(faqs))
+        parts.append(closing)
         if kind in ("service", "location"):
             extra_ld.append({"@context": "https://schema.org", "@type": "Service", "name": r["title"],
-                             "description": r["description"], "serviceType": r["title"],
-                             "provider": {"@id": base + "/#organization"}, "areaServed": "US", "url": base + p})
+                             "description": r["description"],
+                             "serviceType": "Managed IT Services" if city else r["title"],
+                             "provider": {"@id": base + "/#organization"},
+                             "areaServed": city["city"] if city else "US", "url": base + p})
         if kind == "resources":
             articles, guides = [], []
             async for b in db.blogs.find({"published": True}, {"_id": 0}).sort("order", 1):
@@ -259,14 +303,50 @@ async def _static_body(p: str, r: dict, base: str, db, seo: dict):
     return "\n".join(x for x in parts if x), extra_ld
 
 
+def llms_text(seo: dict, base: str, posts: list[dict], cases: list[dict]) -> str:
+    """llms.txt: a plain-text guide to the site for AI assistants. Every public page is listed with
+    its name and a one-line description, followed by the published articles, the case studies and
+    the site FAQ. An admin-supplied text (SEO & GEO > llms.txt) replaces all of this."""
+    geo = seo.get("geo") or {}
+    if (geo.get("llms_txt") or "").strip():
+        return geo["llms_txt"]
+    saved = seo.get("pages") or {}
+    one_line = lambda text: re.sub(r"\s+", " ", str(text or "")).strip()
+
+    def entry(label, path, description):
+        description = one_line(description)
+        return f"- [{one_line(label)}]({base}{path})" + (f": {description}" if description else "")
+
+    out = [f"# {seo.get('site_name') or ORG['name']}", ""]
+    if geo.get("site_summary"):
+        out += [f"> {one_line(geo['site_summary'])}", ""]
+    out += ["## Contact", f"- Phone: {ORG['phone']}", f"- Email: {ORG['email']}", ""]
+    pages, areas = [], []
+    for path, r in ROUTES.items():
+        description = (saved.get(path) or {}).get("description") or (seo.get("default_description") if path == "/" else r.get("description"))
+        (areas if r.get("kind") == "location" else pages).append(entry(r.get("label") or r.get("title"), path, description))
+    out += ["## Pages", *pages, "", "## Service areas", *areas]
+    articles = [entry(b.get("title"), f"/blog/{_blog_slug(b)}", b.get("excerpt")) for b in posts if b.get("title")]
+    if articles:
+        out += ["", "## Articles and insights", *articles]
+    studies = [entry(c.get("title"), f"/case-studies/{_slug(c['title'])}", c.get("summary") or c.get("stat")) for c in cases if c.get("title")]
+    if studies:
+        out += ["", "## Case studies", *studies]
+    faqs = [f for f in (geo.get("faqs") or []) if f.get("q")]
+    if faqs:
+        out += ["", "## FAQ"]
+        for f in faqs:
+            out += [f"### {f['q']}", (f.get("a") or ""), ""]
+    return "\n".join(out).rstrip() + "\n"
+
+
 def fit_title(title: str, limit: int = 60) -> str:
-    """The full title tag for a page whose title the admin writes (case study, job): with the long
-    brand if it fits in `limit` characters, else the short brand, else the title alone."""
+    """The full title tag for a page whose title the admin writes (case study, job): with the
+    company name if it fits in `limit` characters, else the title alone. The name is always
+    written in full, and a title that already carries it is left as it is."""
     t = (title or "").strip()
-    for brand in (" | Intrinsic Technology Group", " | Intrinsic"):
-        if len(t + brand) <= limit:
-            return t + brand
-    return t
+    brand = " | " + COMPANY
+    return t + brand if COMPANY not in t and len(t + brand) <= limit else t
 
 
 def fit_description(text: str, limit: int = 155) -> str:

@@ -32,7 +32,7 @@ const Hero = () => (
         <p className="cyber-eyebrow text-[#f2a91c] inline-flex items-center gap-4 animate-fade-up">Threat Detection &amp; Response <span className="inline-block w-14 h-px bg-[#f2a91c]" /></p>
         <h1 className="cyber-h1 text-royal mt-7 animate-fade-up" style={{ animationDelay: "80ms" }}>Continuous Security Operations Across Your Environment</h1>
         <p className="cyber-p text-[#33414f] mt-7 animate-fade-up" style={{ animationDelay: "160ms" }}>Effective threat detection requires continuous visibility across the technology environment, experienced analysis of security activity, and the ability to respond when a threat is confirmed.</p>
-        <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-5 animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic combines advanced detection technology, behavioral analysis, and security expertise to monitor activity across endpoints, networks, cloud platforms, and identity systems—providing continuous investigation and coordinated response.</p>
+        <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-5 animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic Technology Group combines advanced detection technology, behavioral analysis, and security expertise to monitor activity across endpoints, networks, cloud platforms, and identity systems—providing continuous investigation and coordinated response.</p>
         <div className="mt-9 animate-fade-up" style={{ animationDelay: "260ms" }}>
           <button type="button" data-contact-trigger className="btn-amber cyber-cta" data-testid="threat-hero-cta"><span>Talk to Our Team</span><span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span></button>
         </div>
@@ -53,7 +53,7 @@ const MDR = () => (
           <H2>A Managed Security Operations Function</H2>
         </Reveal>
         <Reveal delay={120} className="lg:col-span-8">
-          <Paras className="text-[#4a5259]" items={["Intrinsic provides 24/7/365 managed detection and response across endpoint, network, cloud, and identity environments—providing organizations with continuous security operations without the cost and complexity of maintaining an internal SOC.", "Security analysts evaluate identified threats, establish their nature and scope, and determine the appropriate response. When a threat is validated, containment actions can be initiated directly, supported by established response playbooks and defined incident procedures.", "Responsibility extends across the incident lifecycle—from detection and investigation through containment, remediation, and documentation."]} />
+          <Paras className="text-[#4a5259]" items={["Intrinsic Technology Group provides 24/7/365 managed detection and response across endpoint, network, cloud, and identity environments—providing organizations with continuous security operations without the cost and complexity of maintaining an internal SOC.", "Security analysts evaluate identified threats, establish their nature and scope, and determine the appropriate response. When a threat is validated, containment actions can be initiated directly, supported by established response playbooks and defined incident procedures.", "Responsibility extends across the incident lifecycle—from detection and investigation through containment, remediation, and documentation."]} />
         </Reveal>
       </div>
       <Reveal delay={150}>
@@ -69,7 +69,7 @@ const Operations = () => (
       <Reveal className="max-w-[760px]">
         <Eyebrow>Security Operations</Eyebrow>
         <H2>Detection, Investigation, and Response Across Critical Systems</H2>
-        <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-6">Intrinsic brings security monitoring, human analysis, and response together within a coordinated operating model.</p>
+        <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-6">Intrinsic Technology Group brings security monitoring, human analysis, and response together within a coordinated operating model.</p>
       </Reveal>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-powder border border-powder mt-12">
         {OPS.map(({ Icon, title, body }, i) => (
@@ -94,7 +94,7 @@ const Connected = () => (
       <Reveal className="lg:col-span-6">
         <Eyebrow color="text-amber">Connected Detection &amp; Response</Eyebrow>
         <H2 className="text-white">Security Events Do Not Occur in Isolation</H2>
-        <Paras className="text-white/85 mt-6" items={["Activity identified on an endpoint may be connected to an identity, network connection, cloud service, or other system within the environment.", "Intrinsic evaluates security activity across endpoint, network, cloud, and identity systems, allowing related events to be investigated together and response actions to be coordinated across affected systems.", "This broader visibility provides analysts with greater context during an investigation and supports a more coordinated response when multiple parts of the environment are involved."]} />
+        <Paras className="text-white/85 mt-6" items={["Activity identified on an endpoint may be connected to an identity, network connection, cloud service, or other system within the environment.", "Intrinsic Technology Group evaluates security activity across endpoint, network, cloud, and identity systems, allowing related events to be investigated together and response actions to be coordinated across affected systems.", "This broader visibility provides analysts with greater context during an investigation and supports a more coordinated response when multiple parts of the environment are involved."]} />
       </Reveal>
       <Reveal delay={140} dir="right" className="lg:col-span-6">
         <ConnectedMotion className="w-full h-auto max-w-[440px] mx-auto" />
@@ -110,7 +110,7 @@ const Endpoint = () => (
       <Reveal className="lg:col-span-5">
         <Eyebrow>Endpoint Detection &amp; Response</Eyebrow>
         <H2>Advanced Detection Across the Endpoint Environment</H2>
-        <Paras className="text-[#4a5259] mt-6" items={["Modern endpoint threats extend beyond known malware. Fileless techniques, ransomware, data exfiltration, and the misuse of legitimate system tools require continuous behavioral visibility across endpoint activity.", "EDR continuously monitors workstations, servers, laptops, and remote devices to establish normal patterns of activity and identify deviations requiring investigation.", "Intrinsic deploys, configures, tunes, and manages EDR, supported by 24/7 SOC investigation of identified security activity."]} />
+        <Paras className="text-[#4a5259] mt-6" items={["Modern endpoint threats extend beyond known malware. Fileless techniques, ransomware, data exfiltration, and the misuse of legitimate system tools require continuous behavioral visibility across endpoint activity.", "EDR continuously monitors workstations, servers, laptops, and remote devices to establish normal patterns of activity and identify deviations requiring investigation.", "Intrinsic Technology Group deploys, configures, tunes, and manages EDR, supported by 24/7 SOC investigation of identified security activity."]} />
       </Reveal>
       <div className="lg:col-span-7 divide-y divide-powder border-t border-powder">
         {EDR.map(({ Icon, title, body }, i) => (

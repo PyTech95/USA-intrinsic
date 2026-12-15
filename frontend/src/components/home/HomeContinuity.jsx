@@ -16,7 +16,7 @@ const HomeContinuity = () => (
         <Eyebrow>The People Responsible for Your Technology</Eyebrow>
         <H2 className="mt-5">Technology Management<br />Built on Continuity<Dot /></H2>
         <Body className="mt-6" color="#2e3745">Behind every secure, well-managed technology environment is a team that understands how it operates.</Body>
-        <Body className="mt-4" color="#2e3745">At Intrinsic, clients work with dedicated professionals who develop an understanding of their business, technology environment, and priorities. That continuity creates stronger operational knowledge, clearer accountability, and more informed technology management over time.</Body>
+        <Body className="mt-4" color="#2e3745">At Intrinsic Technology Group, clients work with dedicated professionals who develop an understanding of their business, technology environment, and priorities. That continuity creates stronger operational knowledge, clearer accountability, and more informed technology management over time.</Body>
         <ul className="mt-7 grid sm:grid-cols-3 gap-5" data-testid="home-pillars">
           {PILLARS.map((p, i) => (
             <li key={p.t} className="border-t-2 pt-3" style={{ borderColor: i === 1 ? C.gold : C.royal }}>

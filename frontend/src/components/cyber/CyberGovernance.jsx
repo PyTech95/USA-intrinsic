@@ -21,7 +21,7 @@ export const CyberGovernance = () => (
             Effective cybersecurity requires more than technical controls. It requires clear policies, defined accountability, ongoing risk management, control oversight, and meaningful visibility at the leadership level.
           </p>
           <p className="text-[#4a5259] text-[16px] leading-[1.68] max-w-[38ch] mt-4 mb-8">
-            Intrinsic helps organizations establish and maintain the governance structure required to manage cybersecurity as an ongoing business responsibility—connecting security priorities with operational requirements, regulatory obligations, and organizational risk.
+            Intrinsic Technology Group helps organizations establish and maintain the governance structure required to manage cybersecurity as an ongoing business responsibility—connecting security priorities with operational requirements, regulatory obligations, and organizational risk.
           </p>
           <Link to="/services/security-governance-compliance" className="group inline-flex items-center gap-2 text-royal font-semibold text-[15px] border-b border-transparent hover:border-royal transition-[border-color,gap] duration-200 hover:gap-3" data-testid="cyber-governance-link">
             Explore Security Governance <ArrowRight size={16} />

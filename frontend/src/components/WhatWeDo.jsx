@@ -29,7 +29,7 @@ const WhatWeDo = () => {
               Four areas. One team. Complete accountability.
             </h2>
             <p className="text-slatesage text-[16px] leading-relaxed">
-              Intrinsic brings together four areas of technology management within one coordinated
+              Intrinsic Technology Group brings together four areas of technology management within one coordinated
               environment—providing the operational expertise, security oversight, infrastructure
               management, and strategic guidance organizations require.
             </p>

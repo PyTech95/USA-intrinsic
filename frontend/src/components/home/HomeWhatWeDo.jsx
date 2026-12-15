@@ -34,7 +34,7 @@ const HomeWhatWeDo = () => (
         <Reveal className="lg:col-span-8">
           <Eyebrow>What We Do</Eyebrow>
           <H2 className="mt-5">One Environment<Dot /><br />Coordinated Management<Dot color={C.green} /></H2>
-          <Body className="mt-6 max-w-[680px]">Intrinsic brings together six areas of technology management within one coordinated environment—providing the operational expertise, security oversight, infrastructure management, governance, and strategic guidance organizations require.</Body>
+          <Body className="mt-6 max-w-[680px]">Intrinsic Technology Group brings together six areas of technology management within one coordinated environment—providing the operational expertise, security oversight, infrastructure management, governance, and strategic guidance organizations require.</Body>
           <p className="mt-5 font-sans font-semibold text-[15.5px]" style={{ color: C.royal }}>Six areas. One team. Complete accountability<Dot color={C.green} /></p>
         </Reveal>
       </div>

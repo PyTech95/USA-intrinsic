@@ -67,7 +67,7 @@ export const CyberByDesign = () => (
             Effective cybersecurity begins with the way the technology environment is designed, configured, and managed.
           </p>
           <p className="text-[#4a5259] text-[16px] leading-[1.68] max-w-[39ch] mt-4">
-            Intrinsic applies security principles throughout the technology lifecycle—strengthening architecture, access controls, visibility, and operational consistency as the environment evolves.
+            Intrinsic Technology Group applies security principles throughout the technology lifecycle—strengthening architecture, access controls, visibility, and operational consistency as the environment evolves.
           </p>
         </Reveal>
         <Reveal delay={150} dir="right"><Environment /></Reveal>

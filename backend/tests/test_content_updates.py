@@ -23,6 +23,11 @@ TEMPLATE = ('<html><head><title>x</title><meta name="description" content="x" />
 SLUG = "choosing-it-services-partner"
 
 
+# articles 03, 04 and 05, registered on 15 Dec 2026
+DEC_2026_ARTICLES = ["article-when-to-change-it-service-provider-v1", "article-cybersecurity-wealth-management-firms-v1",
+                     "article-managed-it-vs-co-managed-it-v1"]
+
+
 def run(coro):
     return asyncio.run(coro)
 
@@ -43,14 +48,15 @@ class TestArticleUpdate:
             return first, second, posts, other
         first, second, posts, second_article = run(go())
         assert first == ["article-choosing-it-services-partner-v1", "article-cybersecurity-managed-it-v1",
-                         "article-choosing-it-services-partner-v2", "brand-intrinsic-technology-group-v1"] and second == []
+                         "article-choosing-it-services-partner-v2", *DEC_2026_ARTICLES,
+                         "brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2"] and second == []
         assert len(posts) == 1
         post = posts[0]
         assert post["published"] is True and post["order"] == 3
         assert second_article["published"] is True and second_article["order"] == 4
-        assert second_article["seo_title"] == "Cybersecurity in Managed IT | Intrinsic"
+        assert second_article["seo_title"] == "Cybersecurity in Managed IT | Intrinsic Technology Group"
         assert post["title"] == "What to Look for in an IT Services Partner"
-        assert post["seo_title"] == "How to Choose an IT Services Partner | Intrinsic"
+        assert post["seo_title"] == "How to Choose an IT Services Partner | Intrinsic Technology Group"
         assert post["seo_description"].startswith("What should you look for in an IT services partner?")
         assert re.fullmatch(r"\d{2} [A-Z][a-z]{2} \d{4}", post["date"])
         assert post["id"] and post["created_at"]
@@ -73,7 +79,7 @@ class TestArticleUpdate:
         posts, backups = run(go())
         partner = [p for p in posts if p["title"] == ARTICLE["title"]]
         assert len(partner) == 1 and partner[0]["content"] == "Admin's own version"     # not duplicated, not overwritten
-        assert len(posts) == 2 and backups == 0                                          # the other article is still added
+        assert len(posts) == 5 and backups == 0                                          # the other four articles are still added
 
     def test_unpublished_draft_is_backed_up_replaced_and_published(self):
         """What happened on the live site on 20 Nov 2026: the first update found a draft with this
@@ -89,9 +95,11 @@ class TestArticleUpdate:
             second = await content_updates.apply_content_updates(db)
             return first, second, await db.blogs.find({}).to_list(10), await db.content_backups.find({}).to_list(10)
         first, second, posts, backups = run(go())
-        assert first == ["article-choosing-it-services-partner-v2", "brand-intrinsic-technology-group-v1"] and second == []
-        assert len(posts) == 1                                         # replaced in place, not duplicated
-        post = posts[0]
+        assert first == ["article-choosing-it-services-partner-v2", *DEC_2026_ARTICLES,
+                         "brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2"] and second == []
+        partner = [p for p in posts if p["title"] == ARTICLE["title"]]
+        assert len(partner) == 1 and len(posts) == 4                   # replaced in place, not duplicated; three new articles added
+        post = partner[0]
         assert post["published"] is True and post["slug"] == SLUG and post["id"] == "draft-9" and post["order"] == 4
         assert post["content"] == ARTICLE["content"] and post["seo_title"] == ARTICLE["seo_title"]
         assert re.fullmatch(r"\d{2} [A-Z][a-z]{2} \d{4}", post["date"])
@@ -135,7 +143,7 @@ class TestArticleServerRendering:
         r = self._render(f"/blog/{SLUG}")
         html = r["html"]
         assert r["status"] == 200
-        assert "<title>How to Choose an IT Services Partner | Intrinsic</title>" in html      # exact SEO title from the brief
+        assert "<title>How to Choose an IT Services Partner | Intrinsic Technology Group</title>" in html      # exact SEO title from the brief
         assert f'<link rel="canonical" href="{BASE}/blog/{SLUG}"' in html
         assert 'name="description" content="What should you look for in an IT services partner?' in html
         assert html.count("<h1>") == 1 and "<h1>What to Look for in an IT Services Partner</h1>" in html
@@ -168,7 +176,7 @@ class TestArticleServerRendering:
         r = self._render("/blog/cybersecurity-managed-it")
         html = r["html"]
         assert r["status"] == 200
-        assert "<title>Cybersecurity in Managed IT | Intrinsic</title>" in html
+        assert "<title>Cybersecurity in Managed IT | Intrinsic Technology Group</title>" in html
         assert 'name="description" content="Explore how managed IT supports cybersecurity' in html
         assert "<h1>Cybersecurity as Part of Effective IT Management</h1>" in html and html.count("<h2>") >= 5
         for href in ("/services/co-managed-it", "/services/managed-it", "/services/cybersecurity", "/contact"):

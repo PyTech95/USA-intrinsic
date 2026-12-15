@@ -22,7 +22,7 @@ const Hero = () => (
       <div className="lg:col-span-7 max-w-[700px]">
         <p className="cyber-eyebrow text-white/85 inline-flex items-center gap-4 animate-fade-up">Remote Monitoring &amp; Management <span className="inline-block w-14 h-px bg-[#f2a91c]" /></p>
         <h1 className="cyber-h1 text-white mt-7 animate-fade-up" style={{ animationDelay: "80ms" }}>Continuous Oversight of Your Technology Environment</h1>
-        <p className="cyber-p text-white/95 mt-7 animate-fade-up" style={{ animationDelay: "160ms" }}>Intrinsic monitors the systems supporting your organization—including servers, endpoints, networks, applications, patching, and backups—to maintain visibility into performance, availability, and system health.</p>
+        <p className="cyber-p text-white/95 mt-7 animate-fade-up" style={{ animationDelay: "160ms" }}>Intrinsic Technology Group monitors the systems supporting your organization—including servers, endpoints, networks, applications, patching, and backups—to maintain visibility into performance, availability, and system health.</p>
         <p className="text-white/80 text-[16px] leading-[1.7] mt-5 animate-fade-up" style={{ animationDelay: "220ms" }}>Monitoring is supported by defined processes for identifying conditions requiring attention, determining the appropriate response, and managing technical intervention through resolution.</p>
         <div className="mt-9 animate-fade-up" style={{ animationDelay: "300ms" }}>
           <a href="#contact" className="btn-amber cyber-cta" data-testid="rmm-hero-cta"><span>Talk to Our Team</span><span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span></a>
@@ -46,8 +46,8 @@ const Ownership = () => (
       <Reveal delay={120} className="lg:col-span-7">
         <div className="space-y-5 text-[16px] leading-[1.72] text-white/85">
           <p>An RMM platform can identify thousands of events. Effective management requires determining which events matter, what action is required, and who is responsible for addressing them.</p>
-          <p>Intrinsic operates RMM as a managed service. Alerts requiring attention are reviewed, assigned, tracked, and resolved through established service-management processes. Our engineers assume responsibility for technical intervention and maintain documentation of the work performed.</p>
-          <p>Monitoring is integrated with Intrinsic's help desk, ticketing, and security operations. This allows system events to carry their technical context into the appropriate workflow and enables events with security implications to be escalated directly for security review and response.</p>
+          <p>Intrinsic Technology Group operates RMM as a managed service. Alerts requiring attention are reviewed, assigned, tracked, and resolved through established service-management processes. Our engineers assume responsibility for technical intervention and maintain documentation of the work performed.</p>
+          <p>Monitoring is integrated with Intrinsic Technology Group's help desk, ticketing, and security operations. This allows system events to carry their technical context into the appropriate workflow and enables events with security implications to be escalated directly for security review and response.</p>
           <p>Over time, monitoring activity also provides visibility into recurring issues, system health, patching, backup performance, and other conditions that can inform maintenance and broader technology priorities.</p>
         </div>
       </Reveal>
@@ -61,7 +61,7 @@ const ResponseProcess = () => (
       <Reveal>
         <p className="rp-eyebrow" data-testid="rmm-response-eyebrow">A Defined Response Process <span className="rp-eyebrow-rule" /></p>
         <h2 className="rp-h2 mt-4" data-testid="rmm-response-title">From Detection Through Resolution</h2>
-        <p className="rp-intro mt-5">The effectiveness of monitoring depends on the process that follows identification. Intrinsic combines automated monitoring with engineering oversight and defined escalation procedures so that conditions requiring attention move through a consistent operational process.</p>
+        <p className="rp-intro mt-5">The effectiveness of monitoring depends on the process that follows identification. Intrinsic Technology Group combines automated monitoring with engineering oversight and defined escalation procedures so that conditions requiring attention move through a consistent operational process.</p>
       </Reveal>
       <Reveal className="mt-6 lg:mt-8"><ResponseTimeline /></Reveal>
     </div>
@@ -92,7 +92,7 @@ const CTA = () => (
           <p className="eyebrow text-[#f2a91c] mb-4">Continuous Visibility. Clear Responsibility.</p>
           <h2 className="font-serif text-royal font-semibold text-[30px] sm:text-[38px] leading-[1.14]">Understand the Condition of Your Managed Systems</h2>
           <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-5 max-w-[62ch]">Remote Monitoring &amp; Management provides the operational visibility required to understand the condition of managed systems and the processes required to act when attention is needed.</p>
-          <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-3 max-w-[62ch]">Intrinsic combines monitoring technology, engineering oversight, remediation, and documentation within one managed process.</p>
+          <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-3 max-w-[62ch]">Intrinsic Technology Group combines monitoring technology, engineering oversight, remediation, and documentation within one managed process.</p>
         </div>
         <div className="lg:col-span-4 lg:justify-self-end"><a href="#contact" className="btn-amber" data-testid="rmm-cta-btn"><span>Talk to Our Team</span><span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span></a></div>
       </div>
@@ -108,7 +108,7 @@ export default function RemoteMonitoring() {
       <main>
         <Hero />
         <SplitText eyebrow="Proactive System Management" title="Identifying Issues Before They Affect Operations" testId="rmm-proactive"
-          paragraphs={["Technology environments continuously generate information about performance, capacity, availability, configuration, and system health. Without structured monitoring, conditions requiring attention may remain unidentified until they affect users or operations.", "Intrinsic continuously monitors managed systems against established thresholds and operating conditions. Performance degradation, failed services, hardware warnings, connectivity issues, missed updates, and backup failures can be identified as they occur and directed into the appropriate management process.", "This provides ongoing operational visibility across the environment and enables technical issues to be addressed based on their significance and required response."]} />
+          paragraphs={["Technology environments continuously generate information about performance, capacity, availability, configuration, and system health. Without structured monitoring, conditions requiring attention may remain unidentified until they affect users or operations.", "Intrinsic Technology Group continuously monitors managed systems against established thresholds and operating conditions. Performance degradation, failed services, hardware warnings, connectivity issues, missed updates, and backup failures can be identified as they occur and directed into the appropriate management process.", "This provides ongoing operational visibility across the environment and enables technical issues to be addressed based on their significance and required response."]} />
         <CardGrid eyebrow="What We Monitor" title="Monitoring Across Critical Systems" cards={MONITOR} testId="rmm-monitor" />
         <ResponseProcess />
         <Statement />

@@ -47,7 +47,7 @@ const Hero = () => (
         <h1 className="font-serif font-semibold text-royal text-[36px] sm:text-[46px] leading-[1.08] animate-fade-up" style={{ animationDelay: "80ms" }}>Modern Infrastructure. Thoughtfully Designed and Managed.</h1>
         <Paras className="text-[#3b4453] mt-6 animate-fade-up" items={[
           "Cloud decisions should begin with the requirements of the business and the technology environment—not with the assumption that every workload belongs in the cloud.",
-          "Intrinsic helps organizations evaluate, design, migrate, and manage cloud infrastructure across Azure, Microsoft 365, and hybrid environments. We consider applications, dependencies, security, connectivity, performance, and business continuity to establish an infrastructure model aligned with how the organization operates.",
+          "Intrinsic Technology Group helps organizations evaluate, design, migrate, and manage cloud infrastructure across Azure, Microsoft 365, and hybrid environments. We consider applications, dependencies, security, connectivity, performance, and business continuity to establish an infrastructure model aligned with how the organization operates.",
         ]} />
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "260ms" }}>
           <a href="#contact" className="btn-amber" data-testid="cim-hero-cta"><span>Talk to Our Team</span><span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span></a>
@@ -65,7 +65,7 @@ const Strategy = () => (
         <H2>Determine the Right Environment for Each Workload</H2>
         <Paras className="text-[#3b4453] mt-6" items={[
           "Cloud strategy begins with understanding the current environment and determining what needs to change.",
-          "Intrinsic evaluates existing infrastructure, applications, dependencies, security requirements, operational priorities, and business objectives to determine the appropriate architecture for the organization.",
+          "Intrinsic Technology Group evaluates existing infrastructure, applications, dependencies, security requirements, operational priorities, and business objectives to determine the appropriate architecture for the organization.",
           "This includes assessing where workloads should operate, how cloud and existing infrastructure need to interact, what connectivity and identity requirements must be addressed, and where security, governance, resilience, or performance considerations influence the design.",
           "The result is a defined infrastructure strategy that establishes the technical foundation for modernization, migration, and ongoing management.",
         ]} />
@@ -96,7 +96,7 @@ const Migration = () => (
         <H2>Managing the Transition Across the Environment</H2>
         <Paras className="text-[#3b4453] mt-6" items={[
           "Cloud migration requires more than moving individual workloads. Applications may depend on databases, identity services, network connectivity, integrations, storage, security controls, and other systems that need to remain available throughout the transition.",
-          "Intrinsic evaluates these dependencies before establishing the migration approach. Workloads are assessed for technical requirements, business criticality, security considerations, performance needs, and their relationship to the broader environment.",
+          "Intrinsic Technology Group evaluates these dependencies before establishing the migration approach. Workloads are assessed for technical requirements, business criticality, security considerations, performance needs, and their relationship to the broader environment.",
           "Migration plans define sequencing, technical preparation, validation requirements, cutover procedures, and continuity considerations. Implementation is coordinated to limit operational disruption while maintaining visibility across the systems affected by the transition.",
           "Following migration, workloads and dependencies are reviewed to confirm that the environment is operating as intended.",
         ]} />
@@ -128,7 +128,7 @@ const Hybrid = () => (
         <Paras className="text-[#3b4453] mt-6" items={[
           "Cloud adoption does not necessarily require every application, system, or workload to move away from existing infrastructure.",
           "Operational requirements, application dependencies, performance considerations, security requirements, or business constraints may require cloud and on-premises resources to continue operating together.",
-          "Intrinsic designs and manages hybrid environments with consideration for connectivity, identity, application dependencies, security, data movement, performance, and business continuity.",
+          "Intrinsic Technology Group designs and manages hybrid environments with consideration for connectivity, identity, application dependencies, security, data movement, performance, and business continuity.",
           "This creates an infrastructure model in which cloud and on-premises resources operate as a coordinated environment, with consistent management and visibility across both.",
         ]} />
       </Reveal>
@@ -159,7 +159,7 @@ const Framework = () => (
       <Reveal className="max-w-[900px] mb-14">
         <Eyebrow color="text-deepamber">Our Delivery Framework</Eyebrow>
         <H2>Structured From Assessment Through Transition</H2>
-        <p className="text-[#3b4453] text-[16px] leading-[1.72] mt-6">Cloud infrastructure changes require coordination across applications, systems, users, security, and operations. Intrinsic uses a structured delivery approach to manage these dependencies throughout the engagement.</p>
+        <p className="text-[#3b4453] text-[16px] leading-[1.72] mt-6">Cloud infrastructure changes require coordination across applications, systems, users, security, and operations. Intrinsic Technology Group uses a structured delivery approach to manage these dependencies throughout the engagement.</p>
       </Reveal>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-y-10 gap-x-8 lg:gap-x-0">
         {FRAMEWORK.map(({ n, title, body }, i) => (
@@ -185,7 +185,7 @@ const AfterMigration = () => (
         <H2 className="text-white">Managing the Environment After Migration</H2>
         <Paras className="text-white/80 mt-6" items={[
           "Cloud infrastructure continues to change after deployment. Workloads evolve, resources scale, applications are introduced, permissions change, and security, performance, and consumption requirements shift.",
-          "Intrinsic provides ongoing management to keep the environment documented, monitored, secure, resilient, and aligned with current business requirements.",
+          "Intrinsic Technology Group provides ongoing management to keep the environment documented, monitored, secure, resilient, and aligned with current business requirements.",
         ]} />
       </Reveal>
       <Reveal delay={140} className="lg:col-span-7 lg:pt-2">
@@ -210,7 +210,7 @@ export default function CloudInfrastructure() {
         <PlanNext
           eyebrow="Plan What Comes Next"
           heading="Know Where Your Cloud Environment Stands."
-          body="Whether you're evaluating a migration, modernizing an existing environment, or looking for ongoing cloud management, Intrinsic can assess your current infrastructure and identify priorities across architecture, security, performance, resilience, and cost."
+          body="Whether you're evaluating a migration, modernizing an existing environment, or looking for ongoing cloud management, Intrinsic Technology Group can assess your current infrastructure and identify priorities across architecture, security, performance, resilience, and cost."
           cta="Talk to Our Team"
           testid="cim-plan"
         />

@@ -602,7 +602,7 @@ async def import_docx(file: UploadFile = File(...), admin: dict = Depends(get_cu
 DEFAULT_SITE = {
     "hero_h1": "Managed IT, Cybersecurity, and Cloud Services",
     "hero_h2": "Engineered, Monitored, and Secured for Business",
-    "hero_paragraph": "Intrinsic provides complete oversight of your technology environment, combining proactive monitoring, infrastructure management, and strategic guidance to keep your operations secure and resilient.",
+    "hero_paragraph": "Intrinsic Technology Group provides complete oversight of your technology environment, combining proactive monitoring, infrastructure management, and strategic guidance to keep your operations secure and resilient.",
     "hero_cta": "Talk to an Expert",
     "resources_heading": "Practical Insights for Better Technology Decisions",
     "resources_sub": "Whether you're planning your next IT investment, navigating compliance requirements, or strengthening your cybersecurity strategy, you'll find resources designed to turn complexity into clarity.",
@@ -635,6 +635,7 @@ SEO_STATIC_ROUTES = [
     "/industries", "/industries/construction", "/industries/professional-services",
     "/industries/financial-services", "/industries/non-profit", "/industries/healthcare",
     "/service-areas/new-york", "/service-areas/new-jersey",
+    "/service-areas/boston", "/service-areas/washington-dc",
 ]
 
 DEFAULT_SEO = {
@@ -665,7 +666,7 @@ DEFAULT_SEO = {
         "faqs": [
             {"q": "What services does Intrinsic Technology Group provide?", "a": "Intrinsic Technology Group provides Managed IT and help desk, Cybersecurity, Cloud (Microsoft Azure and Microsoft 365), AI and automation, vCIO/vCISO advisory, and Backup & Disaster Recovery—delivered as one coordinated, fully accountable service."},
             {"q": "Where is Intrinsic Technology Group located?", "a": "Intrinsic Technology Group is headquartered at 14 Wall Street, Suite 5C, New York, NY 10005, with additional offices in Paterson, New Jersey; Boston, Massachusetts; and Washington, D.C."},
-            {"q": "Does Intrinsic Technology Group support HIPAA and SOC 2 compliance?", "a": "Yes. Intrinsic aligns security governance to frameworks including HIPAA, SOC 2, NIST CSF, and NYDFS, and supports healthcare and financial services organizations with compliance-ready managed IT and security."},
+            {"q": "Does Intrinsic Technology Group support HIPAA and SOC 2 compliance?", "a": "Yes. Intrinsic Technology Group aligns security governance to frameworks including HIPAA, SOC 2, NIST CSF, and NYDFS, and supports healthcare and financial services organizations with compliance-ready managed IT and security."},
             {"q": "Is Intrinsic Technology Group a minority- or women-owned business?", "a": "Yes. Intrinsic Technology Group is a women-owned and minority-owned managed service provider based in New York City."},
             {"q": "How can I contact Intrinsic Technology Group?", "a": "Call 212.643.4808 or email consulting@intrinsicamerica.com. You can also request a consultation from the Contact page."}
         ],
@@ -754,23 +755,10 @@ async def robots_txt(request: Request):
 @api_router.get("/llms.txt")
 async def llms_txt(request: Request):
     seo = await get_seo_settings()
-    geo = seo.get("geo") or {}
-    if (geo.get("llms_txt") or "").strip():
-        return PlainTextResponse(geo["llms_txt"])
     base = _seo_base_url(request, seo)
-    out = [f"# {seo.get('site_name', 'Intrinsic Technology Group')}", ""]
-    if geo.get("site_summary"):
-        out += [f"> {geo['site_summary']}", ""]
-    out.append("## Pages")
-    for u in SEO_STATIC_ROUTES:
-        out.append(f"- {base}{u}")
-    faqs = geo.get("faqs") or []
-    if faqs:
-        out += ["", "## FAQ"]
-        for f in faqs:
-            if f.get("q"):
-                out += [f"### {f['q']}", (f.get("a") or ""), ""]
-    return PlainTextResponse("\n".join(out))
+    posts = [b async for b in db.blogs.find({"published": True}, {"_id": 0, "title": 1, "slug": 1, "excerpt": 1}).sort("order", 1)]
+    cases = [c async for c in db.case_studies.find({}, {"_id": 0, "title": 1, "summary": 1, "stat": 1}).sort("order", 1)]
+    return PlainTextResponse(ssr_render.llms_text(seo, base, posts, cases))
 
 # ---- Server-side rendering for public pages (SSR; always fresh from DB) ----
 _SSR_TEMPLATE_CACHE = {"mtime": 0, "html": None}
@@ -1420,7 +1408,7 @@ SEED_JOBS = [
             "Run discovery calls and translate needs into solutions",
             "Partner with engineering to scope proposals",
             "Manage the pipeline and hit revenue targets",
-            "Represent Intrinsic with professionalism and integrity"
+            "Represent Intrinsic Technology Group with professionalism and integrity"
         ],
         "requirements": [
             "2+ years in B2B sales, ideally technology or MSP",
@@ -1442,7 +1430,7 @@ SEED_BRIEFS = [
         "title": "Managed IT Services",
         "service": "Managed IT",
         "subtitle": "A structured approach to managing business technology.",
-        "summary": "How Intrinsic operates, maintains, secures, and plans the interconnected systems your business runs on — from day-to-day support through long-term technology planning.",
+        "summary": "How Intrinsic Technology Group operates, maintains, secures, and plans the interconnected systems your business runs on — from day-to-day support through long-term technology planning.",
         "points": [
             "Service & user support, NOC, and infrastructure management",
             "Cybersecurity, Microsoft 365, backup and continuity coverage",

@@ -7,7 +7,7 @@ const HERO_DEFAULT = {
   hero_h1: "Managed IT, Cybersecurity, and Cloud Services",
   hero_h2: "Engineered, Monitored, and Secured for Business",
   hero_paragraph:
-    "Intrinsic provides complete oversight of your technology environment, combining proactive monitoring, infrastructure management, and strategic guidance to keep your operations secure and resilient.",
+    "Intrinsic Technology Group provides complete oversight of your technology environment, combining proactive monitoring, infrastructure management, and strategic guidance to keep your operations secure and resilient.",
   hero_cta: "Talk to an Expert",
 };
 

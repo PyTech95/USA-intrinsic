@@ -8,6 +8,9 @@ import { blogSlug, blogPath } from "../../lib/slug";
 export const ARTICLES = {
   partner: { slug: "choosing-it-services-partner", label: "Choosing an IT services partner" },
   cybersecurity: { slug: "cybersecurity-managed-it", label: "Cybersecurity as part of effective IT management" },
+  changeProvider: { slug: "when-to-change-it-service-provider", label: "When to change your IT service provider" },
+  serviceModels: { slug: "managed-it-vs-co-managed-it", label: "Managed IT vs. co-managed IT" },
+  wealthManagement: { slug: "cybersecurity-wealth-management-firms", label: "Cybersecurity for wealth management firms" },
 };
 
 // "Related reading" links from a service page to published articles.

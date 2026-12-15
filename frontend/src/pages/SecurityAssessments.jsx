@@ -27,7 +27,7 @@ const Hero = () => (
       <div className="lg:col-span-6 px-5 sm:px-8 lg:pl-[max(2rem,calc((var(--vw)-1240px)/2+2rem))] lg:pr-10 py-12 lg:py-16 flex flex-col justify-center">
         <p className="va-eyebrow animate-fade-up" data-testid="vuln-hero-eyebrow">Security Assessments &amp; Vulnerability Management</p>
         <h1 className="va-h1 mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Security Exposure. <br />Assessed, Prioritized, <br />and Managed.</h1>
-        <p className="va-p mt-7 max-w-[560px] animate-fade-up" style={{ animationDelay: "160ms" }}>Intrinsic provides security assessments, vulnerability management, penetration testing, and remediation planning to identify security exposure and establish clear priorities for risk reduction.</p>
+        <p className="va-p mt-7 max-w-[560px] animate-fade-up" style={{ animationDelay: "160ms" }}>Intrinsic Technology Group provides security assessments, vulnerability management, penetration testing, and remediation planning to identify security exposure and establish clear priorities for risk reduction.</p>
         <p className="va-p mt-4 max-w-[560px] animate-fade-up" style={{ animationDelay: "220ms" }}>Findings are evaluated in the context of affected systems, potential impact, business relevance, and the broader technology environment—providing technical teams and leadership with a structured view of security risk.</p>
         <div className="mt-9 animate-fade-up" style={{ animationDelay: "300ms" }}><CtaBtn testId="vuln-hero-cta">Talk to Our Team</CtaBtn></div>
       </div>
@@ -47,7 +47,7 @@ const Exposure = () => (
       </Reveal>
       <Reveal delay={120} className="lg:col-span-7 lg:pl-14">
         <p className="va-p">Security assessments provide visibility into vulnerabilities across infrastructure, endpoints, cloud environments, applications, and externally exposed assets.</p>
-        <p className="va-p mt-5">Intrinsic evaluates findings beyond technical severity alone. Exploitability, affected systems, business relevance, and potential impact are considered together to establish a more meaningful view of exposure and determine remediation priorities.</p>
+        <p className="va-p mt-5">Intrinsic Technology Group evaluates findings beyond technical severity alone. Exploitability, affected systems, business relevance, and potential impact are considered together to establish a more meaningful view of exposure and determine remediation priorities.</p>
         <p className="va-p mt-5">This provides a defined basis for allocating technical resources, addressing material findings, and managing security improvement over time.</p>
       </Reveal>
     </div>
@@ -60,7 +60,7 @@ const Lifecycle = () => (
       <Reveal>
         <p className="va-eyebrow">Assessment &amp; Vulnerability Management</p>
         <h2 className="va-h2 mt-6">Comprehensive Management Across the Vulnerability Lifecycle</h2>
-        <p className="va-p mt-5 max-w-[900px]">Intrinsic manages security findings from identification and analysis through remediation, validation, and reporting. Automated assessment is supported by technical analysis and ongoing oversight, providing visibility into both current exposure and remediation progress.</p>
+        <p className="va-p mt-5 max-w-[900px]">Intrinsic Technology Group manages security findings from identification and analysis through remediation, validation, and reporting. Automated assessment is supported by technical analysis and ongoing oversight, providing visibility into both current exposure and remediation progress.</p>
       </Reveal>
       <div className="mt-14 grid lg:grid-cols-[1fr_40px_1fr_40px_1fr] gap-y-10 items-start" data-testid="vuln-lifecycle-graphic">
         {STAGES.map((s, i) => (
@@ -84,7 +84,7 @@ const Resolution = () => (
       <Reveal>
         <p className="va-eyebrow">Vulnerability Management</p>
         <h2 className="va-h2 mt-6">From Identification to Resolution</h2>
-        <p className="va-p mt-5 max-w-[760px]">Intrinsic manages security findings from assessment through remediation and validation, providing visibility into both current exposure and progress toward resolution.</p>
+        <p className="va-p mt-5 max-w-[760px]">Intrinsic Technology Group manages security findings from assessment through remediation and validation, providing visibility into both current exposure and progress toward resolution.</p>
       </Reveal>
       <div className="grid md:grid-cols-3 mt-14 va-phases">
         {LIFECYCLE.map(({ Icon, phase, title, points, color, bg }, i) => (
@@ -122,7 +122,7 @@ const Reporting = () => (
       <Reveal>
         <p className="va-eyebrow">Risk Visibility &amp; Reporting</p>
         <h2 className="va-h2 mt-6">Translating Technical Findings into Security Priorities</h2>
-        <p className="va-p mt-5 max-w-[1000px]">Security findings require context to support effective decision-making. Intrinsic consolidates vulnerability data, remediation status, and risk trends into reporting designed for technical and executive stakeholders. This provides visibility into current exposure, priority findings, remediation progress, and areas of remaining risk.</p>
+        <p className="va-p mt-5 max-w-[1000px]">Security findings require context to support effective decision-making. Intrinsic Technology Group consolidates vulnerability data, remediation status, and risk trends into reporting designed for technical and executive stakeholders. This provides visibility into current exposure, priority findings, remediation progress, and areas of remaining risk.</p>
         <p className="va-p mt-4 max-w-[1000px]">Recurring reporting helps leadership understand whether exposure is being reduced and where additional attention or investment may be required.</p>
       </Reveal>
       <div className="grid sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.4fr] gap-4 mt-12">

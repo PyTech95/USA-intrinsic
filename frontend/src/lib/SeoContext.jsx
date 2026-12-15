@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { api } from "../lib/api";
 import { SEO_ROUTE_MAP } from "./seoRoutes";
 import { applyHead } from "./head";
+import { COMPANY } from "./seoText";
 
 const Ctx = createContext(null);
 
@@ -65,6 +66,8 @@ export function SeoController() {
     }
     const canonical = base + pathname;
     const tmpl = settings.title_template || "{title}";
+    // A title that already names the company is used as written, so the name is never repeated.
+    const withBrand = (t) => (String(t).includes(COMPANY) ? t : tmpl.replace("{title}", t));
     const routeDef = SEO_ROUTE_MAP[pathname] || null;
     const override = (settings.pages || {})[pathname] || {};
     const detail = pageSeo && pageSeo.path === pathname ? pageSeo : null;
@@ -73,10 +76,10 @@ export function SeoController() {
     if (detail) {
       // A page that supplies its own SEO (service areas, articles, case studies) still yields to
       // what the admin entered for that exact address under SEO & GEO > Per-page overrides.
-      // An article's SEO title that already carries the brand ("… | Intrinsic") is used as written.
+      // An article's SEO title that already carries the brand ("… | Intrinsic Technology Group") is used as written.
       const detailTitle = override.title || detail.title;
       const exact = !override.title && detail.titleExact;
-      title = detailTitle ? (exact ? detailTitle : tmpl.replace("{title}", detailTitle)) : settings.default_title;
+      title = detailTitle ? (exact ? detailTitle : withBrand(detailTitle)) : settings.default_title;
       description = override.description || detail.description || settings.default_description;
       keywords = override.keywords || detail.keywords || settings.default_keywords;
       image = override.og_image || detail.image || settings.default_og_image;
@@ -84,14 +87,14 @@ export function SeoController() {
       type = detail.type || "article";
       extraLd = detail.jsonLd || [];
     } else if (pathname === "/") {
-      title = override.title ? tmpl.replace("{title}", override.title) : settings.default_title;
+      title = override.title ? withBrand(override.title) : settings.default_title;
       description = override.description || settings.default_description;
       keywords = override.keywords || settings.default_keywords;
       image = override.og_image || settings.default_og_image;
       robots = override.robots || settings.robots_default;
     } else {
       const baseTitle = override.title || (routeDef && routeDef.title);
-      title = baseTitle ? tmpl.replace("{title}", baseTitle) : settings.default_title;
+      title = baseTitle ? withBrand(baseTitle) : settings.default_title;
       description = override.description || (routeDef && routeDef.description) || settings.default_description;
       keywords = override.keywords || settings.default_keywords;
       image = override.og_image || settings.default_og_image;

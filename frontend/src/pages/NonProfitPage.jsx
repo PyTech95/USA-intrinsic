@@ -57,7 +57,7 @@ const Hero = () => (
         <Kicker testId="np-hero-eyebrow">Non-Profit Organizations</Kicker>
         <h1 className="font-serif leading-[1.12] animate-fade-up" data-testid="np-hero-title">Technology Management<br className="hidden lg:inline" /> for Non-Profit Organizations</h1>
         <Copy className="mt-5 animate-fade-up">Reliable technology, stronger information protection, and clear oversight for the people and programs advancing your mission.</Copy>
-        <Copy className="mt-4 animate-fade-up">Intrinsic brings managed IT, cybersecurity, cloud, governance, and strategic guidance together in one accountable technology relationship.</Copy>
+        <Copy className="mt-4 animate-fade-up">Intrinsic Technology Group brings managed IT, cybersecurity, cloud, governance, and strategic guidance together in one accountable technology relationship.</Copy>
         <div className="mt-7 animate-fade-up"><FlatBtn testId="np-hero-cta">Talk to Our Team</FlatBtn></div>
       </div>
       <div className="lg:col-span-7 flex justify-end animate-fade-in">
@@ -78,7 +78,7 @@ const Managed = () => (
   <Split id="np-managed" bg="#e5f4f1" eyebrow="Managed Technology & Support" title={<>Reliable Technology for the<br className="hidden lg:inline" /> People Doing the Work</>} textCol={6} artCol={6}
     art={<Art src="/images/np-support.png" alt="Support, people and devices connected above an organization's building" testId="np-managed-grid" max={440} w={1305} h={984} />}>
     <Copy className="mt-5">Your team needs technology that works — and a responsive partner who understands how non-profits operate.</Copy>
-    <Copy className="mt-4">Intrinsic provides managed IT and ongoing support to keep your systems secure, reliable, and ready for what's next.</Copy>
+    <Copy className="mt-4">Intrinsic Technology Group provides managed IT and ongoing support to keep your systems secure, reliable, and ready for what's next.</Copy>
     <Copy className="mt-4">We help you reduce disruption, improve productivity, and get the most from the tools your team uses every day.</Copy>
     <Copy className="mt-4">From day-to-day support to long-term planning, we deliver practical solutions that help your people do more for your mission.</Copy>
   </Split>
@@ -88,14 +88,14 @@ const Security = () => (
   <Split id="np-security" bg="#24675d" tone={dark} eyebrow="Information Protection & Governance" title={<>Protecting Information and<br className="hidden lg:inline" /> Managing Responsibility</>} textCol={6} artCol={6}
     art={<Art src="/images/np-protect.png" alt="Protect access, secure systems, monitor activity, maintain oversight" testId="np-security-chips" max={600} w={1368} h={365} />}>
     <Copy className="mt-5">Non-profits handle sensitive information about the people they serve, their supporters, and their teams. Protecting this information is essential to maintaining trust and fulfilling your mission.</Copy>
-    <Copy className="mt-4">Intrinsic helps you strengthen security, manage risk, and meet compliance requirements through practical, right-sized governance and security solutions. We provide day-to-day guidance and tools to help your organization operate securely.</Copy>
+    <Copy className="mt-4">Intrinsic Technology Group helps you strengthen security, manage risk, and meet compliance requirements through practical, right-sized governance and security solutions. We provide day-to-day guidance and tools to help your organization operate securely.</Copy>
   </Split>
 );
 
 const Cloud = () => (
   <Stack id="np-cloud" bg="#fefeff" eyebrow="Cloud, Data & Continuity" title="Connecting the Systems Behind Your Mission"
     art={<Art src="/images/np-cloud.png" alt="Cloud and collaboration, system integration, data and reporting, backup and recovery" testId="np-cloud-cards" max={1176} w={1400} h={235} />}>
-    <Copy className="mt-5">Your organization depends on a connected ecosystem of cloud services, data, and applications to serve your community. Intrinsic helps you design, implement, and manage a modern, secure environment that keeps your information accessible, protected, and ready for what's next.</Copy>
+    <Copy className="mt-5">Your organization depends on a connected ecosystem of cloud services, data, and applications to serve your community. Intrinsic Technology Group helps you design, implement, and manage a modern, secure environment that keeps your information accessible, protected, and ready for what's next.</Copy>
   </Stack>
 );
 
@@ -103,7 +103,7 @@ const Model = () => (
   <Stack id="np-planning" bg="#e0f2fe" eyebrow="One Accountable Technology Relationship" title="From Immediate Priorities to Ongoing Improvement"
     art={<ImageMotion src="/images/np-model.png" alt="Understand, stabilize, manage, improve" testId="np-steps" max={1176} className="w-full" w={1395} h={206} paths={[{ d: "M120 60 L1275 60", dur: 7, r: 3 }]} />}
     note="This approach helps you build a stronger, more resilient technology environment that supports your mission today and grows with you tomorrow.">
-    <Copy className="mt-5">Intrinsic follows a structured operating model from the beginning of the relationship through ongoing service delivery.</Copy>
+    <Copy className="mt-5">Intrinsic Technology Group follows a structured operating model from the beginning of the relationship through ongoing service delivery.</Copy>
   </Stack>
 );
 
@@ -111,7 +111,7 @@ const Why = () => (
   <Split id="np-why" bg="#dbf0eb" eyebrow="Non-Profit Experience" title={<>Your Organization Defines<br className="hidden lg:inline" /> the Requirements</>} textCol={6} artCol={6}
     art={<Art src="/images/np-skyline.png" alt="Community skyline with trees" testId="np-why-image" max={600} w={1385} h={597} />}>
     <Copy className="mt-5">Every non-profit is unique. Your programs, communities, funding models, and operating requirements all shape your technology needs.</Copy>
-    <Copy className="mt-4">Intrinsic takes the time to understand your environment and goals, then delivers right-sized solutions that support your mission and set you up for long-term success.</Copy>
+    <Copy className="mt-4">Intrinsic Technology Group takes the time to understand your environment and goals, then delivers right-sized solutions that support your mission and set you up for long-term success.</Copy>
   </Split>
 );
 

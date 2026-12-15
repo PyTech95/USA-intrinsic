@@ -1,4 +1,4 @@
-// Content for Intrinsic home page — text sourced verbatim from the Home Page PDF.
+// Content for Intrinsic Technology Group home page — text sourced verbatim from the Home Page PDF.
 
 export const nav = [
   { label: "AI", to: "/services/ai", items: [
@@ -79,12 +79,12 @@ export const securityChips = [
 ];
 
 export const industries = [
-  { name: "Healthcare", color: "#108474", body: "For healthcare organizations, technology availability directly impacts patient care. Intrinsic designs and manages secure, reliable environments that support HIPAA requirements, protect patient information, and keep critical systems available when they matter most.", image: "https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxoZWFsdGhjYXJlJTIwdGVjaG5vbG9neXxlbnwwfHx8Ymx1ZXwxNzg4ODk1NzgyfDA&ixlib=rb-4.1.0&q=85" },
-  { name: "Legal", color: "#084c98", body: "Law firms handle privileged information every day and face rising expectations from clients, courts, and insurers. Intrinsic delivers secure, always-available technology environments that protect confidentiality, support compliance, and keep attorneys productive wherever they work.", image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=80" },
-  { name: "Financial Services", color: "#1b61be", body: "Financial organizations operate in an environment where security, compliance, and data protection are critical. Intrinsic helps financial firms maintain secure technology environments that support regulatory requirements, protect sensitive information, and strengthen operational resilience.", image: "https://images.unsplash.com/photo-1578999509166-2ba43795234d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxmaW5hbmNpYWwlMjBzZXJ2aWNlcyUyMG9mZmljZXxlbnwwfHx8Ymx1ZXwxNzg4ODk1NzgyfDA&ixlib=rb-4.1.0&q=85" },
-  { name: "Construction", color: "#faaf6a", body: "Construction moves fast and operates across multiple locations. Intrinsic keeps your office, your job sites and your field teams connected — with secure devices, reliable systems and technology that doesn't slow down the work.", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBvZmZpY2V8ZW58MHx8fHwxNzg4ODk1Nzg4fDA&ixlib=rb-4.1.0&q=85" },
-  { name: "Non-Profit", color: "#d4883a", body: "Nonprofit organizations carry significant responsibility to their donors, their beneficiaries, and their boards. Intrinsic provides secure, reliable technology that protects sensitive information, supports compliance, and lets your team focus on the mission.", image: "https://images.pexels.com/photos/7988663/pexels-photo-7988663.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
-  { name: "Retail", color: "#6b7a78", body: "Retail runs on uptime — point-of-sale, inventory, e-commerce, and customer data all depend on reliable, secure systems. Intrinsic keeps stores and back-office connected, protects payment and customer information, and scales technology as your footprint grows.", image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80" },
+  { name: "Healthcare", color: "#108474", body: "For healthcare organizations, technology availability directly impacts patient care. Intrinsic Technology Group designs and manages secure, reliable environments that support HIPAA requirements, protect patient information, and keep critical systems available when they matter most.", image: "https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxoZWFsdGhjYXJlJTIwdGVjaG5vbG9neXxlbnwwfHx8Ymx1ZXwxNzg4ODk1NzgyfDA&ixlib=rb-4.1.0&q=85" },
+  { name: "Legal", color: "#084c98", body: "Law firms handle privileged information every day and face rising expectations from clients, courts, and insurers. Intrinsic Technology Group delivers secure, always-available technology environments that protect confidentiality, support compliance, and keep attorneys productive wherever they work.", image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1400&q=80" },
+  { name: "Financial Services", color: "#1b61be", body: "Financial organizations operate in an environment where security, compliance, and data protection are critical. Intrinsic Technology Group helps financial firms maintain secure technology environments that support regulatory requirements, protect sensitive information, and strengthen operational resilience.", image: "https://images.unsplash.com/photo-1578999509166-2ba43795234d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxmaW5hbmNpYWwlMjBzZXJ2aWNlcyUyMG9mZmljZXxlbnwwfHx8Ymx1ZXwxNzg4ODk1NzgyfDA&ixlib=rb-4.1.0&q=85" },
+  { name: "Construction", color: "#faaf6a", body: "Construction moves fast and operates across multiple locations. Intrinsic Technology Group keeps your office, your job sites and your field teams connected — with secure devices, reliable systems and technology that doesn't slow down the work.", image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNTl8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBvZmZpY2V8ZW58MHx8fHwxNzg4ODk1Nzg4fDA&ixlib=rb-4.1.0&q=85" },
+  { name: "Non-Profit", color: "#d4883a", body: "Nonprofit organizations carry significant responsibility to their donors, their beneficiaries, and their boards. Intrinsic Technology Group provides secure, reliable technology that protects sensitive information, supports compliance, and lets your team focus on the mission.", image: "https://images.pexels.com/photos/7988663/pexels-photo-7988663.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" },
+  { name: "Retail", color: "#6b7a78", body: "Retail runs on uptime — point-of-sale, inventory, e-commerce, and customer data all depend on reliable, secure systems. Intrinsic Technology Group keeps stores and back-office connected, protects payment and customer information, and scales technology as your footprint grows.", image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=80" },
 ];
 
 export const businessChips = [
@@ -196,7 +196,7 @@ export const jobs = [
       "Run discovery calls and translate needs into solutions",
       "Partner with engineering to scope proposals",
       "Manage the pipeline and hit revenue targets",
-      "Represent Intrinsic with professionalism and integrity",
+      "Represent Intrinsic Technology Group with professionalism and integrity",
     ],
     requirements: [
       "2+ years in B2B sales, ideally technology or MSP",
@@ -247,31 +247,31 @@ export const caseStudies = [
   {
     tag: "Nonprofit · Business Intelligence & Power BI",
     title: "Turning Data into Actionable Insights",
-    body: "A nonprofit organization needed a better way to measure program outcomes across multiple locations. Intrinsic replaced manual spreadsheet reporting with an interactive Power BI solution, saving 40+ staff hours monthly and cutting licensing costs by an estimated 40%.",
+    body: "A nonprofit organization needed a better way to measure program outcomes across multiple locations. Intrinsic Technology Group replaced manual spreadsheet reporting with an interactive Power BI solution, saving 40+ staff hours monthly and cutting licensing costs by an estimated 40%.",
     stat: "40+ hrs saved / mo",
   },
   {
     tag: "Professional Services · Salesforce CRM & SSO Integration",
     title: "Centralizing Relationships, Eliminating Friction",
-    body: "A professional services organization needed a CRM that worked with their existing Microsoft stack — not against it. Intrinsic implemented Salesforce Sales Cloud with single sign-on and automatic activity capture, achieving 95% adoption in 30 days.",
+    body: "A professional services organization needed a CRM that worked with their existing Microsoft stack — not against it. Intrinsic Technology Group implemented Salesforce Sales Cloud with single sign-on and automatic activity capture, achieving 95% adoption in 30 days.",
     stat: "95% adoption",
   },
   {
     tag: "Communications · Cloud Migration & Domain Consolidation",
     title: "One Brand, One Identity, Zero Downtime",
-    body: "Following a corporate rebrand, a communications firm needed to consolidate four email domains and 50+ SharePoint sites into a single Microsoft 365 identity. Intrinsic completed the migration with zero downtime and resolved 15+ orphaned permission sets along the way.",
+    body: "Following a corporate rebrand, a communications firm needed to consolidate four email domains and 50+ SharePoint sites into a single Microsoft 365 identity. Intrinsic Technology Group completed the migration with zero downtime and resolved 15+ orphaned permission sets along the way.",
     stat: "Zero downtime",
   },
   {
     tag: "Manufacturing · Azure Cloud Infrastructure",
     title: "Moving to the Cloud Without Losing What Works",
-    body: "A manufacturing company needed to move its production management system to the cloud while keeping the application their teams depended on. Intrinsic migrated to Azure with zero disruption, 99.9% availability from day one, and costs 30% below projection.",
+    body: "A manufacturing company needed to move its production management system to the cloud while keeping the application their teams depended on. Intrinsic Technology Group migrated to Azure with zero disruption, 99.9% availability from day one, and costs 30% below projection.",
     stat: "99.9% availability",
   },
   {
     tag: "Legal · Endpoint Security & Compliance",
     title: "From Vulnerable to Verified",
-    body: "A law firm facing pressure from clients and insurers needed to close critical security gaps — fast. Intrinsic brought endpoint patch compliance from 62% to 98% in 30 days and gave the firm on-demand compliance reporting.",
+    body: "A law firm facing pressure from clients and insurers needed to close critical security gaps — fast. Intrinsic Technology Group brought endpoint patch compliance from 62% to 98% in 30 days and gave the firm on-demand compliance reporting.",
     stat: "62% → 98%",
   },
 ];

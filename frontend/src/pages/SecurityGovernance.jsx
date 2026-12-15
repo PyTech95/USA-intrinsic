@@ -3,6 +3,7 @@ import { ArrowRight, HeartPulse, BarChart3, Users, FileText, HardHat } from "luc
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
+import RelatedArticle, { ARTICLES } from "../components/shared/RelatedArticle";
 import { GovHeroBackdrop, GovHeroPanels, PracticePanes, GovOngoingArcs } from "../components/governance/GovernanceGraphics";
 
 /* ---------- shared eyebrow (amber tick + label) ---------- */
@@ -34,7 +35,7 @@ const Hero = () => (
           Organizations face a growing set of responsibilities around technology, cybersecurity, information, and AI. Those responsibilities may come from regulation, clients, contracts, insurers, internal policies, or the nature of the information the organization handles.
         </p>
         <p className="text-[#2f3d5e] text-[15px] leading-[1.45] mt-4 animate-fade-up" style={{ animationDelay: "220ms" }}>
-          Intrinsic helps organizations turn those requirements into a practical governance program—establishing appropriate policies and controls, assigning responsibility, maintaining documentation and evidence, and providing ongoing oversight as requirements and technology change.
+          Intrinsic Technology Group helps organizations turn those requirements into a practical governance program—establishing appropriate policies and controls, assigning responsibility, maintaining documentation and evidence, and providing ongoing oversight as requirements and technology change.
         </p>
         <div className="mt-6 animate-fade-up" style={{ animationDelay: "300ms" }}>
           <button type="button" data-contact-trigger className="gc-hero-btn" data-testid="gc-hero-cta">
@@ -62,7 +63,7 @@ const Practice = () => (
         <span className="block w-[42px] h-[2px] bg-[#f2a91c] mt-2" />
         <h2 className="font-serif text-[#1a44c4] font-normal text-[36px] sm:text-[44px] lg:text-[50px] leading-[1.06] tracking-[-0.01em] mt-[31px]">From Requirements<br className="hidden sm:block" /> to Evidence</h2>
         <p className="text-[#2b3550] text-[16px] leading-[1.42] mt-5">Effective governance requires more than written policies. Organizations need to understand what applies to them, determine how requirements will be addressed, implement appropriate controls, and demonstrate that those controls are being maintained.</p>
-        <p className="text-[#2b3550] text-[16px] leading-[1.42] mt-4">Intrinsic supports that process across four connected areas:</p>
+        <p className="text-[#2b3550] text-[16px] leading-[1.42] mt-4">Intrinsic Technology Group supports that process across four connected areas:</p>
       </Reveal>
 
       <Reveal className="lg:col-span-12 xl:col-span-7 xl:pt-2" delay={120}>
@@ -102,7 +103,7 @@ const Practices = () => (
           <h2 className="font-serif text-white font-normal text-[36px] sm:text-[44px] lg:text-[50px] leading-[1.06] tracking-[-0.01em] mt-[31px]">Governance Across<br className="hidden sm:block" /> Technology, Security, and AI</h2>
         </Reveal>
         <Reveal className="lg:col-span-5 lg:pt-4" delay={100}>
-          <p className="text-white/90 text-[15px] leading-[1.42]">Intrinsic helps organizations establish and maintain governance practices across their broader technology environment. Our approach is designed to be practical, aligned with the organization's operations, and responsive to changing requirements.</p>
+          <p className="text-white/90 text-[15px] leading-[1.42]">Intrinsic Technology Group helps organizations establish and maintain governance practices across their broader technology environment. Our approach is designed to be practical, aligned with the organization's operations, and responsive to changing requirements.</p>
         </Reveal>
       </div>
 
@@ -139,7 +140,7 @@ const Industries = () => (
         </Reveal>
         <Reveal className="lg:col-span-6 lg:pt-4" delay={100}>
           <p className="text-[#2b3550] text-[15px] leading-[1.42]">Governance should reflect the organization—not simply a standard checklist. Industry, information handled, contractual commitments, clients, insurers, and applicable regulation can materially change the controls an organization needs.</p>
-          <p className="text-[#2b3550] text-[15px] leading-[1.42] mt-3">Intrinsic brings this context into the governance process.</p>
+          <p className="text-[#2b3550] text-[15px] leading-[1.42] mt-3">Intrinsic Technology Group brings this context into the governance process.</p>
         </Reveal>
       </div>
 
@@ -204,7 +205,8 @@ const Ongoing = () => (
         <span className="block w-[42px] h-[2px] bg-[#f2a91c] mt-2" />
         <h2 className="font-serif text-white font-normal text-[36px] sm:text-[44px] lg:text-[50px] leading-[1.06] tracking-[-0.01em] mt-[31px]">Maintaining the Program</h2>
         <p className="text-white text-[15px] leading-[1.45] mt-4">Requirements change. Technology changes. Controls change.</p>
-        <p className="text-white/85 text-[14.5px] leading-[1.45] mt-4 max-w-[640px]">Intrinsic provides ongoing governance support to maintain policies and documentation, review control status, coordinate assessments, track remediation, evaluate changes in the environment, and identify matters requiring management attention.</p>
+        <p className="text-white/85 text-[14.5px] leading-[1.45] mt-4 max-w-[640px]">Intrinsic Technology Group provides ongoing governance support to maintain policies and documentation, review control status, coordinate assessments, track remediation, evaluate changes in the environment, and identify matters requiring management attention.</p>
+        <RelatedArticle items={[ARTICLES.wealthManagement]} testId="gc-related-article" tone="dark" />
       </Reveal>
       <Reveal className="lg:col-span-5 relative lg:pl-14" delay={120}>
         <span className="go-rule hidden lg:block" />
@@ -217,7 +219,7 @@ const Ongoing = () => (
       </Reveal>
     </div>
     <div className="relative z-10 pt-10">
-      <p className="container-x text-white/45 text-[11.5px] leading-relaxed max-w-[720px]">Intrinsic supports the implementation and management of technology and security controls associated with applicable requirements. Intrinsic does not provide legal advice, certification, or an independent determination of regulatory compliance.</p>
+      <p className="container-x text-white/45 text-[11.5px] leading-relaxed max-w-[720px]">Intrinsic Technology Group supports the implementation and management of technology and security controls associated with applicable requirements. Intrinsic Technology Group does not provide legal advice, certification, or an independent determination of regulatory compliance.</p>
     </div>
   </section>
 );

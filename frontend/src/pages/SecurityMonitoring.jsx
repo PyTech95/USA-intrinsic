@@ -18,7 +18,7 @@ const Hero = () => (
           Centralized Security Visibility Across Your Environment
         </h1>
         <p className="text-[#2b3550] text-[15.5px] leading-[1.45] mt-5 max-w-[440px] animate-fade-up" style={{ animationDelay: "160ms" }}>
-          Intrinsic SIEM brings together the signals from your endpoints, networks, cloud, applications, and more — so you can detect threats early, correlate what matters, and prioritize the right actions.
+          Intrinsic Technology Group SIEM brings together the signals from your endpoints, networks, cloud, applications, and more — so you can detect threats early, correlate what matters, and prioritize the right actions.
         </p>
         <div className="mt-7 animate-fade-up" style={{ animationDelay: "240ms" }}>
           <button type="button" data-contact-trigger className="gc-hero-btn" data-testid="siem-hero-cta">
@@ -44,7 +44,7 @@ const Intro = () => (
       </Reveal>
       <Reveal className="lg:col-span-6 relative lg:pl-12" delay={100}>
         <span className="go-rule sm-rule hidden lg:block" />
-        <p className="text-[#2b3550] text-[15px] leading-[1.45]">Intrinsic SIEM does more than collect and store data. We analyze, correlate, and contextualize signals across your entire environment to uncover real threats, reduce noise, and help you take action faster.</p>
+        <p className="text-[#2b3550] text-[15px] leading-[1.45]">Intrinsic Technology Group SIEM does more than collect and store data. We analyze, correlate, and contextualize signals across your entire environment to uncover real threats, reduce noise, and help you take action faster.</p>
         <a href="#siem-together" className="sm-link mt-5" data-testid="siem-learn-more">Learn More&nbsp;<ArrowRight size={14} strokeWidth={2.4} className="inline-block align-[-2px]" /></a>
       </Reveal>
     </div>
@@ -58,7 +58,7 @@ const Together = () => (
       <Reveal className="text-center max-w-[900px] mx-auto">
         <p className="gp2-eyebrow" style={{ color: "#f2a91c", letterSpacing: "0.2em" }}>Security Monitoring Built Around Your Environment</p>
         <h2 className="font-serif text-[#12306e] font-normal text-[36px] sm:text-[44px] lg:text-[50px] leading-[1.08] mt-3">Bringing It All Together</h2>
-        <p className="text-[#2b3550] text-[15.5px] leading-[1.45] mt-5">Intrinsic SIEM ingests data from across your environment — endpoints, servers, cloud platforms, networks, security tools, and applications — normalizes and correlates it, and provides the visibility you need to detect, respond, and stay ahead of what's next.</p>
+        <p className="text-[#2b3550] text-[15.5px] leading-[1.45] mt-5">Intrinsic Technology Group SIEM ingests data from across your environment — endpoints, servers, cloud platforms, networks, security tools, and applications — normalizes and correlates it, and provides the visibility you need to detect, respond, and stay ahead of what's next.</p>
       </Reveal>
       <Reveal className="mt-10 lg:mt-12" delay={120}>
         <SiemInfographic className="hidden md:block max-w-[1040px] mx-auto" />
@@ -106,7 +106,7 @@ const Compliance = () => (
         <p className="gp3-eyebrow">Regulated Environments</p>
         <GoldRule />
         <h2 className="font-serif text-white font-normal text-[34px] sm:text-[40px] lg:text-[46px] leading-[1.08] mt-4">Built for Compliance<br className="hidden sm:block" /> and Resilience</h2>
-        <p className="text-white/90 text-[15px] leading-[1.45] mt-5 max-w-[560px]">Intrinsic SIEM helps organizations in regulated industries meet compliance requirements by providing the visibility, monitoring, and reporting needed to support frameworks such as HIPAA, CMMC, SOC 2, NYDFS and more.</p>
+        <p className="text-white/90 text-[15px] leading-[1.45] mt-5 max-w-[560px]">Intrinsic Technology Group SIEM helps organizations in regulated industries meet compliance requirements by providing the visibility, monitoring, and reporting needed to support frameworks such as HIPAA, CMMC, SOC 2, NYDFS and more.</p>
       </Reveal>
       <Reveal className="lg:col-span-5 relative lg:pl-14" delay={120}>
         <span className="go-rule hidden lg:block" />
@@ -130,7 +130,7 @@ const CTA = () => (
       <Reveal className="max-w-[640px]">
         <p className="gp2-eyebrow" style={{ color: "#f2a91c" }}>Ready to Strengthen Your Security?</p>
         <h2 className="font-serif text-white font-normal text-[32px] sm:text-[38px] lg:text-[42px] leading-[1.1] mt-3">Bring Your Security Data Together.</h2>
-        <p className="text-white/90 text-[15px] leading-[1.45] mt-4">Talk to our team about how Intrinsic SIEM can help you detect, respond, and stay ahead of what's next.</p>
+        <p className="text-white/90 text-[15px] leading-[1.45] mt-4">Talk to our team about how Intrinsic Technology Group SIEM can help you detect, respond, and stay ahead of what's next.</p>
         <div className="mt-7">
           <button type="button" data-contact-trigger className="gc-hero-btn" data-testid="siem-cta-btn">
             <span>Talk to Our Team</span><ArrowRight size={15} strokeWidth={2.2} />

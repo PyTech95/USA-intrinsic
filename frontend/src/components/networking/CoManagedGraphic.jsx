@@ -8,7 +8,7 @@ export const CoManagedGraphic = ({ className = "" }) => (
   <svg viewBox="0 0 620 480" className={className} aria-hidden="true" data-testid="comanaged-graphic">
     <defs><linearGradient id="cm-core" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#1b61be" /><stop offset="100%" stopColor="#00388e" /></linearGradient></defs>
     <text x="90" y="62" textAnchor="middle" className="perim-label" fill="#00388e">YOUR IT TEAM</text>
-    <text x="530" y="62" textAnchor="middle" className="perim-label" fill="#00388e">INTRINSIC</text>
+    <text x="530" y="50" textAnchor="middle" className="perim-label" fill="#00388e"><tspan x="530">INTRINSIC</tspan><tspan x="530" dy="13">TECHNOLOGY GROUP</tspan></text>
     <text x="310" y="62" textAnchor="middle" className="perim-label" fill="#6b7a78">ONE OPERATING MODEL</text>
     {LEFT.map((n, i) => (
       <g key={n.l}>

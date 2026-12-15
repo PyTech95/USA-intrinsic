@@ -8,10 +8,10 @@ CHALLENGE = "\n".join([
 ])
 
 APPROACH = "\n".join([
-    "Intrinsic began by reviewing the organization's reporting processes, data sources, user requirements, and access needs. Working with program and leadership teams, we defined the measures, reporting views, and comparisons required at both the individual-site and network levels.",
+    "Intrinsic Technology Group began by reviewing the organization's reporting processes, data sources, user requirements, and access needs. Working with program and leadership teams, we defined the measures, reporting views, and comparisons required at both the individual-site and network levels.",
     "We then designed and implemented a Power BI reporting environment that consolidated survey results, attendance records, assessment scores, and program information into a unified data model. Interactive dashboards allowed users to examine performance by year, location, program, reporting period, and demographic group without manually rebuilding reports.",
     "Role-based security was incorporated into the architecture, so each location could access its own information while network leadership retained organization-wide visibility.",
-    "Intrinsic also evaluated Power BI Pro, Premium Per User, and Microsoft Fabric to establish a practical deployment and licensing model aligned with the organization's requirements and anticipated use.",
+    "Intrinsic Technology Group also evaluated Power BI Pro, Premium Per User, and Microsoft Fabric to establish a practical deployment and licensing model aligned with the organization's requirements and anticipated use.",
     "The engagement included data architecture, dashboard development, identity and access configuration, testing, phased implementation, technical documentation, and knowledge-transfer sessions. This gave the internal team the ability to manage the reporting environment and extend it as program requirements evolved.",
     "Program teams can now compare year-over-year performance, identify effective interventions, and prepare funder-ready reporting in minutes rather than days. By replacing manual consolidation with a unified reporting environment, the organization has improved data accuracy, accelerated decision-making, and recovered an estimated 480 staff hours annually.",
     "The licensing review also reduced projected costs by approximately 40 percent.",
@@ -39,7 +39,7 @@ UPDATE = {
     "results": RESULTS,
     "image": "/images/cases/case-bi.webp",
     "heroBg": "#e9eef6",
-    "about": "Intrinsic Technology Group provides managed IT services, cybersecurity, cloud services, infrastructure management, endpoint protection, managed print, help desk services, and onsite IT support to small and midsize organizations. Headquartered in New York City, Intrinsic works with businesses across healthcare, financial services, legal, construction, nonprofit, and retail sectors through a coordinated technology relationship that reduces the cost and complexity of working with multiple vendors. Supported by AI-enabled automation and a live help desk, Intrinsic delivers secure, reliable technology tailored to each organization's needs. Intrinsic Technology Group is a proud women-owned and minority-owned business.",
+    "about": "Intrinsic Technology Group provides managed IT services, cybersecurity, cloud services, infrastructure management, endpoint protection, managed print, help desk services, and onsite IT support to small and midsize organizations. Headquartered in New York City, Intrinsic Technology Group works with businesses across healthcare, financial services, legal, construction, nonprofit, and retail sectors through a coordinated technology relationship that reduces the cost and complexity of working with multiple vendors. Supported by AI-enabled automation and a live help desk, Intrinsic Technology Group delivers secure, reliable technology tailored to each organization's needs. Intrinsic Technology Group is a proud women-owned and minority-owned business.",
     "contact_phone": "212-643-4808",
     "contact_linkedin": "https://www.linkedin.com/company/intrinsic",
     "pdf": "https://customer-assets-0z36b82j.emergentagent.net/job_deploy-now-160/artifacts/8iwvg631_CASE%20STUDY%20%C2%B7%20NONPROFIT2.pdf",

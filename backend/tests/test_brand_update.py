@@ -170,7 +170,7 @@ class TestBrandUpdate:
             backup = await db.content_backups.find_one({"collection": "settings", "doc.key": "seo"})
             return first, second, seo, record, backup
         first, second, seo, record, backup = run(go())
-        assert first[-1] == KEY and second == []
+        assert KEY in first and second == []
         assert seo["site_name"] == "Intrinsic Technology"
         # 5 SEO fields and 3 email fields; job, client quote, service brief and article; 7 image swaps; 1 text
         assert record["result"] == "settings: 8, content: 4, logo_overrides: 7, editor_text: 1"
@@ -184,12 +184,94 @@ class TestBrandUpdate:
         assert run(go()) == ("settings: 0, content: 0, logo_overrides: 0, editor_text: 0", 0)
 
 
+class TestFullNameEverywhere:
+    """15 Dec 2026: the name is written in full in saved text too, in page copy and in SEO fields."""
+    V2 = "brand-full-name-everywhere-v2"
+
+    def seeded(self):
+        async def go():
+            db = fresh_db()
+            await db.settings.insert_one({
+                "key": "seo", "site_name": FULL, "title_template": "{title} | " + FULL,
+                "default_title": "Managed IT & Cybersecurity in New York | Intrinsic",
+                "organization": {"name": FULL, "legal_name": "Intrinsic Technology Group, Inc.", "email": "consulting@intrinsicamerica.com",
+                                 "same_as": ["https://www.linkedin.com/company/intrinsic-tech-group"]},
+                "geo": {"faqs": [{"q": "Does Intrinsic Technology Group support HIPAA?", "a": "Yes. Intrinsic aligns security governance to HIPAA."}]},
+                "pages": {"/about": {"title": "About Intrinsic | Managed IT in NYC", "description": "Intrinsic Technology Group manages IT."},
+                          "/contact": {"title": "Contact Intrinsic | IT Support New York", "description": "Talk to Intrinsic about managed IT."}}})
+            await db.settings.insert_one({"key": "email", "gmail_address": "Intrinsic.Team@example.com", "smtp_password": "Intrinsic not-a-real-password",
+                                          "from_name": "The Intrinsic Team", "subject": "Thanks for writing to Intrinsic", "body": "Hi {{name}},\n\nIntrinsic has your message."})
+            await db.site.insert_one({"key": "content", "hero_h1": "Security Isn\u2019t an Add-On. It\u2019s Intrinsic.",
+                                      "hero_paragraph": "Intrinsic provides complete oversight of your technology environment."})
+            await db.blogs.insert_one({"id": "b1", "slug": "working-with-intrinsic", "title": "Working With Intrinsic", "published": True,
+                                       "seo_title": "Working With a Provider | Intrinsic", "content": "Intrinsic's team reviews the environment. See [our services](/services/managed-it)."})
+            await db.case_studies.insert_one({"id": "c1", "title": "How Intrinsic Consolidated Four Domains", "about": "Intrinsic provides managed IT.",
+                                              "approach": ["Intrinsic planned the migration."], "quote": "Intrinsic kept us running.", "pdf": "/briefs/intrinsic-case.pdf"})
+            await db.testimonials.insert_one({"id": "t1", "quote": "Intrinsic feels like an extension of our business."})
+            await db.service_briefs.insert_one({"id": "s1", "title": "Managed IT Services", "summary": "How Intrinsic operates your systems.", "file": "/briefs/intrinsic-managed-it.pdf"})
+            await db.live_edits.insert_many([{"id": "e1", "path": "/services/ai-readiness-assessment", "selector": "p", "label": "Text", "props": {"text": "Intrinsic evaluates these areas."}},
+                                             {"id": "e2", "path": "/", "selector": "h2", "label": "Text", "props": {"text": "It\u2019s Intrinsic."}},
+                                             {"id": "e3", "path": "/about", "selector": "h2", "label": "The Challenge \u203a Heading: \"About Intrinsic\"", "props": {"fontSize": "22"}}])
+            first = await content_updates.apply_full_name_everywhere(db, self.V2)
+            second = await content_updates.apply_full_name_everywhere(db, self.V2)
+            return db, first, second
+        return run(go())
+
+    def test_saved_seo_text_names_the_company_in_full(self):
+        db, first, second = self.seeded()
+        seo = run(db.settings.find_one({"key": "seo"}))
+        assert seo["default_title"] == "Managed IT & Cybersecurity in New York | " + FULL
+        assert seo["pages"]["/about"] == {"title": "About " + FULL + " | Managed IT in NYC", "description": FULL + " manages IT."}
+        assert seo["pages"]["/contact"] == {"title": "Contact " + FULL + " | IT Support New York", "description": "Talk to " + FULL + " about managed IT."}
+        assert seo["geo"]["faqs"][0]["a"] == "Yes. " + FULL + " aligns security governance to HIPAA."
+        assert seo["organization"] == {"name": FULL, "legal_name": "Intrinsic Technology Group, Inc.", "email": "consulting@intrinsicamerica.com",
+                                       "same_as": ["https://www.linkedin.com/company/intrinsic-tech-group"]}
+        assert seo["key"] == "seo" and seo["title_template"] == "{title} | " + FULL
+        # a saved title that names the company is then used as written: the name appears once
+        html = run(ssr_render.render("/about", "intrinsicamerica.com", db, {**seo, "canonical_base": "https://intrinsicamerica.com"},
+                                     '<html><head><title>x</title><meta name="description" content="x" /></head><body><div id="root"></div></body></html>'))["html"]
+        assert "<title>About Intrinsic Technology Group | Managed IT in NYC</title>" in html
+
+    def test_page_text_articles_and_case_studies(self):
+        db, first, second = self.seeded()
+        site, post, case, brief = (run(db.site.find_one({})), run(db.blogs.find_one({})), run(db.case_studies.find_one({})), run(db.service_briefs.find_one({})))
+        assert site["hero_paragraph"].startswith(FULL + " provides complete oversight")
+        assert site["hero_h1"] == "Security Isn\u2019t an Add-On. It\u2019s Intrinsic."               # the adjective stays
+        assert post["content"] == FULL + "'s team reviews the environment. See [our services](/services/managed-it)."
+        assert post["seo_title"] == "Working With a Provider | " + FULL
+        assert post["title"] == "Working With Intrinsic" and post["slug"] == "working-with-intrinsic"    # the address depends on these
+        assert case["about"] == FULL + " provides managed IT." and case["approach"] == [FULL + " planned the migration."]
+        assert case["title"] == "How Intrinsic Consolidated Four Domains" and case["pdf"] == "/briefs/intrinsic-case.pdf"
+        assert case["quote"] == "Intrinsic kept us running."                                           # a client's words
+        assert brief["summary"] == "How " + FULL + " operates your systems." and brief["file"] == "/briefs/intrinsic-managed-it.pdf"
+
+    def test_quotes_sign_in_details_and_the_adjective_are_left_alone(self):
+        db, first, second = self.seeded()
+        quote, email = run(db.testimonials.find_one({})), run(db.settings.find_one({"key": "email"}))
+        edits = {e["id"]: e["props"]["text"] for e in run(db.live_edits.find({}).to_list(10)) if "text" in e["props"]}
+        assert quote["quote"] == "Intrinsic feels like an extension of our business."
+        assert email["smtp_password"] == "Intrinsic not-a-real-password" and email["gmail_address"] == "Intrinsic.Team@example.com"
+        assert email["from_name"] == "The " + FULL + " Team" and email["subject"] == "Thanks for writing to " + FULL
+        assert email["body"] == "Hi {{name}},\n\n" + FULL + " has your message."
+        assert edits == {"e1": FULL + " evaluates these areas.", "e2": "It\u2019s Intrinsic."}
+        note = run(db.live_edits.find_one({"id": "e3"}))                       # the editor's own note about an edited element
+        assert note["label"] == "The Challenge \u203a Heading: \"About " + FULL + "\"" and note["props"] == {"fontSize": "22"}
+
+    def test_runs_cleanly_twice_and_keeps_backups(self):
+        db, first, second = self.seeded()
+        assert first == "settings: 6, content: 4, editor_text: 2" and second == "settings: 0, content: 0, editor_text: 0"
+        backups = run(db.content_backups.find({"update_key": self.V2}).to_list(50))
+        assert sorted(b["collection"] for b in backups) == ["blogs", "case_studies", "live_edits", "live_edits", "service_briefs", "settings", "settings", "site"]
+        saved = next(b for b in backups if b["collection"] == "blogs")
+        assert saved["doc"]["seo_title"] == "Working With a Provider | Intrinsic"
+
+
 class TestNameInServerRenderedPages:
     def test_company_name_and_titles(self):
         assert ORG["name"] == FULL
         assert ssr_render.fit_title("Cloud Solutions Engineer") == "Cloud Solutions Engineer | " + FULL
-        # a long title falls back to the short brand, then to no brand, and is never cut
-        assert ssr_render.fit_title("A Title of Exactly Forty-Seven Characters Here!") == "A Title of Exactly Forty-Seven Characters Here! | Intrinsic"
+        # a long title is used alone (never a short form of the name) and is never cut
+        assert ssr_render.fit_title("A Title of Exactly Forty-Seven Characters Here!") == "A Title of Exactly Forty-Seven Characters Here!"
         seo = {"title_template": "{title} | " + FULL}
         assert ssr_render._full_title(ROUTES["/about"], seo) == "About Us | " + FULL
         assert ssr_render._full_title(ROUTES["/careers"], seo) == "Careers | " + FULL

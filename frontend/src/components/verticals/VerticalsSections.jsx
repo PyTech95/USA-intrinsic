@@ -34,7 +34,7 @@ export const VerticalsContext = () => (
       </Reveal>
       <Reveal delay={120} className="lg:col-span-7 space-y-5 text-[#4a5259] text-[16px] leading-[1.72]">
         <p>Industry experience provides important context for understanding the requirements surrounding an organization's technology environment. The priorities themselves are determined by how the organization operates, the information it manages, the systems it depends on, and the obligations it must meet.</p>
-        <p>Intrinsic incorporates these considerations into technology management and planning—helping determine where stronger controls are required, which systems require greater resilience, how access should be structured, and where technology investment should be prioritized.</p>
+        <p>Intrinsic Technology Group incorporates these considerations into technology management and planning—helping determine where stronger controls are required, which systems require greater resilience, how access should be structured, and where technology investment should be prioritized.</p>
         <p className="font-serif text-royal text-[20px] leading-snug border-l-[3px] border-amber pl-5">This approach allows technology decisions to reflect both industry requirements and the specific operational priorities of the organization.</p>
       </Reveal>
     </div>
