@@ -91,7 +91,7 @@ async def render(path: str, host: str, db, seo: dict, template: str) -> dict:
         return {"status": 301, "location": base + p + (f"?{query}" if query else "")}
 
     og_title = ((seo.get("pages") or {}).get(p) or {}).get("title") or ROUTES.get(p, {}).get("title", ORG["name"])
-    og_default = f"{base}/api/og/page.png?title={_q(og_title)}&label=Intrinsic%20Technology"
+    og_default = f"{base}/api/og/page.png?title={_q(og_title)}&label=Intrinsic%20Technology%20Group"
 
     # 4) known static routes
     r = ROUTES.get(p)
@@ -139,12 +139,12 @@ def _q(s: str) -> str:
 
 def _full_title(r: dict, seo: dict, override: dict = None) -> str:
     override = override or {}
-    tmpl = seo.get("title_template") or "{title} | Intrinsic Technology"
+    tmpl = seo.get("title_template") or "{title} | Intrinsic Technology Group"
     custom = (override.get("title") or "").strip()
     if r.get("kind") == "home":
         if custom:
             return tmpl.replace("{title}", custom)
-        return (seo.get("default_title") or "").strip() or "Intrinsic Technology | Managed IT, Cybersecurity & Cloud Services"
+        return (seo.get("default_title") or "").strip() or "Intrinsic Technology Group | Managed IT, Cybersecurity & Cloud Services"
     if not custom and r.get("seo_title"):
         return r["seo_title"]          # a full title tag that already carries the brand: used as written
     return tmpl.replace("{title}", custom or r["title"])
@@ -263,7 +263,7 @@ def fit_title(title: str, limit: int = 60) -> str:
     """The full title tag for a page whose title the admin writes (case study, job): with the long
     brand if it fits in `limit` characters, else the short brand, else the title alone."""
     t = (title or "").strip()
-    for brand in (" | Intrinsic Technology", " | Intrinsic"):
+    for brand in (" | Intrinsic Technology Group", " | Intrinsic"):
         if len(t + brand) <= limit:
             return t + brand
     return t
@@ -333,7 +333,7 @@ def _blog_view(post, base):
     slug = _blog_slug(post)
     title = post.get("seo_title") or post.get("title") or ""
     if "|" not in title:                      # an SEO title that already carries the brand is used as written
-        title += " | Intrinsic Technology"
+        title += " | Intrinsic Technology Group"
     desc = (post.get("seo_description") or post.get("geo_summary") or post.get("excerpt") or md_html.to_text(post.get("content"))[:180])[:300]
     og = post.get("og_image") or f"{base}/api/og/blogs/{slug}.png"
     crumbs = " / ".join(f'<a href="{path}">{esc(name)}</a>' for path, name in _article_trail(post))
@@ -359,7 +359,7 @@ _EMP = {"full time": "FULL_TIME", "full-time": "FULL_TIME", "part time": "PART_T
 
 def _job_view(job, base):
     slug = job.get("slug")
-    title = job.get("title") + " | Intrinsic Technology"
+    title = job.get("title") + " | Intrinsic Technology Group"
     descparts = [job.get("overview")] + list(job.get("responsibilities") or []) + list(job.get("requirements") or [])
     desc = fit_description(job.get("overview") or f"Open role: {job.get('title')}")
     sec = [_crumbs_html(f"/careers/{slug}"), f"<h1>{esc(job.get('title'))}</h1>",
@@ -387,7 +387,7 @@ def _job_view(job, base):
 
 
 def _error_html(template, code, base):
-    title = ("Page Not Found (404)" if code == 404 else "Page No Longer Available (410)") + " | Intrinsic Technology"
+    title = ("Page Not Found (404)" if code == 404 else "Page No Longer Available (410)") + " | Intrinsic Technology Group"
     msg = ("The page you are looking for could not be found." if code == 404
            else "This page is no longer available.")
     html = _meta_head(template, title=title, description=msg, canonical="", robots="noindex, follow",

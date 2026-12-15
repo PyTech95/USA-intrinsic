@@ -15,7 +15,7 @@ import ssr_render                             # noqa: E402
 from scripts.seed_it_partner_article import ARTICLE   # noqa: E402
 
 BASE = "https://intrinsicamerica.com"
-SEO = {"canonical_base": BASE, "title_template": "{title} | Intrinsic Technology", "geo": {"faqs": []}}
+SEO = {"canonical_base": BASE, "title_template": "{title} | Intrinsic Technology Group", "geo": {"faqs": []}}
 TEMPLATE = ('<html><head><title>x</title><meta name="description" content="x" /><meta property="og:title" content="x" />'
             '<meta property="og:description" content="x" /><meta property="og:url" content="x" /><meta property="og:type" content="x" />'
             '<meta property="og:image" content="x" /><meta name="twitter:title" content="x" /><meta name="twitter:description" content="x" />'
@@ -43,7 +43,7 @@ class TestArticleUpdate:
             return first, second, posts, other
         first, second, posts, second_article = run(go())
         assert first == ["article-choosing-it-services-partner-v1", "article-cybersecurity-managed-it-v1",
-                         "article-choosing-it-services-partner-v2"] and second == []
+                         "article-choosing-it-services-partner-v2", "brand-intrinsic-technology-group-v1"] and second == []
         assert len(posts) == 1
         post = posts[0]
         assert post["published"] is True and post["order"] == 3
@@ -89,7 +89,7 @@ class TestArticleUpdate:
             second = await content_updates.apply_content_updates(db)
             return first, second, await db.blogs.find({}).to_list(10), await db.content_backups.find({}).to_list(10)
         first, second, posts, backups = run(go())
-        assert first == ["article-choosing-it-services-partner-v2"] and second == []
+        assert first == ["article-choosing-it-services-partner-v2", "brand-intrinsic-technology-group-v1"] and second == []
         assert len(posts) == 1                                         # replaced in place, not duplicated
         post = posts[0]
         assert post["published"] is True and post["slug"] == SLUG and post["id"] == "draft-9" and post["order"] == 4
@@ -152,7 +152,7 @@ class TestArticleServerRendering:
 
     def test_resources_page_lists_the_article(self):
         html = self._render("/resources")["html"]
-        assert "<title>Resources and Insights | Intrinsic Technology</title>" in html
+        assert "<title>Resources and Insights | Intrinsic Technology Group</title>" in html
         assert f'<a href="/blog/{SLUG}">What to Look for in an IT Services Partner</a>' in html
         assert '<a href="/case-studies/a-case-study">A Case Study</a>' in html
 

@@ -61,7 +61,7 @@ export const SocDashboardLive = ({ className = "" }) => {
   return (
     <div className={`rounded-xl overflow-hidden border border-powder shadow-[0_30px_70px_-30px_rgba(9,26,54,0.45)] bg-white flex ${className}`} data-testid="soc-dashboard-live">
       <aside className="hidden md:flex flex-col w-[150px] shrink-0 text-white/85 py-4" style={{ background: "#1e4fd8" }}>
-        <div className="px-5 mb-5"><img src={logoWhite} alt="Intrinsic" className="h-6 w-auto" /></div>
+        <div className="px-5 mb-5"><img src={logoWhite} alt="Intrinsic Technology Group" width={1457} height={360} className="w-full h-auto" /></div>
         {NAV.map(({ Icon, l, on }) => (
           <div key={l} className={`flex items-center gap-2.5 px-5 py-[7px] text-[11.5px] ${on ? "bg-white/15 text-white border-l-[3px] border-[#f2a91c]" : "hover:text-white"}`}><Icon size={13} />{l}</div>
         ))}

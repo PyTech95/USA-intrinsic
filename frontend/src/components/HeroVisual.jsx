@@ -44,7 +44,7 @@ const HeroVisual = () => {
 
       {/* central protected core — Intrinsic brand mark */}
       <div className="hv-core" data-testid="hero-visual-core">
-        <img src="/favicon.svg" alt="Intrinsic" className="hv-core-logo" />
+        <img src="/favicon.svg" alt="Intrinsic Technology Group" className="hv-core-logo" />
       </div>
 
       {/* service nodes */}

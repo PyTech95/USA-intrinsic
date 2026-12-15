@@ -18,7 +18,7 @@ logger = logging.getLogger(__name__)
 # Managed email proxy. CONSTANT (survives deployment) — never read from env.
 EMAIL_BASE_URL = "https://integrations.emergentagent.com"
 EMAIL_KEY = os.environ.get("EMERGENT_EMAIL_KEY")
-EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "Intrinsic Technology")
+EMAIL_FROM_NAME = os.environ.get("EMAIL_FROM_NAME", "Intrinsic Technology Group")
 EMAIL_REPLY_TO = os.environ.get("EMAIL_REPLY_TO")
 # Fixed, server-side recipient for all website form submissions.
 INQUIRY_NOTIFY_EMAIL = os.environ.get("INQUIRY_NOTIFY_EMAIL", "consulting@intrinsicamerica.com")

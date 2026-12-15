@@ -18,7 +18,7 @@ from ssr import ROUTES, is_api_data     # noqa: E402
 
 BASE = "https://intrinsicamerica.com"
 TEMPLATE = '<html><head><title>x</title></head><body><div id="root"></div></body></html>'
-SEO = {"canonical_base": BASE, "title_template": "{title} | Intrinsic Technology", "geo": {"faqs": []}, "pages": {}}
+SEO = {"canonical_base": BASE, "title_template": "{title} | Intrinsic Technology Group", "geo": {"faqs": []}, "pages": {}}
 
 
 def render(path, jobs=()):

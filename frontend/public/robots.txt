@@ -1,4 +1,4 @@
-# Intrinsic Technology — robots.txt
+# Intrinsic Technology Group — robots.txt
 # All reputable search and AI crawlers are welcome.
 
 User-agent: *

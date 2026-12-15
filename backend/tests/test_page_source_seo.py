@@ -24,8 +24,8 @@ TEMPLATE = ('<html><head><title>x</title><meta name="description" content="x" />
 
 
 def seo(pages=None, **extra):
-    return {"canonical_base": BASE, "title_template": "{title} | Intrinsic Technology",
-            "default_title": "Intrinsic Technology | Managed IT, Cybersecurity & Cloud Services",
+    return {"canonical_base": BASE, "title_template": "{title} | Intrinsic Technology Group",
+            "default_title": "Intrinsic Technology Group | Managed IT, Cybersecurity & Cloud Services",
             "default_description": "Default site description.", "default_keywords": "managed it, cybersecurity",
             "robots_default": "index, follow", "geo": {"faqs": []}, "pages": pages or {}, **extra}
 
@@ -61,26 +61,26 @@ class TestPageSourceSeo:
         pages = {"/services/managed-it": {"title": "Managed IT Services NYC", "description": "Approved description for managed IT.",
                                           "keywords": "managed it services nyc"}}
         html = render("/services/managed-it", seo(pages))
-        assert title(html) == "Managed IT Services NYC | Intrinsic Technology"
+        assert title(html) == "Managed IT Services NYC | Intrinsic Technology Group"
         assert description(html) == "Approved description for managed IT."
         assert '<meta name="keywords" content="managed it services nyc" />' in html
-        assert '<meta property="og:title" content="Managed IT Services NYC | Intrinsic Technology" />' in html
+        assert '<meta property="og:title" content="Managed IT Services NYC | Intrinsic Technology Group" />' in html
         assert '<meta name="twitter:description" content="Approved description for managed IT." />' in html
         # a page without an override keeps its built-in default
-        assert title(render("/services/co-managed-it", seo(pages))) == ROUTES["/services/co-managed-it"]["title"] + " | Intrinsic Technology"
+        assert title(render("/services/co-managed-it", seo(pages))) == ROUTES["/services/co-managed-it"]["title"] + " | Intrinsic Technology Group"
 
     def test_new_york_and_new_jersey_pages(self):
         pages = {"/service-areas/new-york": {"title": "Business IT Support NYC", "description": "NY description from the approved pack."},
                  "/service-areas/new-jersey": {"description": "NJ description from the approved pack."}}
         ny, nj = render("/service-areas/new-york", seo(pages)), render("/service-areas/new-jersey", seo(pages))
-        assert title(ny) == "Business IT Support NYC | Intrinsic Technology" and description(ny) == "NY description from the approved pack."
+        assert title(ny) == "Business IT Support NYC | Intrinsic Technology Group" and description(ny) == "NY description from the approved pack."
         assert title(nj) == "Managed IT Services in New Jersey | Intrinsic" and description(nj) == "NJ description from the approved pack."
 
     def test_homepage_uses_site_defaults_or_its_override(self):
-        assert title(render("/", seo())) == "Intrinsic Technology | Managed IT, Cybersecurity & Cloud Services"
+        assert title(render("/", seo())) == "Intrinsic Technology Group | Managed IT, Cybersecurity & Cloud Services"
         assert description(render("/", seo())) == "Default site description."
         html = render("/", seo({"/": {"title": "Managed IT Services NYC", "description": "Home override."}}))
-        assert title(html) == "Managed IT Services NYC | Intrinsic Technology" and description(html) == "Home override."
+        assert title(html) == "Managed IT Services NYC | Intrinsic Technology Group" and description(html) == "Home override."
 
     def test_per_page_robots_is_respected(self):
         html = render("/privacy-policy", seo({"/privacy-policy": {"robots": "noindex, follow"}}))
@@ -112,7 +112,7 @@ class TestTitlesAndDescriptionsFromAdminContent:
     """Case-study and job pages build their title and description from text the admin writes."""
 
     def test_title_gets_the_longest_brand_that_fits_in_60_characters(self):
-        assert ssr_render.fit_title("Cloud Solutions Engineer") == "Cloud Solutions Engineer | Intrinsic Technology"
+        assert ssr_render.fit_title("Cloud Solutions Engineer") == "Cloud Solutions Engineer | Intrinsic Technology Group"
         t = "Strengthening Endpoint Security and Patch Compliance"                       # 52 characters
         assert ssr_render.fit_title(t) == t                                              # no brand fits
         assert ssr_render.fit_title("Improving CRM Adoption With Salesforce Sales Cloud") == "Improving CRM Adoption With Salesforce Sales Cloud"

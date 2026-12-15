@@ -19,7 +19,7 @@ PREFERRED_BASE = "https://intrinsicamerica.com"
 
 # ---- Business facts (single source of truth, mirrors SEO settings) ----
 ORG = {
-    "name": "Intrinsic Technology",
+    "name": "Intrinsic Technology Group",
     "legal": "Intrinsic Technology Group, Inc.",
     "phone": "212.643.4808",
     "tel": "+1-212-643-4808",
@@ -40,14 +40,14 @@ def titlecase(seg: str) -> str:
 # ---- Route registry: label/title/description + kind for every static page ----
 # (kind drives schema + body template). Dynamic detail pages handled separately.
 ROUTES = {
-    "/": {"label": "Home", "kind": "home", "title": "Managed IT, Cybersecurity & Cloud Services", "description": "Intrinsic Technology delivers Managed IT, cybersecurity, and cloud services for NYC-area businesses—proactive monitoring, infrastructure management, and strategic guidance."},
-    "/about": {"label": "About Us", "kind": "page", "title": "About Intrinsic Technology", "description": "Intrinsic Technology is a women-owned and minority-owned managed service provider in New York City delivering accountable, coordinated technology services."},
-    "/resources": {"label": "Resources and Insights", "kind": "resources", "title": "Resources and Insights", "description": "Practical insights, service briefs, and client case studies from Intrinsic Technology to help you make better technology decisions."},
-    "/careers": {"label": "Careers", "kind": "careers", "title": "Careers at Intrinsic Technology", "description": "Explore current openings at Intrinsic Technology—a New York City MSP focused on security, reliability, and real client outcomes."},
-    "/contact": {"label": "Contact", "kind": "contact", "title": "Talk to an Expert", "description": "Contact Intrinsic Technology to discuss managed IT, cybersecurity, cloud, and AI services. Call 212.643.4808 or email consulting@intrinsicamerica.com."},
-    "/privacy-policy": {"label": "Privacy Policy", "kind": "page", "title": "Privacy Policy", "description": "How Intrinsic Technology collects, uses, and protects your information."},
-    "/terms-of-service": {"label": "Terms of Service", "kind": "page", "title": "Terms of Service", "description": "The terms governing use of the Intrinsic Technology website."},
-    "/security-risk-assessment": {"label": "Security Risk Assessment", "kind": "service", "title": "Security Risk Assessment", "description": "Identify gaps and prioritize remediation with a structured security risk assessment from Intrinsic Technology."},
+    "/": {"label": "Home", "kind": "home", "title": "Managed IT, Cybersecurity & Cloud Services", "description": "Intrinsic Technology Group delivers Managed IT, cybersecurity, and cloud services for NYC-area businesses—proactive monitoring, infrastructure management, and strategic guidance."},
+    "/about": {"label": "About Us", "kind": "page", "title": "About Intrinsic Technology Group", "seo_title": "About Us | Intrinsic Technology Group", "description": "Intrinsic Technology Group is a women-owned and minority-owned managed service provider in New York City delivering accountable, coordinated technology services."},
+    "/resources": {"label": "Resources and Insights", "kind": "resources", "title": "Resources and Insights", "description": "Practical insights, service briefs, and client case studies from Intrinsic Technology Group to help you make better technology decisions."},
+    "/careers": {"label": "Careers", "kind": "careers", "title": "Careers at Intrinsic Technology Group", "seo_title": "Careers | Intrinsic Technology Group", "description": "Explore current openings at Intrinsic Technology Group—a New York City MSP focused on security, reliability, and real client outcomes."},
+    "/contact": {"label": "Contact", "kind": "contact", "title": "Talk to an Expert", "description": "Contact Intrinsic Technology Group to discuss managed IT, cybersecurity, cloud, and AI services. Call 212.643.4808 or email consulting@intrinsicamerica.com."},
+    "/privacy-policy": {"label": "Privacy Policy", "kind": "page", "title": "Privacy Policy", "description": "How Intrinsic Technology Group collects, uses, and protects your information."},
+    "/terms-of-service": {"label": "Terms of Service", "kind": "page", "title": "Terms of Service", "description": "The terms governing use of the Intrinsic Technology Group website."},
+    "/security-risk-assessment": {"label": "Security Risk Assessment", "kind": "service", "title": "Security Risk Assessment", "description": "Identify gaps and prioritize remediation with a structured security risk assessment from Intrinsic Technology Group."},
     "/services/ai": {"label": "AI Services", "kind": "service", "title": "AI Services & Automation", "description": "Adopt AI responsibly with readiness assessments, managed AI, and governance aligned to your business."},
     "/services/ai-readiness-assessment": {"label": "AI Readiness Assessment", "kind": "service", "title": "AI Readiness Assessment", "description": "Assess your AI readiness across business, data, security, governance, and organizational preparedness."},
     "/services/managed-ai": {"label": "Managed AI", "kind": "service", "title": "Managed AI", "description": "Ongoing management of AI tools, access, and governance so your organization benefits from AI safely."},
@@ -94,8 +94,8 @@ INTRO = {
     "/industries/professional-services": ["We deliver secure, reliable technology for legal and professional services firms—protecting confidential client information and keeping billable teams productive.", "We support law firms, accounting practices, and consultancies."],
     "/industries/construction": ["We extend dependable technology to the field for construction and manufacturing—connecting job sites, mobile crews, and the back office.", "We support construction, manufacturing, and field-based organizations."],
     "/industries/non-profit": ["We provide affordable, dependable technology for nonprofit organizations, helping mission-driven teams do more with limited budgets.", "We support nonprofits that need secure, grant-ready, and cost-effective IT."],
-    "/service-areas/new-york": ["Intrinsic Technology is headquartered at 14 Wall Street in Lower Manhattan and provides on-site and remote managed IT, cybersecurity, and cloud services across the five boroughs and the greater New York City metro.", "Our local presence means fast on-site response in Manhattan and the surrounding area, combined with 24/7 remote monitoring and a responsive help desk for New York businesses in healthcare, financial services, legal, and nonprofit sectors."],
-    "/service-areas/new-jersey": ["From our office at 46–48 Camden Avenue in Paterson, Intrinsic Technology supports New Jersey businesses with managed IT, cybersecurity, and cloud services—on site where needed and remotely for day-to-day support.", "We serve organizations across northern New Jersey that want a responsive, security-focused technology partner close to home."],
+    "/service-areas/new-york": ["Intrinsic Technology Group is headquartered at 14 Wall Street in Lower Manhattan and provides on-site and remote managed IT, cybersecurity, and cloud services across the five boroughs and the greater New York City metro.", "Our local presence means fast on-site response in Manhattan and the surrounding area, combined with 24/7 remote monitoring and a responsive help desk for New York businesses in healthcare, financial services, legal, and nonprofit sectors."],
+    "/service-areas/new-jersey": ["From our office at 46–48 Camden Avenue in Paterson, Intrinsic Technology Group supports New Jersey businesses with managed IT, cybersecurity, and cloud services—on site where needed and remotely for day-to-day support.", "We serve organizations across northern New Jersey that want a responsive, security-focused technology partner close to home."],
     "/about": ["Intrinsic is a managed technology and cybersecurity partner providing ongoing management across IT infrastructure, cloud, security, users, and business continuity. We bring technical expertise, operational responsibility, and strategic direction together within one accountable technology relationship.", "Intrinsic Technology Group, Inc. is a proud women-owned and minority-owned business headquartered in New York City, serving healthcare, financial services, legal, construction, and nonprofit organizations."],
 }
 
@@ -235,7 +235,7 @@ def _nav_and_contact(base: str) -> str:
     nav = "".join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in links)
     offices = "".join(f"<li>{esc(label)}: {esc(street)}, {esc(city)}, {esc(region)} {esc(zc)}</li>" for label, street, city, region, zc in OFFICES)
     return (f'<nav aria-label="Primary"><ul>{nav}</ul></nav>'
-            f'<section aria-label="Contact"><h2>Contact Intrinsic Technology</h2>'
+            f'<section aria-label="Contact"><h2>Contact Intrinsic Technology Group</h2>'
             f'<p>Phone: <a href="tel:+12126434808">{esc(ORG["phone"])}</a> · '
             f'Email: <a href="mailto:{ORG["email"]}">{esc(ORG["email"])}</a></p>'
             f'<ul>{offices}</ul></section>')

@@ -205,15 +205,15 @@ async def change_password(body: ChangePasswordInput, admin: dict = Depends(get_c
 DEFAULT_EMAIL_SETTINGS = {
     "enabled": False,
     "gmail_address": "",
-    "from_name": "Intrinsic Team",
+    "from_name": "Intrinsic Technology Group",
     "notify_enabled": True,
     "notify_email": "consulting@intrinsicamerica.com",
-    "subject": "Thanks for reaching out to Intrinsic",
+    "subject": "Thanks for reaching out to Intrinsic Technology Group",
     "body": ("Hi {{name}},\n\n"
-             "Thank you for contacting Intrinsic. We've received your message and one of our "
+             "Thank you for contacting Intrinsic Technology Group. We've received your message and one of our "
              "experts will get back to you within one business day.\n\n"
              "In the meantime, feel free to reply to this email with anything else on your mind.\n\n"
-             "Warm regards,\nThe Intrinsic Team"),
+             "Warm regards,\nThe Intrinsic Technology Group Team"),
 }
 
 async def get_email_settings() -> dict:
@@ -244,7 +244,7 @@ def _smtp_send(settings: dict, to_email: str, subject: str, body_text: str):
         raise RuntimeError("Gmail address / app password not configured")
     msg = EmailMessage()
     msg["Subject"] = subject
-    msg["From"] = f'{settings.get("from_name", "Intrinsic")} <{gmail}>'
+    msg["From"] = f'{settings.get("from_name", "Intrinsic Technology Group")} <{gmail}>'
     msg["To"] = to_email
     msg.set_content(body_text)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=20) as smtp:
@@ -314,7 +314,7 @@ async def get_email_settings_admin(admin: dict = Depends(get_current_admin)):
 class EmailSettingsInput(BaseModel):
     enabled: bool = False
     gmail_address: str = ""
-    from_name: str = "Intrinsic Team"
+    from_name: str = "Intrinsic Technology Group"
     notify_enabled: bool = False
     notify_email: str = ""
     subject: str = ""
@@ -326,7 +326,7 @@ async def update_email_settings(body: EmailSettingsInput, admin: dict = Depends(
     update = {
         "enabled": body.enabled,
         "gmail_address": body.gmail_address.strip(),
-        "from_name": body.from_name.strip() or "Intrinsic Team",
+        "from_name": body.from_name.strip() or "Intrinsic Technology Group",
         "notify_enabled": body.notify_enabled,
         "notify_email": body.notify_email.strip(),
         "subject": body.subject.strip() or DEFAULT_EMAIL_SETTINGS["subject"],
@@ -638,10 +638,10 @@ SEO_STATIC_ROUTES = [
 ]
 
 DEFAULT_SEO = {
-    "site_name": "Intrinsic Technology",
-    "title_template": "{title} | Intrinsic Technology",
-    "default_title": "Intrinsic Technology | Managed IT, Cybersecurity & Cloud Services",
-    "default_description": "Intrinsic Technology delivers Managed IT, Cybersecurity, and Cloud services—engineered, monitored, and secured for business. 24/7 monitoring, complete accountability, and one trusted technology partner.",
+    "site_name": "Intrinsic Technology Group",
+    "title_template": "{title} | Intrinsic Technology Group",
+    "default_title": "Intrinsic Technology Group | Managed IT, Cybersecurity & Cloud Services",
+    "default_description": "Intrinsic Technology Group delivers Managed IT, Cybersecurity, and Cloud services—engineered, monitored, and secured for business. 24/7 monitoring, complete accountability, and one trusted technology partner.",
     "default_keywords": "Managed IT, Cybersecurity, Cloud Services, Microsoft 365, AI Automation, IT Support, Threat Detection, Cloud Migration, Compliance",
     "canonical_base": "https://intrinsicamerica.com",
     "default_og_image": "/api/og/default.png",
@@ -649,7 +649,7 @@ DEFAULT_SEO = {
     "google_site_verification": "",
     "robots_default": "index, follow",
     "organization": {
-        "name": "Intrinsic Technology",
+        "name": "Intrinsic Technology Group",
         "legal_name": "Intrinsic Technology Group, Inc.",
         "logo": "/favicon-512.png",
         "url": "https://intrinsicamerica.com",
@@ -663,11 +663,11 @@ DEFAULT_SEO = {
         "site_summary": "Intrinsic Technology Group is a women-owned and minority-owned managed service provider headquartered in New York City, offering managed IT, cybersecurity, cloud, and AI services to small and midsize organizations across healthcare, financial services, legal, construction, nonprofit, and retail sectors.",
         "llms_txt": "",
         "faqs": [
-            {"q": "What services does Intrinsic Technology provide?", "a": "Intrinsic Technology provides Managed IT and help desk, Cybersecurity, Cloud (Microsoft Azure and Microsoft 365), AI and automation, vCIO/vCISO advisory, and Backup & Disaster Recovery—delivered as one coordinated, fully accountable service."},
-            {"q": "Where is Intrinsic Technology located?", "a": "Intrinsic Technology is headquartered at 14 Wall Street, Suite 5C, New York, NY 10005, with additional offices in Paterson, New Jersey; Boston, Massachusetts; and Washington, D.C."},
-            {"q": "Does Intrinsic Technology support HIPAA and SOC 2 compliance?", "a": "Yes. Intrinsic aligns security governance to frameworks including HIPAA, SOC 2, NIST CSF, and NYDFS, and supports healthcare and financial services organizations with compliance-ready managed IT and security."},
-            {"q": "Is Intrinsic Technology a minority- or women-owned business?", "a": "Yes. Intrinsic Technology is a women-owned and minority-owned managed service provider based in New York City."},
-            {"q": "How can I contact Intrinsic Technology?", "a": "Call 212.643.4808 or email consulting@intrinsicamerica.com. You can also request a consultation from the Contact page."}
+            {"q": "What services does Intrinsic Technology Group provide?", "a": "Intrinsic Technology Group provides Managed IT and help desk, Cybersecurity, Cloud (Microsoft Azure and Microsoft 365), AI and automation, vCIO/vCISO advisory, and Backup & Disaster Recovery—delivered as one coordinated, fully accountable service."},
+            {"q": "Where is Intrinsic Technology Group located?", "a": "Intrinsic Technology Group is headquartered at 14 Wall Street, Suite 5C, New York, NY 10005, with additional offices in Paterson, New Jersey; Boston, Massachusetts; and Washington, D.C."},
+            {"q": "Does Intrinsic Technology Group support HIPAA and SOC 2 compliance?", "a": "Yes. Intrinsic aligns security governance to frameworks including HIPAA, SOC 2, NIST CSF, and NYDFS, and supports healthcare and financial services organizations with compliance-ready managed IT and security."},
+            {"q": "Is Intrinsic Technology Group a minority- or women-owned business?", "a": "Yes. Intrinsic Technology Group is a women-owned and minority-owned managed service provider based in New York City."},
+            {"q": "How can I contact Intrinsic Technology Group?", "a": "Call 212.643.4808 or email consulting@intrinsicamerica.com. You can also request a consultation from the Contact page."}
         ],
     },
     "pages": {},
@@ -758,7 +758,7 @@ async def llms_txt(request: Request):
     if (geo.get("llms_txt") or "").strip():
         return PlainTextResponse(geo["llms_txt"])
     base = _seo_base_url(request, seo)
-    out = [f"# {seo.get('site_name', 'Intrinsic Technology')}", ""]
+    out = [f"# {seo.get('site_name', 'Intrinsic Technology Group')}", ""]
     if geo.get("site_summary"):
         out += [f"> {geo['site_summary']}", ""]
     out.append("## Pages")
@@ -841,13 +841,13 @@ async def _with_boot_data(html: str, path: str) -> str:
         return html
 
 @api_router.get("/og/page.png")
-async def og_page(title: str = "Intrinsic Technology", label: str = "Intrinsic Technology"):
+async def og_page(title: str = "Intrinsic Technology Group", label: str = "Intrinsic Technology Group"):
     data = await asyncio.to_thread(_render_og, title[:160], label[:70])
     return Response(content=data, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
 
 @api_router.get("/og/default.png")
 async def og_default():
-    data = await asyncio.to_thread(_render_og, "Managed IT, Cybersecurity & Cloud Services", "Intrinsic Technology")
+    data = await asyncio.to_thread(_render_og, "Managed IT, Cybersecurity & Cloud Services", "Intrinsic Technology Group")
     return Response(content=data, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
 
 
@@ -855,6 +855,15 @@ async def og_default():
 _OG_W, _OG_H = 1200, 630
 _FONT_BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
 _FONT_REG = "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"
+_OG_LOGO_PATH = ROOT_DIR / "assets" / "logo-white.png"      # the official logo, white version
+
+def _og_logo(height: int):
+    """The white company logo scaled to `height` px, or None if the file cannot be read."""
+    try:
+        logo = Image.open(_OG_LOGO_PATH).convert("RGBA")
+        return logo.resize((round(logo.width * height / logo.height), height), Image.LANCZOS)
+    except Exception:
+        return None
 
 def _og_font(path, size):
     try:
@@ -893,21 +902,27 @@ def _render_og(title: str, label: str) -> bytes:
     d.rectangle([pad, 150, pad + 70, 156], fill=GOLD)
     # title (auto-size down if long)
     size = 70
+    y0 = 190
     tf = _og_font(_FONT_BOLD, size)
     lines = _og_wrap(d, title, tf, _OG_W - pad * 2 - 180)
-    while len(lines) > 5 and size > 40:
+    floor = _OG_H - 66 - 48 - 26            # the title must end above the logo
+    while (len(lines) > 5 or y0 + len(lines) * int(size * 1.22) > floor) and size > 40:
         size -= 6
         tf = _og_font(_FONT_BOLD, size)
         lines = _og_wrap(d, title, tf, _OG_W - pad * 2 - 180)
-    y = 190
+    y = y0
     for ln in lines[:6]:
         d.text((pad, y), ln, font=tf, fill=WHITE)
         y += int(size * 1.22)
-    # wordmark footer
-    wf = _og_font(_FONT_BOLD, 32)
-    d.text((pad, _OG_H - 86), "INTRINSIC", font=wf, fill=WHITE)
-    tw = d.textlength("INTRINSIC", font=wf)
-    d.text((pad + tw + 12, _OG_H - 86), "TECHNOLOGY", font=_og_font(_FONT_REG, 32), fill=MUTE)
+    # company logo at the bottom left (the name in text if the logo file is missing)
+    logo = _og_logo(66)
+    if logo:
+        img.paste(logo, (pad, _OG_H - 66 - 48), logo)
+    else:
+        wf = _og_font(_FONT_BOLD, 32)
+        d.text((pad, _OG_H - 86), "INTRINSIC", font=wf, fill=WHITE)
+        tw = d.textlength("INTRINSIC", font=wf)
+        d.text((pad + tw + 12, _OG_H - 86), "TECHNOLOGY GROUP", font=_og_font(_FONT_REG, 32), fill=MUTE)
     buf = io.BytesIO()
     img.save(buf, "PNG", optimize=True)
     return buf.getvalue()
@@ -923,7 +938,7 @@ async def og_image(coll: str, slug: str):
                  or _slugify_py(x.get("title", "")) == slug or x.get("id") == slug), None)
     if not item:
         raise HTTPException(status_code=404, detail="Not found")
-    title = item.get("seo_title") or item.get("title") or "Intrinsic Technology"
+    title = item.get("seo_title") or item.get("title") or "Intrinsic Technology Group"
     label = item.get("category") or item.get("tag") or ("Article" if cname == "blogs" else "Case Study")
     data = await asyncio.to_thread(_render_og, title, label)
     return Response(content=data, media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})

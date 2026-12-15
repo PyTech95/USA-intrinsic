@@ -196,7 +196,7 @@ export const jobs = [
       "Run discovery calls and translate needs into solutions",
       "Partner with engineering to scope proposals",
       "Manage the pipeline and hit revenue targets",
-      "Represent Intrrinsic with professionalism and integrity",
+      "Represent Intrinsic with professionalism and integrity",
     ],
     requirements: [
       "2+ years in B2B sales, ideally technology or MSP",

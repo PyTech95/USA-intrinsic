@@ -1,7 +1,7 @@
 // Title tags and meta descriptions built from content the admin writes (case studies, jobs).
 // Google shows about 60 characters of a title and about 155 of a description, so longer text
 // is fitted here instead of being cut off mid-word in the search result.
-const BRAND_LONG = " | Intrinsic Technology";
+const BRAND_LONG = " | Intrinsic Technology Group";
 const BRAND_SHORT = " | Intrinsic";
 
 // The full title tag: with the long brand if it fits in 60 characters, else the short brand,

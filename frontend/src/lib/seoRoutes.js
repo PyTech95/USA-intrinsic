@@ -1,12 +1,12 @@
 // Default per-page SEO copy. Admin overrides (seo.pages[path]) merge on top of these.
 export const SEO_ROUTES = [
   { path: "/", label: "Home", title: "Managed IT, Cybersecurity & Cloud Services", description: "Complete oversight of your technology environment—proactive monitoring, infrastructure management, and strategic guidance to keep operations secure and resilient." },
-  { path: "/about", label: "About Us", title: "About Intrinsic Technology", description: "A women-owned and minority-owned managed service provider in New York City delivering accountable, coordinated technology services." },
+  { path: "/about", label: "About Us", title: "About Us", description: "A women-owned and minority-owned managed service provider in New York City delivering accountable, coordinated technology services." },
   { path: "/resources", label: "Resources and Insights", title: "Resources and Insights", description: "Practical insights, service briefs, and client case studies to help you make better technology decisions." },
-  { path: "/careers", label: "Careers", title: "Careers at Intrinsic Technology", description: "Join a technology team focused on security, reliability, and real client outcomes." },
-  { path: "/contact", label: "Contact", title: "Talk to an Expert", description: "Get in touch with Intrinsic Technology to discuss managed IT, cybersecurity, cloud, and AI services." },
-  { path: "/privacy-policy", label: "Privacy Policy", title: "Privacy Policy", description: "How Intrinsic Technology collects, uses, and protects your information." },
-  { path: "/terms-of-service", label: "Terms of Service", title: "Terms of Service", description: "The terms governing use of the Intrinsic Technology website." },
+  { path: "/careers", label: "Careers", title: "Careers", description: "Join a technology team focused on security, reliability, and real client outcomes." },
+  { path: "/contact", label: "Contact", title: "Talk to an Expert", description: "Get in touch with Intrinsic Technology Group to discuss managed IT, cybersecurity, cloud, and AI services." },
+  { path: "/privacy-policy", label: "Privacy Policy", title: "Privacy Policy", description: "How Intrinsic Technology Group collects, uses, and protects your information." },
+  { path: "/terms-of-service", label: "Terms of Service", title: "Terms of Service", description: "The terms governing use of the Intrinsic Technology Group website." },
   { path: "/security-risk-assessment", label: "Security Risk Assessment", title: "Security Risk Assessment", description: "Identify gaps and prioritize remediation with a structured security risk assessment." },
   { path: "/services/ai", label: "AI Services", title: "AI Services & Automation", description: "Adopt AI responsibly with readiness assessments, managed AI, and governance aligned to your business." },
   { path: "/services/ai-readiness-assessment", label: "AI Readiness Assessment", title: "AI Readiness Assessment", description: "A comprehensive view of your AI readiness across business, data, security, governance, and organizational preparedness." },

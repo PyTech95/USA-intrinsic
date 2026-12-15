@@ -46,8 +46,8 @@ export default function BlogPost() {
       description: post.seo_description || post.geo_summary || post.excerpt,
       image: ogImage || undefined,
       datePublished: post.created_at || undefined,
-      author: { "@type": authorIsOrg ? "Organization" : "Person", name: post.author || "Intrinsic Technology" },
-      publisher: { "@type": "Organization", name: "Intrinsic Technology" },
+      author: { "@type": authorIsOrg ? "Organization" : "Person", name: post.author || "Intrinsic Technology Group" },
+      publisher: { "@type": "Organization", name: "Intrinsic Technology Group" },
       articleSection: post.category || undefined,
     }],
   } : null);

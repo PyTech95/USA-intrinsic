@@ -97,7 +97,7 @@ export default function SeoManager() {
       <SectionCard icon={Globe} title="Site-wide defaults" desc="Used on every page unless overridden below or on a specific content item.">
         <div className="grid sm:grid-cols-2 gap-4">
           <Input label="Site name" value={s.site_name} onChange={(v) => set("site_name", v)} testId="seo-site-name" />
-          <Input label="Title template ({title} is replaced by the page title)" value={s.title_template} onChange={(v) => set("title_template", v)} testId="seo-title-template" placeholder="{title} | Intrinsic Technology" />
+          <Input label="Title template ({title} is replaced by the page title)" value={s.title_template} onChange={(v) => set("title_template", v)} testId="seo-title-template" placeholder="{title} | Intrinsic Technology Group" />
         </div>
         <Input label="Default homepage title" value={s.default_title} onChange={(v) => set("default_title", v)} testId="seo-default-title" />
         <Area label="Default meta description" value={s.default_description} onChange={(v) => set("default_description", v)} testId="seo-default-description" />

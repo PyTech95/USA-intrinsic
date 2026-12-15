@@ -84,7 +84,7 @@ def test_robots_txt():
 def test_llms_txt():
     r = requests.get(f"{API}/llms.txt", timeout=15)
     assert r.status_code == 200
-    assert r.text.lstrip().startswith("# Intrinsic Technology")
+    assert r.text.lstrip().startswith("# Intrinsic Technology Group")
 
 
 # ---- inquiries regression ----
