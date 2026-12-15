@@ -47,8 +47,8 @@ export default function CaseStudy() {
       headline: cs.seo_title || cs.title,
       description: cs.seo_description || cs.geo_summary || cs.summary,
       image: (cs.og_image ? imgUrl(cs.og_image) : `${API}/og/case-studies/${slugify(cs.title)}.png`),
-      author: { "@type": "Organization", name: "Intrinsic Technology" },
-      publisher: { "@type": "Organization", name: "Intrinsic Technology" },
+      author: { "@type": "Organization", name: "Intrinsic Technology Group" },
+      publisher: { "@type": "Organization", name: "Intrinsic Technology Group" },
       articleSection: cs.tag || undefined,
     }],
   } : null);
@@ -129,7 +129,7 @@ export default function CaseStudy() {
                 )}
 
                 <Reveal className="mt-14 pt-10 border-t border-powder/70" data-testid="case-study-about">
-                  <h2 className="font-serif font-semibold text-[21px] text-midnight">About Intrinsic</h2>
+                  <h2 className="font-serif font-semibold text-[21px] text-midnight">About Intrinsic Technology Group</h2>
                   <p className="text-[#2e3745] text-[15px] leading-[1.75] mt-4" data-testid="case-study-about-copy">
                     {cs.about || `Intrinsic Technology Group provides managed IT services, cybersecurity, cloud services, infrastructure
                     management, endpoint protection, managed print, help desk services, and onsite IT support to small and

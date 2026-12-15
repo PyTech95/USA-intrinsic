@@ -15,7 +15,7 @@ const AREAS = {
     description: "Managed IT, cybersecurity and cloud support for New York City organizations, from our 14 Wall Street office. On-site and remote. Talk to our team.",
     office: "14 Wall Street, Suite 5C, New York, NY 10005",
     intro: [
-      "Intrinsic Technology is headquartered at 14 Wall Street in Lower Manhattan and provides on-site and remote managed IT, cybersecurity, and cloud services across the five boroughs and the greater New York City metro.",
+      "Intrinsic Technology Group is headquartered at 14 Wall Street in Lower Manhattan and provides on-site and remote managed IT, cybersecurity, and cloud services across the five boroughs and the greater New York City metro.",
       "Our local presence means fast on-site response in Manhattan and the surrounding area, combined with 24/7 remote monitoring and a responsive help desk for New York businesses in healthcare, financial services, legal, and nonprofit sectors.",
     ],
     coverage: ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island", "Westchester & NYC metro"],
@@ -32,7 +32,7 @@ const AREAS = {
     description: "Managed IT, cybersecurity and cloud support for northern New Jersey organizations, on site and remote, with 24/7 monitoring and a help desk.",
     office: "46–48 Camden Avenue, Paterson, NJ 07501",
     intro: [
-      "From our office at 46–48 Camden Avenue in Paterson, Intrinsic Technology supports New Jersey businesses with managed IT, cybersecurity, and cloud services—on site where needed and remotely for day-to-day support.",
+      "From our office at 46–48 Camden Avenue in Paterson, Intrinsic Technology Group supports New Jersey businesses with managed IT, cybersecurity, and cloud services—on site where needed and remotely for day-to-day support.",
       "We serve organizations across northern New Jersey that want a responsive, security-focused technology partner close to home.",
     ],
     coverage: ["Paterson", "Newark", "Jersey City", "Bergen County", "Passaic County", "Northern NJ"],
@@ -56,7 +56,7 @@ export default function ServiceAreaPage() {
     jsonLd: [{
       "@context": "https://schema.org", "@type": "Service", name: area.title, description: area.description,
       serviceType: "Managed IT Services", areaServed: area.label.replace(" IT Services", ""),
-      provider: { "@type": "Organization", name: "Intrinsic Technology" },
+      provider: { "@type": "Organization", name: "Intrinsic Technology Group" },
     }, area.faqs.length ? {
       "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: area.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),

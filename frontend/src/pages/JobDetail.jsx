@@ -24,7 +24,7 @@ function jobPostingLd(job) {
     employmentType: EMP_TYPE[String(job.type || "").toLowerCase().trim()] || "FULL_TIME",
     hiringOrganization: {
       "@type": "Organization",
-      name: "Intrinsic Technology",
+      name: "Intrinsic Technology Group",
       sameAs: base,
       logo: base + "/favicon-512.png",
     },
@@ -64,8 +64,8 @@ const JobDetail = () => {
 
   usePageSeo(job ? {
     title: job.title,
-    description: fitDescription(job.overview || `Open role at Intrinsic Technology: ${job.title}. ${job.type || ""} ${job.location || ""}`),
-    keywords: `${job.title}, ${job.category || "careers"}, Intrinsic Technology jobs`,
+    description: fitDescription(job.overview || `Open role at Intrinsic Technology Group: ${job.title}. ${job.type || ""} ${job.location || ""}`),
+    keywords: `${job.title}, ${job.category || "careers"}, Intrinsic Technology Group jobs`,
     type: "article",
     jsonLd: [jobPostingLd(job)],
   } : null);

@@ -426,7 +426,7 @@ const EmailSettings = () => {
           </div>
           <div>
             <label className="block text-[12px] font-semibold text-slatesage mb-1">From name</label>
-            <input value={s.from_name || ""} onChange={set("from_name")} placeholder="Intrinsic Team" className="w-full border border-powder px-3 py-2 text-[14px] focus:outline-none focus:border-navy" data-testid="email-fromname" />
+            <input value={s.from_name || ""} onChange={set("from_name")} placeholder="Intrinsic Technology Group" className="w-full border border-powder px-3 py-2 text-[14px] focus:outline-none focus:border-navy" data-testid="email-fromname" />
           </div>
         </div>
 

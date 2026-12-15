@@ -3,14 +3,14 @@ import { ArrowRight } from "lucide-react";
 import logoNavy from "../assets/logo-navy.webp";
 import logoWhite from "../assets/logo-white.webp";
 
-/* Intrinsic brand logo (official lockup) */
+/* Intrinsic Technology Group logo (official lockup, final artwork of Dec 2026) */
 export const Logo = ({ color, size = 30 }) => {
   const white = !!color;
   return (
     <img
       src={white ? logoWhite : logoNavy}
-      alt="Intrinsic"
-      width={661} height={180}   // intrinsic size of the file: lets the browser reserve the space before it loads
+      alt="Intrinsic Technology Group"
+      width={728} height={180}   // intrinsic size of the file: lets the browser reserve the space before it loads
       style={{ height: size + 10, width: "auto" }}
       className="w-auto max-w-full self-start shrink-0 object-contain select-none"
       data-testid="site-logo"

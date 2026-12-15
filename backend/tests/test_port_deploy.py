@@ -1,4 +1,4 @@
-"""Port/deploy smoke tests for Intrinsic Technology (review iteration)."""
+"""Port/deploy smoke tests for Intrinsic Technology Group (review iteration)."""
 import os
 import time
 import pytest

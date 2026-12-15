@@ -60,7 +60,7 @@ export function SeoController() {
     if (!settings) return;
     const base = absBase(settings);
     if (pathname.startsWith("/admin")) {
-      applyHead({ title: `${settings.site_name || "Intrinsic Technology"} — Admin`, robots: "noindex, nofollow" });
+      applyHead({ title: `${settings.site_name || "Intrinsic Technology Group"} — Admin`, robots: "noindex, nofollow" });
       return;
     }
     const canonical = base + pathname;

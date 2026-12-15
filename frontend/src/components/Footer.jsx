@@ -69,7 +69,7 @@ const Footer = () => {
           <Link to="/privacy-policy" className="foot-legal" data-testid="footer-privacy">Privacy Policy</Link>
           <Link to="/terms-of-service" className="foot-legal" data-testid="footer-terms">Terms of Service</Link>
         </div>
-        <p className="text-white/55 text-[12.5px]" data-testid="footer-copyright">&copy; {new Date().getFullYear()} Intrinsic. All rights reserved.</p>
+        <p className="text-white/55 text-[12.5px]" data-testid="footer-copyright">&copy; {new Date().getFullYear()} Intrinsic Technology Group. All rights reserved.</p>
       </div>
     </div>
   </footer>

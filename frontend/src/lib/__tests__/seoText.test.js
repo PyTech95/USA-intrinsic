@@ -2,7 +2,7 @@ import { fitTitle, fitDescription } from "../seoText";
 
 describe("fitTitle", () => {
   it("adds the longest brand that fits in 60 characters", () => {
-    expect(fitTitle("Cloud Solutions Engineer")).toBe("Cloud Solutions Engineer | Intrinsic Technology");
+    expect(fitTitle("Cloud Solutions Engineer")).toBe("Cloud Solutions Engineer | Intrinsic Technology Group");
     expect(fitTitle("A Title of Exactly Forty-Seven Characters Here!")).toBe("A Title of Exactly Forty-Seven Characters Here! | Intrinsic");
     expect(fitTitle("Strengthening Endpoint Security and Patch Compliance")).toBe("Strengthening Endpoint Security and Patch Compliance");
   });

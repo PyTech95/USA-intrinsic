@@ -23,7 +23,7 @@ const Hero = () => (
     <div className="absolute inset-0" style={{ background: "linear-gradient(110deg, #002a76 0%, #003b96 48%, #0045ac 100%)" }} />
     <div className="container-x relative z-10 pt-16 lg:pt-24 pb-16 lg:pb-24 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
       <div className="lg:col-span-6">
-        <p className="eyebrow eyebrow-line text-[#f2a91c] mb-7 animate-fade-up">About Intrinsic</p>
+        <p className="eyebrow eyebrow-line text-[#f2a91c] mb-7 animate-fade-up">About Intrinsic Technology Group</p>
         <h1 className="font-serif font-semibold text-white text-[36px] sm:text-[52px] lg:text-[62px] leading-[1.07] max-w-[15ch] animate-fade-up" style={{ animationDelay: "80ms" }}>
           Technology Management with Clear Responsibility
         </h1>

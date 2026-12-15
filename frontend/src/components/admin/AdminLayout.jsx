@@ -25,7 +25,7 @@ const Navigation = ({ tab, onSelect, mobile = false }) => (
 );
 
 const SidebarContents = ({ tab, onSelect, onPassword, onLogout, mobile = false }) => <>
-  <div className="ad-brand"><img src={logoWhite} alt="Intrinsic" /><span>ADMIN WORKSPACE</span></div>
+  <div className="ad-brand"><img src={logoWhite} alt="Intrinsic Technology Group" /><span>ADMIN WORKSPACE</span></div>
   <Navigation tab={tab} onSelect={onSelect} mobile={mobile} />
   <div className="ad-sidebar-footer">
     <div className="ad-account"><span className="ad-avatar">A</span><div><strong>Administrator</strong><small>Website management</small></div><ShieldCheck size={17} /></div>
@@ -76,7 +76,7 @@ export const AdminLayout = ({ tab, onSelect, onPassword, onLogout, children }) =
         {tab !== 'overview' && <div className="ad-section-intro"><h1 className="ad-section-title">{label}</h1><a href="/services/security-governance-compliance?edit=1" data-testid="admin-click-to-edit" className="ad-text-link"><MousePointer2 size={15} />Open visual editor<ArrowUpRight size={14} /></a></div>}
         {children}
       </main>
-      <footer className="ad-footer"><span>Intrinsic <span className="ad-footer-divider">/</span> Website workspace</span><span>Built for a clearer overview.</span></footer>
+      <footer className="ad-footer"><span>Intrinsic Technology Group <span className="ad-footer-divider">/</span> Website workspace</span><span>Built for a clearer overview.</span></footer>
     </div>
   </div>;
 };

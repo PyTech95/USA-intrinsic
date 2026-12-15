@@ -28,7 +28,7 @@ const SecurityGraphic = () => (
 
     {/* core brand mark */}
     <div className="relative z-10 w-[77px] h-[77px] flex items-center justify-center">
-      <img src={brandIcon} alt="Intrinsic" className="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(8,76,152,0.28)]" />
+      <img src={brandIcon} alt="Intrinsic Technology Group" className="w-full h-full object-contain drop-shadow-[0_12px_28px_rgba(8,76,152,0.28)]" />
     </div>
 
     {/* orbiting capability nodes */}

@@ -141,3 +141,38 @@ There is no CAPTCHA and nothing on the forms looks or behaves differently for vi
   with python-requests and no token, which is exactly the traffic this holds back: run those with `INQUIRY_GUARD=off`.
 - Google Analytics: `generate_lead` is no longer pushed for a submission that was held as spam.
 - Unit tests (no server, database, network or email needed): `cd backend && python -m pytest tests/test_inquiry_guard.py -n 0`.
+
+## Release notes — Final logo and full company name (Dec 2026)
+The client supplied the final logo (`FINAL_INTRINSIC_LOGO.png`: blue symbol, black "INTRINSIC / TECHNOLOGY GROUP") and
+asked for the name to be written in full, "Intrinsic Technology Group", instead of "Intrinsic Technology".
+
+- Logo files (same file names as before, new contents): `frontend/src/assets/logo-*.{png,webp}`, `brand-mark*.png`;
+  `frontend/public/favicon.svg`, `favicon-16/32/48/512.png`, `favicon.ico`, `apple-touch-icon.png`; new
+  `backend/assets/logo-white.png` for the link-share image (`/api/og/...`). The white versions are the client's artwork
+  with every pixel turned white; nothing was redrawn. Old logo files that no code used were replaced too, so no old logo
+  is left in the repository.
+- Name: site name, title template, Organization / WebSite / Article structured data, footer copyright, logo alt text,
+  admin panel, automatic reply email defaults, `llms.txt`, `robots.txt` header, server-rendered pages. Page titles now end
+  in "| Intrinsic Technology Group". Six of the saved page titles become 61-68 characters with the longer name; they are
+  listed in the pull request.
+- Not changed: the short form "Intrinsic" inside sentences, client quotes, and page titles that were approved with
+  "| Intrinsic" (home page, About, Contact, the two service-area pages, the articles).
+- The three service-brief PDFs in `frontend/public/briefs/` and their cover pictures in `frontend/public/images/` carry
+  the new logo. Only the logo area of the shared header picture was changed; text and links are identical.
+- **One-time database update** (`backend/content_updates.py`, key `brand-intrinsic-technology-group-v1`, runs once at
+  backend start, logged as `Content update brand-intrinsic-technology-group-v1 applied (...)`):
+  1. saved SEO settings: "Intrinsic Technology" becomes "Intrinsic Technology Group" (site name, title template, company
+     name for Google, FAQ, page descriptions). Anything else in the settings is left as saved.
+  2. visual-editor overrides that replace the header or footer logo with an uploaded image are removed. On 15 Dec 2026 the
+     live site had six (home, About, Threat Detection & Response, Identity & Endpoint Security); they would keep the old
+     logo on those pages. Partner logos and every other override are not touched.
+  3. the misspelling "Intrrinsic" in visible content is corrected (one job listing on the live site).
+  4. saved email settings: sender name, subject and text are updated only where they are still the old default wording.
+  Every document is copied to the `content_backups` collection (`update_key` as above) before it is changed or removed.
+  To undo one, write its `doc` back to the collection named in the backup.
+- Deploy: rebuild the frontend (Section 1), restart the backend, re-run the prerender. If the deploy branch keeps its own
+  copy of a logo file or of `index.html`, take the versions from this release.
+- By hand after the release: the "Cybersecurity" service brief was uploaded through the admin panel, so its PDF is not in
+  the repository and still carries the old logo; upload a new file under Admin > Service briefs. A browser can show the
+  old tab icon until its cache expires. Google updates the site name and logo in search results on its own schedule.
+- Unit tests (no server, database or network needed): `cd backend && python -m pytest tests/test_brand_update.py -n 0`.

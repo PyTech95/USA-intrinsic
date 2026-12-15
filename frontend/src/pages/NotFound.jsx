@@ -17,7 +17,7 @@ const LINKS = [
 export default function NotFound() {
   usePageSeo({
     title: "Page Not Found (404)",
-    description: "The page you are looking for could not be found. Explore Intrinsic Technology's managed IT, cybersecurity, cloud, and AI services.",
+    description: "The page you are looking for could not be found. Explore Intrinsic Technology Group's managed IT, cybersecurity, cloud, and AI services.",
     robots: "noindex, follow",
   });
   return (
