@@ -45,7 +45,7 @@ const Setup = ({ status, onChange, busy }) => {
     <p className="text-[13px] text-slatesage mt-1 max-w-[640px]">Nothing is looked up or stored until you switch this on.</p>
     <label className="flex items-start gap-3 mt-4 cursor-pointer max-w-[640px]">
       <input type="checkbox" className="w-4 h-4 mt-0.5 accent-navy" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} data-testid="visitors-privacy-confirm" />
-      <span className="text-[13px] text-midnight">The privacy policy on the website describes this lookup, and Intrinsic has approved it.</span>
+      <span className="text-[13px] text-midnight">The privacy policy on the website describes this lookup, and Intrinsic Technology Group has approved it.</span>
     </label>
     <button className="btn-amber mt-4 disabled:opacity-50 disabled:cursor-not-allowed" disabled={!confirmed || busy} onClick={() => onChange({ enabled: true, privacy_notice_live: true })} data-testid="visitors-enable"><span>{busy ? 'Switching on…' : 'Switch on'}</span></button>
   </div>;

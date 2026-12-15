@@ -49,7 +49,7 @@ const Hero = () => (
         <p className="eyebrow animate-fade-up" style={{ color: EYEBROW_GOLD, letterSpacing: "0.2em" }} data-testid="perimeter-hero-eyebrow">Network &amp; Perimeter Security</p>
         <h1 className="font-serif font-medium leading-[1.08] tracking-[-0.01em] mt-4 animate-fade-up" style={{ color: NAVY, animationDelay: "80ms" }} data-testid="perimeter-hero-title">Managed Protection<br className="hidden lg:inline" /> for Your Network, Users,<br className="hidden lg:inline" /> and Critical Systems</h1>
         <p className="text-[15px] leading-[1.65] mt-5 animate-fade-up" style={{ color: BODY, animationDelay: "180ms" }}>Your network perimeter is constantly changing. Firewall rules evolve, remote access expands, cloud connectivity grows, and outdated configurations can create unnecessary exposure.</p>
-        <p className="text-[15px] leading-[1.65] mt-4 animate-fade-up" style={{ color: BODY, animationDelay: "220ms" }}>Intrinsic manages your network security environment through firewall management, policy optimization, threat monitoring, and compliance reporting—providing the visibility and operational support needed to keep your perimeter secure and current.</p>
+        <p className="text-[15px] leading-[1.65] mt-4 animate-fade-up" style={{ color: BODY, animationDelay: "220ms" }}>Intrinsic Technology Group manages your network security environment through firewall management, policy optimization, threat monitoring, and compliance reporting—providing the visibility and operational support needed to keep your perimeter secure and current.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "280ms" }}><GoldBtn testId="perimeter-hero-cta">Speak With Our Security Team</GoldBtn></div>
       </div>
       <div className="lg:col-span-6 animate-fade-in flex items-center justify-end gap-4 lg:gap-6" style={{ animationDelay: "200ms" }}>
@@ -69,7 +69,7 @@ const OneLayer = () => (
         <H2 className="mt-4 max-w-[520px]">Your firewall is only one layer of defense.</H2>
       </Reveal>
       <Reveal delay={100} className="lg:col-span-6 lg:border-l lg:border-[#c9d6ea] lg:pl-12">
-        <p className="text-[15.5px] leading-[1.75]" style={{ color: BODY }}>A secure network requires continuous management, monitoring, and optimization. Intrinsic manages every layer of your perimeter security environment — from firewall architecture and policy enforcement to threat detection and compliance reporting. Your security perimeter is managed as a single, accountable service.</p>
+        <p className="text-[15.5px] leading-[1.75]" style={{ color: BODY }}>A secure network requires continuous management, monitoring, and optimization. Intrinsic Technology Group manages every layer of your perimeter security environment — from firewall architecture and policy enforcement to threat detection and compliance reporting. Your security perimeter is managed as a single, accountable service.</p>
       </Reveal>
     </div>
   </section>
@@ -140,7 +140,7 @@ const Compliance = () => (
         <H2 className="mt-4">Built for Compliance and Resilience</H2>
       </Reveal>
       <Reveal delay={100} className="lg:col-span-4">
-        <p className="text-[15px] leading-[1.7]" style={{ color: BODY }}>Intrinsic supports organizations where network availability, data protection, and regulatory expectations are critical.</p>
+        <p className="text-[15px] leading-[1.7]" style={{ color: BODY }}>Intrinsic Technology Group supports organizations where network availability, data protection, and regulatory expectations are critical.</p>
       </Reveal>
       <Reveal delay={160} className="lg:col-span-3">
         <Eyebrow className="!text-[11px]">Industries Served</Eyebrow>
@@ -166,7 +166,7 @@ const CTA = () => (
         <H2 color="#ffffff" className="mt-5">Your Network Security Should Work Harder for You.</H2>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-5 lg:col-start-8">
-        <p className="text-[15.5px] leading-[1.7] text-white/90">Intrinsic provides the expertise, monitoring, and operational support needed to maintain a secure and resilient network environment.</p>
+        <p className="text-[15.5px] leading-[1.7] text-white/90">Intrinsic Technology Group provides the expertise, monitoring, and operational support needed to maintain a secure and resilient network environment.</p>
         <div className="mt-7"><GoldBtn testId="perimeter-cta-btn">Speak With a Security Specialist</GoldBtn></div>
       </Reveal>
     </div>

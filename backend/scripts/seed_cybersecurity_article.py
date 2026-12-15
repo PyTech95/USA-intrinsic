@@ -64,7 +64,7 @@ Intrinsic Technology Group is a [managed IT services](/services/managed-it) and 
 
 We serve as an outsourced IT partner or work alongside internal teams, combining experienced professionals, defined processes, and ongoing oversight. From 24/7 IT support and monitoring to long-term planning, we help keep technology secure, reliable, and aligned with business priorities.
 
-Intrinsic serves organizations across healthcare, financial services, construction, nonprofit and professional services.
+Intrinsic Technology Group serves organizations across healthcare, financial services, construction, nonprofit and professional services.
 
 [Speak with our team](/contact) about your technology environment and what you need from an IT services partner.
 """
@@ -76,11 +76,12 @@ ARTICLE = {
     "resource_type": "article",
     "category": "Cybersecurity",
     "catColor": "#c8d2de",
+    "image": "/images/articles/cybersecurity-managed-it.svg",
     "excerpt": META_DESCRIPTION,
     "content": BODY,
     "author": "Intrinsic Technology Group",
     "read": "4 min read",
-    "seo_title": "Cybersecurity in Managed IT | Intrinsic",
+    "seo_title": "Cybersecurity in Managed IT | Intrinsic Technology Group",
     "seo_description": META_DESCRIPTION,
     "seo_keywords": (
         "cybersecurity in managed IT, role of cybersecurity in managed IT, "

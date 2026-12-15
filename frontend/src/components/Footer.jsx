@@ -12,7 +12,11 @@ const COLUMNS = [
    { title: "Cloud", to: byLabel("Cloud").to, links: byLabel("Cloud").items }],
   [{ title: "Cybersecurity", to: byLabel("Cybersecurity").to, links: byLabel("Cybersecurity").items }],
   [{ title: "Managed IT", to: byLabel("Managed IT").to, links: byLabel("Managed IT").items }],
-  [{ title: "Industries", to: byLabel("Industries").to, links: byLabel("Industries").items }],
+  [{ title: "Industries", to: byLabel("Industries").to, links: byLabel("Industries").items },
+   { title: "Service Areas", to: "/service-areas/new-york", links: [
+     { label: "New York", to: "/service-areas/new-york" }, { label: "New Jersey", to: "/service-areas/new-jersey" },
+     { label: "Boston", to: "/service-areas/boston" }, { label: "Washington, DC", to: "/service-areas/washington-dc" },
+   ] }],
   [{ title: "Governance", to: byLabel("Governance").to, links: [] },
    { title: "Company", to: "/about", links: [
      { label: "About", to: "/about" }, { label: "Resources and Insights", to: "/resources" }, { label: "Careers", to: "/careers" }, { label: "Contact", to: "/contact" },

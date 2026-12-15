@@ -35,7 +35,7 @@ const Hero = () => (
         <div className="lg:col-span-6 max-w-[640px]">
           <Kicker testId="hc-hero-eyebrow">Healthcare</Kicker>
           <h1 className="animate-fade-up" data-testid="hc-hero-title">Technology That Supports<br className="hidden sm:block" /> the Delivery of Care</h1>
-          <Copy className="mt-5 animate-fade-up">Healthcare organizations rely on secure, available technology to support clinical operations and protect patient information. Intrinsic manages IT, cybersecurity, infrastructure, and security controls for healthcare organizations—bringing operational reliability, information protection, and regulatory considerations into a coordinated technology environment.</Copy>
+          <Copy className="mt-5 animate-fade-up">Healthcare organizations rely on secure, available technology to support clinical operations and protect patient information. Intrinsic Technology Group manages IT, cybersecurity, infrastructure, and security controls for healthcare organizations—bringing operational reliability, information protection, and regulatory considerations into a coordinated technology environment.</Copy>
           <div className="mt-7 animate-fade-up"><Btn testId="hc-hero-cta">Talk to Our Team</Btn></div>
         </div>
         <div className="lg:col-span-6 flex justify-center lg:justify-end animate-fade-in">
@@ -52,7 +52,7 @@ const Environment = () => (
       <Reveal className="lg:col-span-7 lg:pr-14 max-w-[680px]">
         <Kicker testId="hc-environment-eyebrow">Technology for Healthcare Environments</Kicker>
         <h2>Reliability and Security Across<br className="hidden sm:block" /> Critical Systems</h2>
-        <Copy className="mt-5">We support the core systems healthcare organizations depend on, including EHR platforms, practice management systems, diagnostic tools, communications platforms, and the underlying infrastructure. Intrinsic helps ensure these systems are secure, available, and properly managed, with the access controls, monitoring, and continuity measures needed to support clinical and administrative operations.</Copy>
+        <Copy className="mt-5">We support the core systems healthcare organizations depend on, including EHR platforms, practice management systems, diagnostic tools, communications platforms, and the underlying infrastructure. Intrinsic Technology Group helps ensure these systems are secure, available, and properly managed, with the access controls, monitoring, and continuity measures needed to support clinical and administrative operations.</Copy>
       </Reveal>
       <div className="lg:col-span-5 lg:pl-14 lg:border-l lg:border-[#c9d6e6] self-stretch flex items-center justify-center"><Pic src="/images/hc2/systems-transparent.webp" alt="EHR platforms, practice management, diagnostic tools and communications platforms" max={480} testId="hc-env-diagram" /></div>
     </Wrap>
@@ -66,7 +66,7 @@ const Security = () => (
         <Kicker testId="hc-security-eyebrow">Cybersecurity & Patient Information</Kicker>
         <h2>Protecting Information<br className="hidden sm:block" /> Across the Environment</h2>
         <Copy className="mt-5">Healthcare organizations face evolving threats that can impact patient care, operational continuity, and regulatory compliance.</Copy>
-        <Copy className="mt-4">Intrinsic provides layered security solutions to help reduce risk, protect patient information, and keep your systems secure and resilient.</Copy>
+        <Copy className="mt-4">Intrinsic Technology Group provides layered security solutions to help reduce risk, protect patient information, and keep your systems secure and resilient.</Copy>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-5 lg:pl-14 lg:border-l lg:border-[#cfc6b4] self-stretch flex items-center" data-testid="hc-security-quote">
         <div><Rule /><p className="text-[30px] lg:text-[34px] leading-[1.25]" style={{ fontFamily: SERIF, color: NAVY, fontWeight: 400 }} data-type-role="none">Protection across<br />identity, endpoints,<br />information, and<br />activity.</p></div>
@@ -108,7 +108,7 @@ const Continuity = () => (
       <Reveal>
         <Kicker testId="hc-continuity-eyebrow">Infrastructure & Security Continuity</Kicker>
         <h2>Maintaining Access to the Systems Healthcare Depends On</h2>
-        <Copy className="mt-5 max-w-[1000px]">We monitor, patch, and manage your infrastructure to help ensure high availability and performance. Intrinsic helps you design and maintain backup and recovery capabilities with defined restoration objectives and regular testing so your critical systems remain available when care depends on them.</Copy>
+        <Copy className="mt-5 max-w-[1000px]">We monitor, patch, and manage your infrastructure to help ensure high availability and performance. Intrinsic Technology Group helps you design and maintain backup and recovery capabilities with defined restoration objectives and regular testing so your critical systems remain available when care depends on them.</Copy>
       </Reveal>
       <div className="mt-8 lg:mt-9 flex justify-center"><Pic src="/images/hc2/continuity-transparent.webp" alt="Infrastructure oversight, protected backup, restoration and testing" max={1040} testId="hc-continuity-cards" /></div>
     </Wrap>
@@ -121,7 +121,7 @@ const Connected = () => (
       <Reveal className="lg:col-span-6 max-w-[640px]">
         <Kicker testId="hc-connected-eyebrow">Managing the Connected Healthcare Environment</Kicker>
         <h2>Infrastructure, Applications, Networks, and Security Working Together</h2>
-        <Copy className="mt-5">Modern healthcare environments include clinical applications, administrative systems, Microsoft platforms, cloud services, endpoints, networks, and connected medical devices. Intrinsic helps you manage these components as a unified environment, with appropriate segmentation between clinical devices and administrative systems to reduce risk and support safe, reliable operations.</Copy>
+        <Copy className="mt-5">Modern healthcare environments include clinical applications, administrative systems, Microsoft platforms, cloud services, endpoints, networks, and connected medical devices. Intrinsic Technology Group helps you manage these components as a unified environment, with appropriate segmentation between clinical devices and administrative systems to reduce risk and support safe, reliable operations.</Copy>
       </Reveal>
       <div className="lg:col-span-6 flex justify-center lg:justify-end"><Pic src="/images/hc2/connected-transparent.webp" alt="Clinical environment and administrative environment connected through a secure network layer" max={620} testId="hc-connected-diagram" /></div>
     </Wrap>
@@ -135,7 +135,7 @@ const CTA = () => (
         <Reveal className="lg:col-span-6 max-w-[600px]">
           <Kicker testId="hc-cta-eyebrow">Technology That Supports Patient Care</Kicker>
           <h2 className="text-white">A More Resilient, Secure, and<br className="hidden sm:block" /> Well-Managed Environment</h2>
-          <Copy className="mt-5 max-w-[540px]">Intrinsic begins by understanding the systems your organization depends on, how technology supports clinical and administrative operations, and the security and regulatory requirements surrounding patient information.</Copy>
+          <Copy className="mt-5 max-w-[540px]">Intrinsic Technology Group begins by understanding the systems your organization depends on, how technology supports clinical and administrative operations, and the security and regulatory requirements surrounding patient information.</Copy>
           <div className="mt-7"><Btn testId="hc-cta-btn">Talk to Our Team</Btn></div>
         </Reveal>
         <div className="lg:col-span-6 flex justify-center lg:justify-end"><Pic src="/images/hc2/hospital-transparent.webp" alt="A hospital campus with connected facilities" max={460} testId="hc-cta-diagram" /></div>

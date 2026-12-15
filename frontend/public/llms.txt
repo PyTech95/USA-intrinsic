@@ -19,7 +19,11 @@
 - Industries: https://intrinsicamerica.com/industries
 - Healthcare (HIPAA-aligned): https://intrinsicamerica.com/industries/healthcare
 - Financial Services: https://intrinsicamerica.com/industries/financial-services
-- Resources & Case Studies: https://intrinsicamerica.com/resources
+- Resources and Insights (articles, case studies, service briefs): https://intrinsicamerica.com/resources
+- New York IT Services: https://intrinsicamerica.com/service-areas/new-york
+- New Jersey IT Services: https://intrinsicamerica.com/service-areas/new-jersey
+- Boston IT Services: https://intrinsicamerica.com/service-areas/boston
+- Washington, DC IT Services: https://intrinsicamerica.com/service-areas/washington-dc
 - Careers: https://intrinsicamerica.com/careers
 - Contact: https://intrinsicamerica.com/contact
 

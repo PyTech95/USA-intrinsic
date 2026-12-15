@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
-import { ArrowRight, ArrowUpRight, Mic, Search } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { api, imgUrl } from "../lib/api";
 import { slugify, blogPath, isGuide } from "../lib/slug";
 
@@ -13,11 +13,25 @@ const ts = (v) => {
   return Number.isNaN(t) ? 0 : t;
 };
 
+// Shown when an item has no picture of its own: flat blocks in the brand colours.
+const BLOCK_ART = [
+  [[0, 0, 160, 100, "#dbe7f5"], [0, 0, 52, 100, "#00388e"], [52, 40, 50, 60, "#1e56b8"], [102, 16, 34, 50, "#8fb4e6"], [118, 66, 42, 34, "#7c9484"], [84, 24, 6, 34, "#f2a91c"]],
+  [[0, 0, 160, 100, "#eef3fa"], [96, 0, 64, 100, "#00388e"], [20, 30, 54, 54, "#8fb4e6"], [48, 52, 54, 48, "#1e56b8"], [112, 22, 30, 30, "#dbe7f5"], [20, 22, 54, 6, "#f2a91c"]],
+  [[0, 0, 160, 100, "#e8e4d8"], [0, 58, 160, 42, "#00388e"], [24, 24, 36, 56, "#7c9484"], [68, 36, 36, 44, "#8fb4e6"], [112, 14, 30, 66, "#dbe7f5"], [112, 9, 30, 5, "#f2a91c"]],
+];
+const BlockArt = ({ i }) => (
+  <svg viewBox="0 0 160 100" preserveAspectRatio="none" className="w-full h-full block" aria-hidden="true">
+    {BLOCK_ART[i % BLOCK_ART.length].map(([x, y, w, h, fill], n) => <rect key={n} x={x} y={y} width={w} height={h} fill={fill} />)}
+  </svg>
+);
+
 const ResourceCard = ({ item, i }) => {
+  // Open layout on a white page: picture, type label, title, summary, and an arrow. The whole
+  // item is one link; the arrow carries the action name for screen readers.
   const inner = (
     <>
       <div
-        className="relative overflow-hidden"
+        className="relative overflow-hidden border border-powder"
         style={{ background: item.tint, aspectRatio: "16 / 10" }}
         data-testid={`resource-card-image-${i}`}
       >
@@ -25,32 +39,26 @@ const ResourceCard = ({ item, i }) => {
           <img
             src={imgUrl(item.image)}
             alt={item.title}
-            className={`w-full h-full ${item.fit || "object-cover"} ${item.pos || ""} transition-transform duration-[800ms] group-hover:scale-[1.05]`}
+            className={`w-full h-full ${item.fit || "object-cover"} ${item.pos || ""} transition-transform duration-[800ms] group-hover:scale-[1.04]`}
             loading="lazy"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center"><span className="font-serif text-royal/35 text-[20px]">{item.kind}</span></div>
+          <BlockArt i={i} />
         )}
-        <span className="absolute top-3 left-3 bg-white/95 backdrop-blur text-navy font-sans font-bold text-[10px] tracking-[0.13em] uppercase px-2.5 py-1 shadow-sm" data-testid={`resource-card-kind-${i}`}>
-          {item.kind}
-        </span>
       </div>
-      <div className="flex flex-col flex-1 bg-white p-5">
-        {item.tag && <p className="font-sans text-[10px] font-bold tracking-[0.14em] uppercase text-navy" data-testid={`resource-card-tag-${i}`}>{item.tag}</p>}
-        <h3 data-testid={`resource-card-title-${i}`} className="font-serif font-medium text-[17px] leading-[1.25] text-royal mt-2 group-hover:text-navy transition-colors">{item.title}</h3>
-        {item.desc && <p data-testid={`resource-card-description-${i}`} className="text-[14px] leading-[1.55] text-[#4a5568] mt-2 line-clamp-3">{item.desc}</p>}
-        <div className="mt-auto pt-4 flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 font-sans font-semibold text-[13px] text-navy">
-            <span className="pb-0.5 border-b-2 border-[#f2a91c]">{item.action}</span>
-            <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-          </span>
-          {item.meta && <span className="text-[11.5px] text-slatesage">{item.meta}</span>}
-        </div>
+      <p className="font-sans font-bold text-[13px] tracking-[0.16em] uppercase text-[#a16a07] mt-6" data-testid={`resource-card-kind-${i}`}>{item.kind}</p>
+      <div role="heading" aria-level={3} data-testid={`resource-card-title-${i}`} className="font-serif text-[23px] sm:text-[25px] leading-[1.24] text-royal mt-2.5 group-hover:text-navy transition-colors">{item.title}</div>
+      {item.desc && <p data-testid={`resource-card-description-${i}`} className="mt-4 line-clamp-4">{item.desc}</p>}
+      <div className="mt-auto pt-6 flex items-center justify-between gap-4">
+        <span className="text-[12.5px] tracking-[0.02em] text-slatesage" data-testid={`resource-card-meta-${i}`}>{item.meta || ""}</span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-white transition-all duration-300 group-hover:bg-[#f2a91c] group-hover:text-midnight group-hover:translate-x-1" data-testid={`resource-card-arrow-${i}`}>
+          <ArrowRight size={19} aria-hidden="true" /><span className="sr-only">{item.action}</span>
+        </span>
       </div>
     </>
   );
 
-  const cls = "group flex flex-col h-full overflow-hidden border border-powder/70 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_54px_-30px_rgba(8,76,152,0.5)] hover:border-navy/30";
+  const cls = "group flex flex-col h-full";
 
   if (item.to) return <Link to={item.to} className={cls} data-testid={`resource-item-${i}`}>{inner}</Link>;
   return <div className={cls} data-testid={`resource-item-${i}`}>{inner}</div>;
@@ -72,11 +80,7 @@ const Resources = () => {
   const [briefs, setBriefs] = useState([]);
   const [cases, setCases] = useState([]);
   const [type, setType] = useState("All");
-  const [q, setQ] = useState("");
   const [sort, setSort] = useState("Featured");
-  const [listening, setListening] = useState(false);
-  const [voiceMsg, setVoiceMsg] = useState("");
-  const recRef = useRef(null);
   const { hash, key: locationKey } = useLocation();
 
   // Menu links such as /resources#articles pre-select the matching list.
@@ -92,31 +96,7 @@ const Resources = () => {
     api.get("/content/blogs").then(({ data }) => setPosts(data || [])).catch(() => {});
     api.get("/content/service-briefs").then(({ data }) => setBriefs(data || [])).catch(() => {});
     api.get("/content/case-studies").then(({ data }) => setCases(data || [])).catch(() => {});
-    return () => { try { recRef.current && recRef.current.stop(); } catch (e) {} };
   }, []);
-
-  const scrollToResults = () => { try { document.getElementById("all-resources")?.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} };
-
-  const startVoice = () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { setVoiceMsg("Voice search needs Chrome, Edge, or Safari."); return; }
-    if (!window.isSecureContext) { setVoiceMsg("Voice search requires a secure (https) connection."); return; }
-    if (listening) { try { recRef.current && recRef.current.stop(); } catch (e) {} setListening(false); return; }
-    const rec = new SR();
-    rec.lang = "en-US"; rec.interimResults = false; rec.maxAlternatives = 1;
-    rec.onresult = (e) => { const t = e.results?.[0]?.[0]?.transcript || ""; setQ(t.replace(/\.$/, "")); setVoiceMsg(""); setTimeout(scrollToResults, 200); };
-    rec.onerror = (e) => {
-      setListening(false);
-      const err = e?.error;
-      if (err === "not-allowed" || err === "service-not-allowed") setVoiceMsg("Please allow microphone access to use voice search.");
-      else if (err === "no-speech") setVoiceMsg("Didn't catch that — tap the mic and try again.");
-    };
-    rec.onend = () => setListening(false);
-    recRef.current = rec;
-    setVoiceMsg("");
-    setListening(true);
-    try { rec.start(); } catch (e) { setListening(false); }
-  };
 
   // Featured = the most recent case study, shown as a large highlight (not repeated in the grid).
   const gridCases = useMemo(() => [...cases], [cases]);
@@ -155,70 +135,32 @@ const Resources = () => {
 
   const filtered = useMemo(() => {
     let list = type === "All" ? items : items.filter((it) => it.type === type);
-    const term = q.trim().toLowerCase();
-    if (term) list = list.filter((it) => `${it.kind} ${it.tag} ${it.title} ${it.desc}`.toLowerCase().includes(term));
     list = [...list].sort((a, b) => {
       if (sort === "Newest") return b.date - a.date;
       if (sort === "Oldest") return a.date - b.date;
       return a.order - b.order || b.date - a.date; // Featured: case studies first
     });
     return list;
-  }, [items, type, q, sort]);
+  }, [items, type, sort]);
 
   const countFor = (t) => (t === "All" ? items.length : items.filter((it) => it.type === t).length);
 
   return (
-    <div className="bg-ice page-in" data-testid="resources-page">
+    <div className="bg-white page-in" data-testid="resources-page">
       <ScrollProgress />
       <Navbar />
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden pt-[var(--nav-h)]" style={{ background: "#00388e" }} data-testid="resources-hero">
-          <div className="relative z-10 mx-auto w-full max-w-[1000px] px-6 lg:px-10 pt-16 lg:pt-20 pb-16 lg:pb-20" data-testid="resources-hero-content">
-            <p className="mb-5 font-sans font-bold uppercase" style={{ fontSize: "15px", letterSpacing: "0.22em", color: "#ffffff" }}>Resources and Insights</p>
-            <h1 data-testid="resources-hero-title" className="font-serif font-semibold text-white text-[42px] sm:text-[56px] leading-[1.04]">Case studies, service briefs, and practical insights.</h1>
-            <p className="text-white text-[17px] leading-relaxed mt-6 max-w-[640px]">
-              Everything in one place — read what we delivered for organizations like yours, download a two-page brief
-              on any service, and browse guidance for planning technology investments.
-            </p>
-            <form onSubmit={(e) => { e.preventDefault(); scrollToResults(); }} className="mt-9 max-w-[580px]" data-testid="resources-hero-search-form">
-              <div className="relative">
-                <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-navy/55" />
-                <input
-                  type="text"
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                  placeholder={listening ? "Listening…" : "Search case studies, briefs, articles…"}
-                  data-testid="resources-hero-search"
-                  className="w-full bg-white pl-12 pr-16 py-4 text-[15px] text-midnight placeholder:text-slatesage rounded-full shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] focus:outline-none focus:ring-2 focus:ring-[#f2a91c]"
-                />
-                <button
-                  type="button"
-                  onClick={startVoice}
-                  data-testid="resources-hero-voice"
-                  aria-label="Voice search"
-                  title="Search by voice"
-                  className={`absolute right-2 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center transition-all ${listening ? "bg-[#f2a91c] text-midnight animate-pulse" : "bg-navy text-white hover:bg-royal"}`}
-                >
-                  <Mic size={17} />
-                </button>
-              </div>
-              {(q || voiceMsg) && <p className="text-white/80 text-[12.5px] mt-3" data-testid="resources-hero-hint">{voiceMsg || `Showing results for “${q}” below.`}</p>}
-            </form>
-          </div>
-        </section>
-
         {/* All resources */}
-        <section id="all-resources" className="relative pt-14 lg:pt-20 pb-16 lg:pb-24 scroll-mt-[var(--nav-h)]" data-testid="resources-all">
+        <section id="all-resources" className="no-hero-fill relative bg-white pt-[calc(var(--nav-h)+44px)] lg:pt-[calc(var(--nav-h)+64px)] pb-16 lg:pb-24 scroll-mt-[var(--nav-h)]" data-testid="resources-list">
           {/* Anchor targets so /resources#articles, #case-studies, #service-briefs and #guides land on the list */}
           {TYPE_DEFS.filter((t) => t.hash).map((t) => (
             <span key={t.hash} id={t.hash} aria-hidden="true" className="absolute top-0 left-0 h-0 w-0 scroll-mt-[var(--nav-h)]" />
           ))}
-          <div className="mx-auto w-full max-w-[1000px] px-6 lg:px-10">
-            <h2 className="font-serif font-semibold text-[26px] sm:text-[32px] text-royal mb-8">All Resources</h2>
+          <div className="container-x">
+            <h1 className="font-serif text-royal" data-testid="resources-title">Resources and Insights</h1>
 
             {/* Controls */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-10" data-testid="resource-type-filters">
+            <div className="flex flex-wrap items-center gap-2.5 mt-8 pb-8 mb-12 border-b border-powder" data-testid="resource-type-filters">
               {TYPES.map((t) => (
                 <button
                   key={t}
@@ -241,7 +183,7 @@ const Resources = () => {
               </select>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-7" data-testid="resource-grid">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 lg:gap-x-14 gap-y-16" data-testid="resource-grid">
               {filtered.map((it, i) => (
                 <Reveal key={`${it.type}-${it.title}-${i}`} delay={(i % 3) * 70}>
                   <ResourceCard item={it} i={i} />
@@ -250,7 +192,7 @@ const Resources = () => {
             </div>
             {filtered.length === 0 && (
               <p className="text-slatesage mt-8" data-testid="resources-empty">
-                {q.trim() || type === "All" ? "No resources match your search." : `${type} are coming soon.`}
+                {type === "All" ? "Resources are coming soon." : `${type} are coming soon.`}
               </p>
             )}
           </div>

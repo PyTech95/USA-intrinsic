@@ -26,7 +26,7 @@ const Hero = () => (
         <p className="cyber-eyebrow text-royal inline-flex items-center gap-4 animate-fade-up">Backup &amp; Disaster Recovery <span className="inline-block w-14 h-px bg-[#f2a91c]" /></p>
         <h1 className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Business Continuity Built Around Recovery</h1>
         <p className="text-[#2e3745] text-[16px] leading-[1.7] mt-7 animate-fade-up" style={{ animationDelay: "200ms" }}>Protecting data is only part of business continuity. Organizations also need a reliable way to restore critical systems and resume operations.</p>
-        <p className="text-[#2e3745] text-[16px] leading-[1.7] mt-4 animate-fade-up" style={{ animationDelay: "280ms" }}>Intrinsic designs, manages, and tests backup and disaster recovery around your recovery objectives, infrastructure, and business priorities.</p>
+        <p className="text-[#2e3745] text-[16px] leading-[1.7] mt-4 animate-fade-up" style={{ animationDelay: "280ms" }}>Intrinsic Technology Group designs, manages, and tests backup and disaster recovery around your recovery objectives, infrastructure, and business priorities.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "360ms" }}><Cta testId="bdr-hero-cta" /></div>
       </div>
       <div className="lg:col-span-7 flex justify-center lg:justify-end animate-fade-in" style={{ animationDelay: "200ms" }}>
@@ -61,7 +61,7 @@ const Services = () => (
       <Reveal className="max-w-[900px] mb-10 lg:mb-12">
         <Eyebrow color="text-royal">Backup &amp; Disaster Recovery Services</Eyebrow>
         <H2>From Data Protection Through Restoration</H2>
-        <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-5">Intrinsic provides end-to-end backup and disaster recovery services designed around your environment, business requirements, and recovery objectives.</p>
+        <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-5">Intrinsic Technology Group provides end-to-end backup and disaster recovery services designed around your environment, business requirements, and recovery objectives.</p>
       </Reveal>
       <div className="bc-services-grid">
         {SERVICES.map(({ title, body }, i) => (
@@ -83,7 +83,7 @@ const Resilience = () => (
         <H2 className="text-white">Different Systems Require Different Levels of Resilience</H2>
         <Paras className="text-white/85 mt-6" items={[
           "Not all systems have the same impact on business operations. Critical systems may require the shortest recovery windows, while other systems can tolerate longer downtime.",
-          "Intrinsic helps you define recovery priorities based on business impact, system dependencies, and operational requirements, so your resources are focused where they matter most.",
+          "Intrinsic Technology Group helps you define recovery priorities based on business impact, system dependencies, and operational requirements, so your resources are focused where they matter most.",
         ]} />
       </Reveal>
       <Reveal delay={140} className="lg:col-span-7">
@@ -102,7 +102,7 @@ const Maintain = () => (
         <Eyebrow color="text-royal">Managed for the Environment You Operate</Eyebrow>
         <H2>Maintaining Continuity as Technology Changes</H2>
         <Paras className="text-[#2e3745] mt-6" items={[
-          "Technology environments evolve, and so do business requirements. Intrinsic provides ongoing management, monitoring, and support to keep your backup and disaster recovery solutions effective as your systems, data, and infrastructure change.",
+          "Technology environments evolve, and so do business requirements. Intrinsic Technology Group provides ongoing management, monitoring, and support to keep your backup and disaster recovery solutions effective as your systems, data, and infrastructure change.",
           "We work with your team to review performance, incorporate changes, test regularly, and update documentation, so your organization maintains a reliable recovery capability over time.",
         ]} />
       </Reveal>
@@ -119,7 +119,7 @@ const Assess = () => (
       <Reveal className="lg:col-span-6 max-w-[620px]">
         <Eyebrow color="text-[#f2a91c]">Strengthen Your Business Continuity Strategy</Eyebrow>
         <H2 className="text-white">Understand Your Current Backup and Recovery Capabilities</H2>
-        <p className="text-white/85 text-[16px] leading-[1.72] mt-6">Intrinsic can assess your existing backup architecture, data protection, recovery objectives, documentation, testing, and continuity requirements to identify gaps and establish priorities. From there, we can define an approach aligned with your technology environment, operational requirements, and business priorities.</p>
+        <p className="text-white/85 text-[16px] leading-[1.72] mt-6">Intrinsic Technology Group can assess your existing backup architecture, data protection, recovery objectives, documentation, testing, and continuity requirements to identify gaps and establish priorities. From there, we can define an approach aligned with your technology environment, operational requirements, and business priorities.</p>
         <div className="mt-8"><Cta testId="bdr-plan-cta" /></div>
       </Reveal>
       <Reveal delay={140} className="lg:col-span-6">

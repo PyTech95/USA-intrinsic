@@ -7,9 +7,9 @@ import { Eyebrow, H2, Paras } from "../components/industry/IndustrySections";
 import { OrbitPlanet, AiFlowDiagram, AiStack, RadarArc, ScatterField } from "../components/about/AboutAiGraphics";
 
 const APPS = [
-  { title: "Microsoft 365 & Copilot", body: "Extend the capabilities of the Microsoft 365 environment your teams already use. Intrinsic supports readiness, configuration, security, licensing considerations, and adoption of Microsoft Copilot and related capabilities." },
+  { title: "Microsoft 365 & Copilot", body: "Extend the capabilities of the Microsoft 365 environment your teams already use. Intrinsic Technology Group supports readiness, configuration, security, licensing considerations, and adoption of Microsoft Copilot and related capabilities." },
   { title: "Business Workflows", body: "Identify repetitive or information-intensive processes where AI can reduce manual effort, accelerate completion, and improve consistency." },
-  { title: "Knowledge & Information", body: "Make organizational information easier to access and use. Intrinsic evaluates how documents, knowledge bases, SharePoint environments, and other information sources should be structured for AI-enabled workflows." },
+  { title: "Knowledge & Information", body: "Make organizational information easier to access and use. Intrinsic Technology Group evaluates how documents, knowledge bases, SharePoint environments, and other information sources should be structured for AI-enabled workflows." },
   { title: "IT Operations", body: "Apply AI-assisted capabilities to IT monitoring, service management, operational analysis, knowledge access, and defined automation—correlating activity across systems and surfacing patterns faster, so issues get caught sooner and resolved faster." },
 ];
 
@@ -32,7 +32,7 @@ const Hero = () => (
       <div className="lg:col-span-6">
         <p className="cyber-eyebrow text-[#f2a91c] inline-flex items-center gap-4 animate-fade-up">AI <span className="inline-block w-14 h-px bg-[#f2a91c]" /></p>
         <h1 className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>AI That Works Within Your Business</h1>
-        <Paras className="text-[#4a5259] mt-6 animate-fade-up" items={["AI is changing how businesses process information, serve customers, and get work done.", "Intrinsic helps organizations evaluate and introduce AI where it can improve the way people work, streamline processes, and strengthen IT operations. We bring AI into the existing technology environment with consideration for security, data, integration, and ongoing management."]} />
+        <Paras className="text-[#4a5259] mt-6 animate-fade-up" items={["AI is changing how businesses process information, serve customers, and get work done.", "Intrinsic Technology Group helps organizations evaluate and introduce AI where it can improve the way people work, streamline processes, and strengthen IT operations. We bring AI into the existing technology environment with consideration for security, data, integration, and ongoing management."]} />
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "220ms" }}>
           <a href="#contact" className="btn-amber" data-testid="ai-hero-cta"><span>Talk to Our Team</span><span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span></a>
         </div>
@@ -52,7 +52,7 @@ const Applications = () => (
       <Reveal className="mb-14 max-w-[760px]">
         <Eyebrow>AI Applications</Eyebrow>
         <H2>Supporting the Work That Matters</H2>
-        <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-5">AI can support a wide range of business and technology functions. Intrinsic helps identify where these capabilities can be applied effectively within the existing environment.</p>
+        <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-5">AI can support a wide range of business and technology functions. Intrinsic Technology Group helps identify where these capabilities can be applied effectively within the existing environment.</p>
       </Reveal>
       <div className="relative">
         <svg viewBox="0 0 1200 60" className="w-full h-[46px] mb-2" preserveAspectRatio="none" aria-hidden="true">
@@ -88,7 +88,7 @@ const Implementation = () => (
       <Reveal className="lg:col-span-5">
         <Eyebrow>AI Planning & Implementation</Eyebrow>
         <H2>From Opportunity to Implementation</H2>
-        <Paras className="text-[#4a5259] mt-6" items={["Introducing AI begins with identifying where it can deliver meaningful operational value and establishing a clear approach to implementation.", "Intrinsic works with organizations to evaluate potential use cases against business objectives, existing workflows, technology priorities, implementation requirements, and expected outcomes.", "Once an initiative is defined, we establish the technical requirements, dependencies, controls, and implementation approach required to introduce the capability into the organization."]} />
+        <Paras className="text-[#4a5259] mt-6" items={["Introducing AI begins with identifying where it can deliver meaningful operational value and establishing a clear approach to implementation.", "Intrinsic Technology Group works with organizations to evaluate potential use cases against business objectives, existing workflows, technology priorities, implementation requirements, and expected outcomes.", "Once an initiative is defined, we establish the technical requirements, dependencies, controls, and implementation approach required to introduce the capability into the organization."]} />
       </Reveal>
       <Reveal delay={140} className="lg:col-span-7">
         <div className="bg-white border border-powder p-6"><AiFlowDiagram className="w-full h-auto" /></div>
@@ -103,7 +103,7 @@ const Environment = () => (
       <Reveal className="lg:col-span-5">
         <Eyebrow>AI Within Your Technology Environment</Eyebrow>
         <H2>The Technology Behind AI Matters</H2>
-        <Paras className="text-[#4a5259] mt-6" items={["AI capabilities depend on the technology and information environment surrounding them.", "Identity and permissions determine what users and applications can access. Information structure and data quality influence the results AI can produce. Applications and integrations determine where AI can operate. Infrastructure, security controls, and governance determine how those capabilities can be introduced and managed.", "Intrinsic considers these dependencies as part of the broader technology environment—so AI capabilities are implemented with appropriate access, integration, security, and operational oversight."]} />
+        <Paras className="text-[#4a5259] mt-6" items={["AI capabilities depend on the technology and information environment surrounding them.", "Identity and permissions determine what users and applications can access. Information structure and data quality influence the results AI can produce. Applications and integrations determine where AI can operate. Infrastructure, security controls, and governance determine how those capabilities can be introduced and managed.", "Intrinsic Technology Group considers these dependencies as part of the broader technology environment—so AI capabilities are implemented with appropriate access, integration, security, and operational oversight."]} />
       </Reveal>
       <Reveal delay={140} className="lg:col-span-7 relative">
         <AiStack labels={["Identity & Access", "Data", "Applications", "Integrations", "Infrastructure", "Security"]} className="w-full h-auto max-h-[460px]" />
@@ -122,7 +122,7 @@ const Governance = () => (
         <Reveal className="lg:col-span-8">
           <Eyebrow color="text-amber">Security & Governance</Eyebrow>
           <H2 className="text-white">Protecting Information as AI Expands</H2>
-          <Paras className="text-white/85 mt-6" items={["AI introduces new ways for employees and applications to access and process business information. Security and governance therefore need to be considered as part of implementation.", "Intrinsic helps organizations establish appropriate controls around:"]} />
+          <Paras className="text-white/85 mt-6" items={["AI introduces new ways for employees and applications to access and process business information. Security and governance therefore need to be considered as part of implementation.", "Intrinsic Technology Group helps organizations establish appropriate controls around:"]} />
         </Reveal>
         <Reveal delay={120} className="lg:col-span-4 lg:text-right">
           <p className="font-mono text-[12px] font-bold tracking-[0.18em] uppercase text-amber/90 leading-[2]">Trusted Use.<br />Real Value.</p>
@@ -150,7 +150,7 @@ const Ongoing = () => (
       <Reveal className="lg:col-span-6">
         <Eyebrow>Ongoing AI Management</Eyebrow>
         <H2>Keeping AI Aligned with Your Environment</H2>
-        <Paras className="text-[#4a5259] mt-6" items={["AI capabilities, business applications, and security requirements continue to change. As they do, the way AI is used within your organization needs to be evaluated alongside the rest of your technology environment.", "Intrinsic reviews new AI capabilities in the context of your existing systems, data, users, security controls, and business processes—identifying where they can be introduced effectively and where additional controls or preparation are required.", "This keeps AI adoption connected to the technology environment we manage for you, rather than treating it as a separate initiative."]} />
+        <Paras className="text-[#4a5259] mt-6" items={["AI capabilities, business applications, and security requirements continue to change. As they do, the way AI is used within your organization needs to be evaluated alongside the rest of your technology environment.", "Intrinsic Technology Group reviews new AI capabilities in the context of your existing systems, data, users, security controls, and business processes—identifying where they can be introduced effectively and where additional controls or preparation are required.", "This keeps AI adoption connected to the technology environment we manage for you, rather than treating it as a separate initiative."]} />
         <div className="mt-8"><ScatterField className="w-full max-w-[380px] h-auto" /></div>
       </Reveal>
       <Reveal delay={140} className="lg:col-span-6">

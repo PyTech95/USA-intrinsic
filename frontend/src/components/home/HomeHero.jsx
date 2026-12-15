@@ -6,7 +6,7 @@ import HomeHeroMotion from "./HomeHeroMotion";
 const DEFAULT = {
   hero_h1: "Managed IT, Cybersecurity, and Cloud Services",
   hero_h2: "Engineered, Monitored, and Secured for Business",
-  hero_paragraph: "Intrinsic provides ongoing management across IT operations, cybersecurity, cloud, AI, and governance—bringing together the technical expertise, operational processes, and strategic oversight required to manage technology as a critical business function.",
+  hero_paragraph: "Intrinsic Technology Group provides ongoing management across IT operations, cybersecurity, cloud, AI, and governance—bringing together the technical expertise, operational processes, and strategic oversight required to manage technology as a critical business function.",
   hero_cta: "Talk to an Expert",
 };
 

@@ -74,7 +74,7 @@ class TestPageSourceSeo:
                  "/service-areas/new-jersey": {"description": "NJ description from the approved pack."}}
         ny, nj = render("/service-areas/new-york", seo(pages)), render("/service-areas/new-jersey", seo(pages))
         assert title(ny) == "Business IT Support NYC | Intrinsic Technology Group" and description(ny) == "NY description from the approved pack."
-        assert title(nj) == "Managed IT Services in New Jersey | Intrinsic" and description(nj) == "NJ description from the approved pack."
+        assert title(nj) == "Managed IT Services in New Jersey | Intrinsic Technology Group" and description(nj) == "NJ description from the approved pack."
 
     def test_homepage_uses_site_defaults_or_its_override(self):
         assert title(render("/", seo())) == "Intrinsic Technology Group | Managed IT, Cybersecurity & Cloud Services"
@@ -89,19 +89,21 @@ class TestPageSourceSeo:
 
 
 class TestNewYorkAndNewJersey:
-    """The two service-area pages carry the title and description from On-page Fix Pack 1."""
+    """The two service-area pages carry the title and description from On-page Fix Pack 1. Since
+    15 Dec 2026 the company name is written in full in every title, so these two are longer than
+    the 60 characters Google usually shows; the keyword part still comes first."""
 
     def test_new_york(self):
         html = render("/service-areas/new-york", seo())
-        assert title(html) == "Managed IT Services NYC | On-site IT Support | Intrinsic"
+        assert title(html) == "Managed IT Services NYC | On-site IT Support | Intrinsic Technology Group"
         assert description(html) == "Managed IT, cybersecurity and cloud support for New York City organizations, from our 14 Wall Street office. On-site and remote. Talk to our team."
-        assert len(title(html)) <= 60 and 120 <= len(description(html)) <= 155
+        assert 120 <= len(description(html)) <= 155
 
     def test_new_jersey(self):
         html = render("/service-areas/new-jersey", seo())
-        assert title(html) == "Managed IT Services in New Jersey | Intrinsic"
+        assert title(html) == "Managed IT Services in New Jersey | Intrinsic Technology Group"
         assert description(html) == "Managed IT, cybersecurity and cloud support for northern New Jersey organizations, on site and remote, with 24/7 monitoring and a help desk."
-        assert len(title(html)) <= 60 and 120 <= len(description(html)) <= 155
+        assert 120 <= len(description(html)) <= 155
 
     def test_the_heading_on_the_page_is_unchanged(self):
         assert "Managed IT Services in New York City" in render("/service-areas/new-york", seo())
@@ -111,12 +113,14 @@ class TestNewYorkAndNewJersey:
 class TestTitlesAndDescriptionsFromAdminContent:
     """Case-study and job pages build their title and description from text the admin writes."""
 
-    def test_title_gets_the_longest_brand_that_fits_in_60_characters(self):
+    def test_title_gets_the_full_company_name_when_it_fits_in_60_characters(self):
         assert ssr_render.fit_title("Cloud Solutions Engineer") == "Cloud Solutions Engineer | Intrinsic Technology Group"
         t = "Strengthening Endpoint Security and Patch Compliance"                       # 52 characters
         assert ssr_render.fit_title(t) == t                                              # no brand fits
         assert ssr_render.fit_title("Improving CRM Adoption With Salesforce Sales Cloud") == "Improving CRM Adoption With Salesforce Sales Cloud"
-        assert ssr_render.fit_title("A Title of Exactly Forty-Seven Characters Here!") == "A Title of Exactly Forty-Seven Characters Here! | Intrinsic"
+        # the name does not fit: the title is used alone, never with a short form of the name
+        assert ssr_render.fit_title("A Title of Exactly Forty-Seven Characters Here!") == "A Title of Exactly Forty-Seven Characters Here!"
+        assert ssr_render.fit_title("About Intrinsic Technology Group") == "About Intrinsic Technology Group"      # never twice
         for title in ("Short", "Consolidating Microsoft 365 Domains and SharePoint Without Downtime"):
             assert ssr_render.fit_title(title).startswith(title)                         # the title itself is never cut
 

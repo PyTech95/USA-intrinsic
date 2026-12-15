@@ -40,7 +40,7 @@ const Hero = () => (
         <Eyebrow>Cybersecurity</Eyebrow>
         <h1 className="cyber-h1 text-white mt-2 animate-fade-up" style={{ animationDelay: "80ms" }}>Managing Security Across Your Business Environment</h1>
         <p className="text-white/90 text-[16px] leading-[1.7] mt-6 animate-fade-up" style={{ animationDelay: "160ms" }}>Organizations depend on connected users, devices, cloud platforms, applications and information to operate. Protecting them requires coordinated management across every layer of technology.</p>
-        <p className="text-white/90 text-[16px] leading-[1.7] mt-4 animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic brings together security operations, technical controls and governance to strengthen protection, improve visibility and support long-term resilience.</p>
+        <p className="text-white/90 text-[16px] leading-[1.7] mt-4 animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic Technology Group brings together security operations, technical controls and governance to strengthen protection, improve visibility and support long-term resilience.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "260ms" }}><AssessBtn testId="cyber-hero-cta" /></div>
       </div>
       <div className="hidden lg:flex lg:col-span-6 justify-end animate-fade-in" style={{ animationDelay: "200ms" }}>
@@ -156,9 +156,9 @@ const CTA = () => (
       <Reveal className="lg:col-span-7 max-w-[620px]">
         <Eyebrow>Let&apos;s Build a More Secure Tomorrow</Eyebrow>
         <h2 className="font-serif text-white text-[32px] sm:text-[40px] leading-[1.12]">Strengthen Your Security Program</h2>
-        <p className="text-white/90 text-[15px] leading-[1.6] mt-5">Intrinsic evaluates your technology environment, existing controls and areas of risk—then establishes practical priorities, defined responsibility and an ongoing plan for strengthening security.</p>
+        <p className="text-white/90 text-[15px] leading-[1.6] mt-5">Intrinsic Technology Group evaluates your technology environment, existing controls and areas of risk—then establishes practical priorities, defined responsibility and an ongoing plan for strengthening security.</p>
         <div className="mt-8"><AssessBtn testId="cyber-cta-btn" /></div>
-        <RelatedArticle items={[ARTICLES.cybersecurity]} testId="cyber-related-article" tone="dark" />
+        <RelatedArticle items={[ARTICLES.cybersecurity, ARTICLES.wealthManagement]} testId="cyber-related-article" tone="dark" />
       </Reveal>
       <Reveal delay={120} className="hidden lg:flex lg:col-span-5 justify-end">
         <ImageMotion paths={[{ d: "M981 460 L1112 460", dur: 2.6, r: 6 }]} pulses={[[981, 460], [1112, 460]]} pulseR={9} className="w-full" src="/images/cy-cta.png" alt="Rising panels — people, ideas, secure progress" testId="cyber-cta-image" max={420} w={1395} h={989} />

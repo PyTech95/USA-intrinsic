@@ -27,7 +27,7 @@ const HomePartners = () => (
         <Eyebrow>Technology Ecosystem</Eyebrow>
         <H2 className="mt-5 max-w-[480px]">Technology Platforms We Manage and Support</H2>
         <Body className="mt-6 max-w-[430px]">
-          Intrinsic works across the platforms that support your users, infrastructure, security, and day-to-day operations.
+          Intrinsic Technology Group works across the platforms that support your users, infrastructure, security, and day-to-day operations.
         </Body>
         <div className="mt-8 h-px w-full max-w-[430px]" style={{ background: C.rule }} />
         <p className="mt-5 font-sans text-[11px] font-bold tracking-[0.2em] uppercase sm:whitespace-nowrap" style={{ color: C.green }} data-testid="home-partners-note">

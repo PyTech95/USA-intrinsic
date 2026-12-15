@@ -43,7 +43,7 @@ const Hero = () => (
         <AiEyebrow className="animate-fade-up">AI Readiness Assessment</AiEyebrow>
         <h1 className="ai-h1 mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Establishing the Foundation for AI Adoption</h1>
         <p className="ai-p mt-7 max-w-[520px] animate-fade-up" style={{ animationDelay: "160ms" }}>AI readiness extends beyond technology. It depends on accessible information, appropriate permissions, security controls, governance, and operational preparedness.</p>
-        <p className="ai-p mt-4 max-w-[520px] animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic evaluates these areas to identify material gaps and establish priorities for responsible AI adoption.</p>
+        <p className="ai-p mt-4 max-w-[520px] animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic Technology Group evaluates these areas to identify material gaps and establish priorities for responsible AI adoption.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "300ms" }}>
           <GoldBtn testId="air-hero-cta">Schedule an AI Readiness Assessment</GoldBtn>
         </div>
@@ -66,7 +66,7 @@ const Context = () => (
         <p className="ai-p mt-6">AI does not operate independently of the technology and information environment around it.</p>
         <p className="ai-p mt-4">Its effectiveness and risk are influenced by how information is organized, where it resides, who has access to it, how identities and applications are controlled, and what governance is in place.</p>
         <p className="ai-p mt-4">These considerations become particularly important as AI capabilities are integrated with platforms such as Microsoft 365 and other business applications, where existing access rights and information structures can directly influence what AI can retrieve and present.</p>
-        <p className="ai-p mt-4">Intrinsic evaluates readiness across these interconnected areas to establish whether the appropriate foundations are in place and identify matters requiring attention before or alongside adoption.</p>
+        <p className="ai-p mt-4">Intrinsic Technology Group evaluates readiness across these interconnected areas to establish whether the appropriate foundations are in place and identify matters requiring attention before or alongside adoption.</p>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-6"><EnvironmentMotion className="h-[300px] lg:h-[460px]" /></Reveal>
     </div>
@@ -96,7 +96,7 @@ const Online = () => (
       <Reveal className="lg:col-span-6">
         <AiEyebrow light>Online AI Readiness Assessment</AiEyebrow>
         <h2 className="ai-h2 text-white mt-6">An Initial Assessment of Your Current Position</h2>
-        <p className="ai-p text-white/90 mt-6">Intrinsic's online assessment provides organizations with an initial evaluation of AI readiness across the six areas above.</p>
+        <p className="ai-p text-white/90 mt-6">Intrinsic Technology Group's online assessment provides organizations with an initial evaluation of AI readiness across the six areas above.</p>
         <p className="ai-p text-white/90 mt-4">The assessment takes approximately 5–7 minutes to complete. Responses are evaluated across each readiness area and presented in an immediate report.</p>
         <div className="mt-8"><button type="button" data-contact-trigger className="ai-outline-btn" data-testid="air-online-cta">Begin Assessment <span aria-hidden="true">→</span></button></div>
       </Reveal>
@@ -131,7 +131,7 @@ const Comprehensive = () => (
         <AiEyebrow>Comprehensive Readiness Assessment</AiEyebrow>
         <h2 className="ai-h2 mt-6">Moving Beyond <br />Self-Assessment</h2>
         <p className="ai-p mt-6">The online assessment provides an initial indication of readiness based on the organization's responses. Where AI adoption is being actively considered or expanded, a more detailed evaluation of the underlying environment may be appropriate.</p>
-        <p className="ai-p mt-4">Intrinsic's comprehensive assessment can examine Microsoft 365 and cloud configuration, identity and access, information repositories and permissions, security controls, data practices, governance requirements, existing AI use, proposed use cases, third-party AI applications, and relevant technology dependencies.</p>
+        <p className="ai-p mt-4">Intrinsic Technology Group's comprehensive assessment can examine Microsoft 365 and cloud configuration, identity and access, information repositories and permissions, security controls, data practices, governance requirements, existing AI use, proposed use cases, third-party AI applications, and relevant technology dependencies.</p>
         <div className="mt-8"><GoldBtn testId="air-comp-cta">Learn More</GoldBtn></div>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-6">
@@ -183,7 +183,7 @@ const Next = () => (
       <Reveal delay={100} className="lg:col-span-7">
         <p className="ai-p">AI readiness requirements will differ by organization.</p>
         <p className="ai-p mt-4">The assessment may identify a need to strengthen identity and permissions, improve information governance, establish policies and approved-use standards, address security controls, prepare Microsoft 365 for Copilot, refine proposed use cases, evaluate third-party AI applications, or establish responsibility for ongoing AI management.</p>
-        <p className="ai-p mt-4">Where additional support is required, Intrinsic can carry these priorities forward through <Link to="/services/ai-governance-compliance" className="ai-inline-link" data-testid="air-link-gov">AI Governance &amp; Compliance</Link> and <Link to="/services/managed-ai" className="ai-inline-link" data-testid="air-link-managed">Managed AI</Link>—providing continuity from readiness and preparation through governance and ongoing management.</p>
+        <p className="ai-p mt-4">Where additional support is required, Intrinsic Technology Group can carry these priorities forward through <Link to="/services/ai-governance-compliance" className="ai-inline-link" data-testid="air-link-gov">AI Governance &amp; Compliance</Link> and <Link to="/services/managed-ai" className="ai-inline-link" data-testid="air-link-managed">Managed AI</Link>—providing continuity from readiness and preparation through governance and ongoing management.</p>
         <div className="flex flex-wrap gap-x-10 gap-y-3 mt-8">
           <ExploreLink to="/services/ai-governance-compliance" testId="air-explore-gov">Explore AI Governance &amp; Compliance</ExploreLink>
           <ExploreLink to="/services/managed-ai" testId="air-explore-managed">Explore Managed AI</ExploreLink>

@@ -50,7 +50,7 @@ const Approach = () => {
           </Reveal>
           <Reveal delay={120}>
             <p className="text-white/70 text-[16px] leading-relaxed">
-              Instead of stitching together disconnected tools and vendors, Intrinsic manages
+              Instead of stitching together disconnected tools and vendors, Intrinsic Technology Group manages
               security, infrastructure, cloud, and support as a single accountable system—so
               nothing falls through the cracks.
             </p>

@@ -35,7 +35,7 @@ export const CyberServices = () => (
         </Reveal>
         <Reveal delay={120}>
           <p className="text-[#4a5259] text-[16px] leading-[1.68] max-w-[45ch] pb-1">
-            Intrinsic provides coordinated cybersecurity capabilities across the critical layers of the modern technology environment.
+            Intrinsic Technology Group provides coordinated cybersecurity capabilities across the critical layers of the modern technology environment.
           </p>
         </Reveal>
       </div>

@@ -65,7 +65,7 @@ const Hero = () => (
       <div className="max-w-[540px]">
         <p className="eyebrow eyebrow-line text-[#f2a91c] mb-6 animate-fade-up">Cloud</p>
         <h1 className="font-serif font-semibold text-royal text-[38px] sm:text-[44px] leading-[1.06] animate-fade-up" style={{ animationDelay: "80ms" }}>Cloud Infrastructure Built Around Your Business.</h1>
-        <p className="text-[#3b4453] text-[16px] leading-[1.72] mt-6 max-w-[46ch] animate-fade-up" style={{ animationDelay: "160ms" }}>Intrinsic designs and manages cloud environments across Azure, Microsoft 365, and hybrid infrastructure, bringing together architecture, security, performance, resilience, and ongoing management around the requirements of your organization.</p>
+        <p className="text-[#3b4453] text-[16px] leading-[1.72] mt-6 max-w-[46ch] animate-fade-up" style={{ animationDelay: "160ms" }}>Intrinsic Technology Group designs and manages cloud environments across Azure, Microsoft 365, and hybrid infrastructure, bringing together architecture, security, performance, resilience, and ongoing management around the requirements of your organization.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "240ms" }}>
           <a href="#contact" className="btn-amber" data-testid="cloud-hero-cta"><span>Talk to Our Team</span><span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span></a>
         </div>
@@ -80,7 +80,7 @@ const Capabilities = () => (
       <Reveal className="max-w-[860px] mb-14">
         <Eyebrow color="text-deepamber">Cloud Capabilities</Eyebrow>
         <H2>From Architecture Through Ongoing Management</H2>
-        <p className="text-[#4a5259] text-[16px] leading-[1.72] mt-6">Intrinsic supports the cloud lifecycle from initial planning and migration through security, optimization, resilience, and day-to-day operations.</p>
+        <p className="text-[#4a5259] text-[16px] leading-[1.72] mt-6">Intrinsic Technology Group supports the cloud lifecycle from initial planning and migration through security, optimization, resilience, and day-to-day operations.</p>
       </Reveal>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-powder/60">
         {CAPS.map((c, i) => (
@@ -106,7 +106,7 @@ const Connected = () => (
         <H2>Connected Infrastructure. Managed as One Environment.</H2>
         <Paras className="text-[#3b4453] mt-6" items={[
           "Cloud does not operate separately from the technology around it. Azure workloads may depend on on-premises infrastructure. Microsoft 365 relies on identity and access controls. Remote users depend on secure connectivity. Applications may span platforms and locations.",
-          "Intrinsic manages these relationships as part of the broader technology environment—connecting cloud infrastructure with the systems, security, identity, and connectivity it depends on.",
+          "Intrinsic Technology Group manages these relationships as part of the broader technology environment—connecting cloud infrastructure with the systems, security, identity, and connectivity it depends on.",
         ]} />
       </Reveal>
       <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-3">
@@ -132,7 +132,7 @@ const Requirements = () => (
         <H2>Architecture Defined by Business and Operational Requirements.</H2>
         <Paras className="text-[#3b4453] mt-6" items={[
           "Cloud architecture should reflect the systems the organization depends on, the availability those systems require, the information they manage, and the security and governance obligations surrounding them.",
-          "Intrinsic considers application criticality, performance, connectivity, recovery objectives, regulatory requirements, access controls, and anticipated growth when designing or reviewing a cloud environment.",
+          "Intrinsic Technology Group considers application criticality, performance, connectivity, recovery objectives, regulatory requirements, access controls, and anticipated growth when designing or reviewing a cloud environment.",
           "The result is an architecture aligned with how the organization operates—not a standard cloud configuration applied across every environment.",
         ]} />
       </Reveal>
@@ -170,7 +170,7 @@ const Ongoing = () => (
         <H2 className="text-white">It Requires Ongoing Management.</H2>
         <Paras className="text-white/80 mt-6" items={[
           "Cloud infrastructure continues to change after deployment. Workloads evolve, resources scale, applications are introduced, permissions change, and security, performance, and consumption requirements shift.",
-          "Intrinsic provides ongoing management to keep the environment documented, monitored, secure, resilient, and aligned with current business requirements.",
+          "Intrinsic Technology Group provides ongoing management to keep the environment documented, monitored, secure, resilient, and aligned with current business requirements.",
         ]} />
       </Reveal>
       <Reveal delay={140} className="lg:col-span-7 lg:pt-2">
@@ -211,7 +211,7 @@ export default function CloudHome() {
         <PlanNext
           eyebrow="Plan What Comes Next"
           heading="Know Where Your Cloud Environment Stands."
-          body="Whether you're evaluating a migration, modernizing an existing environment, or looking for ongoing cloud management, Intrinsic can assess your current infrastructure and identify priorities across architecture, security, performance, resilience, and cost."
+          body="Whether you're evaluating a migration, modernizing an existing environment, or looking for ongoing cloud management, Intrinsic Technology Group can assess your current infrastructure and identify priorities across architecture, security, performance, resilience, and cost."
           cta="Talk to Our Team"
           testid="cloud-plan"
         />

@@ -176,3 +176,43 @@ asked for the name to be written in full, "Intrinsic Technology Group", instead 
   the repository and still carries the old logo; upload a new file under Admin > Service briefs. A browser can show the
   old tab icon until its cache expires. Google updates the site name and logo in search results on its own schedule.
 - Unit tests (no server, database or network needed): `cd backend && python -m pytest tests/test_brand_update.py -n 0`.
+
+## Release notes — Resources page, Boston and Washington DC pages, articles 03-05 (Dec 2026)
+PyTech confirmed Intrinsic's approval to publish on 15 Dec 2026.
+
+- **Resources page** (`frontend/src/pages/Resources.jsx`): the blue banner with the search box is removed; the page opens
+  with the heading "Resources and Insights", has a white background and lists every item as an open card (picture, type,
+  title, summary, arrow). The list section has a new id (`resources-list`), so the grey background saved in the visual
+  editor for `resources-all` no longer applies.
+- **City pages** `/service-areas/boston` and `/service-areas/washington-dc`: `frontend/src/pages/LocationPage.jsx` (layout
+  and the client's copy) and `backend/location_pages.py` (the same copy for the page source). A test keeps the two copies
+  identical. Title, description, FAQ and Service structured data, sitemap, llms.txt and the admin SEO list include them.
+  The footer has a new "Service Areas" group linking to the four service-area pages, which had no link on the site.
+- **Articles**: three one-time updates in `backend/content_updates.py` publish
+  `/blog/when-to-change-it-service-provider`, `/blog/cybersecurity-wealth-management-firms` and
+  `/blog/managed-it-vs-co-managed-it` on the first backend start. The publication date is that day. An article with the
+  same title or address that is already published is never touched. Covers are in `frontend/public/images/articles/`.
+- **Article covers**: update `article-covers-v1` gives the two older articles a cover picture only where they have none.
+- **Related reading**: Managed IT, Co-Managed IT, Cybersecurity, Security Governance & Compliance and Financial Services
+  link to the new articles, as their publishing briefs ask. A link shows only while its article is published.
+- **llms.txt** now names and describes every page, the published articles and the case studies.
+- **Page descriptions**: the browser list (`frontend/src/lib/seoRoutes.js`) uses the same default descriptions as the page
+  source (`backend/ssr.py`). Descriptions saved in the admin panel still win.
+- **Full company name everywhere.** The earlier release left the short form "Intrinsic" inside sentences and in some
+  titles. The client now wants "Intrinsic Technology Group" wherever the site names the company, in page text, titles,
+  descriptions, structured data and llms.txt, so Google and AI assistants read one name. 349 places changed in the code
+  (page copy, data files, server-rendered text, article and case-study seed text). Update
+  `brand-full-name-everywhere-v2` does the same for text saved in the database (SEO settings, home page text, articles,
+  case studies, jobs, service briefs, text typed in the visual editor), with a backup of every changed document.
+  Left as they are: client quotes (testimonials), the home page line "Security Isn't an Add-On. It's Intrinsic." (the
+  word is an adjective there), titles of articles, case studies and jobs (their addresses are built from them), and all
+  web addresses, file paths and sign-in details.
+- **Titles.** Every title now ends in the full name, or carries no name when the title is written by the admin and the
+  name does not fit in 60 characters. A title that already names the company is used as written, so the name is never
+  repeated (About and Contact had it twice). With the longer name, 13 titles are 61 to 73 characters; the keyword part
+  comes first, so only the end of the name can be cut in a search result.
+- Deploy: rebuild the frontend, restart the backend, then **re-run the prerender** so the five new addresses and the new
+  Resources page are included. Expect these lines in the backend log, once each:
+  `Content update article-when-to-change-it-service-provider-v1 applied (inserted)` and the same for the other two,
+  `Content update article-covers-v1 applied (...)` and `Content update brand-full-name-everywhere-v2 applied (...)`.
+- Unit tests: `cd backend && python -m pytest tests/test_city_pages_and_articles.py tests/test_brand_update.py tests/test_content_updates.py -n 0`.

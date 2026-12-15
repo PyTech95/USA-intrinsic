@@ -67,9 +67,10 @@ export const ConnectedView = ({ className = "" }) => (
       );
     })}
     <rect x="250" y="88" width="140" height="84" rx="3" fill="rgba(255,255,255,0.06)" stroke="#ffffff" strokeOpacity="0.85" strokeWidth="1.4" />
-    <text x="320" y="124" textAnchor="middle" fontFamily="'Playfair Display', Georgia, serif" fontSize="24" fill="#ffffff">Intrinsic</text>
-    <text x="320" y="144" textAnchor="middle" fontFamily="'DM Sans', system-ui, sans-serif" fontSize="8.5" fontWeight="700" fill="#ffffff" fillOpacity="0.85" style={{ letterSpacing: "2px" }}>MANAGED SECURITY</text>
-    <text x="320" y="158" textAnchor="middle" fontFamily="'DM Sans', system-ui, sans-serif" fontSize="8.5" fontWeight="700" fill="#ffffff" fillOpacity="0.85" style={{ letterSpacing: "2px" }}>SERVICES</text>
+    <text x="320" y="116" textAnchor="middle" fontFamily="'Playfair Display', Georgia, serif" fontSize="22" fill="#ffffff">Intrinsic</text>
+    <text x="320" y="132" textAnchor="middle" fontFamily="'Playfair Display', Georgia, serif" fontSize="12.5" fill="#ffffff">Technology Group</text>
+    <text x="320" y="150" textAnchor="middle" fontFamily="'DM Sans', system-ui, sans-serif" fontSize="8.5" fontWeight="700" fill="#ffffff" fillOpacity="0.85" style={{ letterSpacing: "2px" }}>MANAGED SECURITY</text>
+    <text x="320" y="163" textAnchor="middle" fontFamily="'DM Sans', system-ui, sans-serif" fontSize="8.5" fontWeight="700" fill="#ffffff" fillOpacity="0.85" style={{ letterSpacing: "2px" }}>SERVICES</text>
     <circle cx="250" cy="130" r="4" fill="#f2a91c" />
     <circle cx="390" cy="130" r="4" fill="#ffffff" />
   </svg>

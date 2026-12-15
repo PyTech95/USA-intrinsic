@@ -33,7 +33,7 @@ const Hero = () => (
     <div className="container-x relative z-10 pt-14 lg:pt-20 pb-14 lg:pb-16">
       <div className="animate-fade-up"><Eyebrow color="#ffffff">Contact</Eyebrow></div>
       <h1 className="font-serif text-white font-normal text-[44px] sm:text-[56px] lg:text-[72px] leading-[1.02] tracking-[-0.01em] mt-5 max-w-[720px] animate-fade-up" style={{ animationDelay: "80ms" }}>
-        Start a<br />Conversation<br />With Intrinsic
+        Start a<br />Conversation<br />With Intrinsic Technology Group
       </h1>
       <p className="text-white/90 text-[16px] sm:text-[17px] leading-[1.5] mt-7 max-w-[440px] animate-fade-up" style={{ animationDelay: "160ms" }}>We look forward to hearing from you and learning more about your organization and how we can support your technology environment.</p>
     </div>
@@ -140,7 +140,7 @@ const Talk = ({ briefId }) => (
         <span className="ct-rule hidden lg:block" />
         <Eyebrow>Talk to Our Team</Eyebrow>
         <h2 className="font-serif text-[#1a44c4] font-normal text-[38px] sm:text-[46px] lg:text-[54px] leading-[1.04] mt-4">Let's Talk About<br className="hidden sm:block" /> Your Technology</h2>
-        <p className="text-[#3a4a63] text-[15.5px] leading-[1.5] mt-7 max-w-[380px]">Whether you have a question, want to discuss a specific requirement, or would like to learn more about Intrinsic's services, our team is available to talk.</p>
+        <p className="text-[#3a4a63] text-[15.5px] leading-[1.5] mt-7 max-w-[380px]">Whether you have a question, want to discuss a specific requirement, or would like to learn more about Intrinsic Technology Group's services, our team is available to talk.</p>
         <p className="text-[#3a4a63] text-[15.5px] leading-[1.5] mt-5 max-w-[380px]">Use the form to tell us a little about your organization and what you would like to discuss. A member of our team will follow up with you directly.</p>
       </Reveal>
       <Reveal className="lg:col-span-7 lg:pl-6" delay={120}>

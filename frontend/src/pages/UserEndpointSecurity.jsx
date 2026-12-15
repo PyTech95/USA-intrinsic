@@ -39,7 +39,7 @@ const Hero = () => (
         <Eyebrow color="text-[#f2a91c]" className="animate-fade-up">User, Identity &amp; Endpoint Security</Eyebrow>
         <h1 className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Securing Users, Access and Devices Across the Business</h1>
         <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-6 animate-fade-up" style={{ animationDelay: "160ms" }}>Employees access business systems and information through identities, devices, email, applications, collaboration platforms and the web.</p>
-        <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-4 animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic manages the controls protecting these points of access—providing consistent oversight across the technologies employees use to conduct business.</p>
+        <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-4 animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic Technology Group manages the controls protecting these points of access—providing consistent oversight across the technologies employees use to conduct business.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "260ms" }}><CtaBtn testId="ues-hero-cta" /></div>
       </div>
     </div>
@@ -78,7 +78,7 @@ const Integrated = () => (
       <Reveal className="lg:col-span-5">
         <Eyebrow color="text-amber">Integrated Security Management</Eyebrow>
         <H2 className="text-white">One Connected View of the User Environment</H2>
-        <p className="text-white/85 text-[15.5px] leading-[1.7] mt-6">Intrinsic manages identity, endpoint, email, collaboration and web-security controls as one connected environment.</p>
+        <p className="text-white/85 text-[15.5px] leading-[1.7] mt-6">Intrinsic Technology Group manages identity, endpoint, email, collaboration and web-security controls as one connected environment.</p>
         <p className="text-white/85 text-[15.5px] leading-[1.7] mt-4">Shared oversight helps identify related activity across technologies, maintain consistent policies and support coordinated investigation, containment and response when an issue occurs.</p>
         <div className="mt-8 flex items-start gap-4">
           <span className="mt-2 w-10 h-px bg-amber shrink-0" />
@@ -98,7 +98,7 @@ const Maintain = () => (
       <Reveal className="max-w-[880px]">
         <Eyebrow>Ongoing Security Management</Eyebrow>
         <H2>Maintaining Effective Protection as Requirements Change</H2>
-        <p className="text-royal text-[18px] lg:text-[20px] leading-[1.55] mt-6">Intrinsic continuously administers and reviews the controls protecting users and their access. Policies and configurations are adjusted as employees, devices, applications, risks and business requirements change.</p>
+        <p className="text-royal text-[18px] lg:text-[20px] leading-[1.55] mt-6">Intrinsic Technology Group continuously administers and reviews the controls protecting users and their access. Policies and configurations are adjusted as employees, devices, applications, risks and business requirements change.</p>
         <p className="text-royal text-[18px] lg:text-[20px] leading-[1.55] mt-4">For organizations handling sensitive information, these controls can also be aligned with operational, insurance and compliance requirements relating to identity, access, endpoint protection, monitoring and security oversight.</p>
       </Reveal>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-10 mt-14" data-testid="ues-steps">

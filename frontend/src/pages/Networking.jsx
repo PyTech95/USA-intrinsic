@@ -35,7 +35,7 @@ const Hero = () => (
         <Kicker testId="network-hero-eyebrow">Networking</Kicker>
         <h1 className="font-serif leading-[1.1] animate-fade-up" data-testid="network-hero-title">The Network<br />Underneath<br />Everything Else.</h1>
         <Copy className="mt-5 animate-fade-up">Every business application, cloud platform, communication tool, and security control depends on the network beneath it.</Copy>
-        <Copy className="mt-4 animate-fade-up">Intrinsic designs, manages, and monitors network infrastructure across offices, cloud environments, and distributed operations—providing the performance, visibility, and resilience required to support the organization.</Copy>
+        <Copy className="mt-4 animate-fade-up">Intrinsic Technology Group designs, manages, and monitors network infrastructure across offices, cloud environments, and distributed operations—providing the performance, visibility, and resilience required to support the organization.</Copy>
         <div className="mt-7 animate-fade-up"><NavyBtn testId="network-hero-cta">Talk to Our Team</NavyBtn></div>
       </div>
       <div className="lg:col-span-7 flex justify-end animate-fade-in">
@@ -60,7 +60,7 @@ const Intro = () => (
         <H2>Designed for the Requirements<br className="hidden lg:inline" /> of the Organization</H2>
         <Copy className="mt-5">Network infrastructure must support more than connectivity. It must accommodate application requirements, user access, cloud services, security controls, multiple locations, and changing demands on capacity and performance.</Copy>
         <Copy className="mt-4">As these requirements evolve, network architecture and configuration need to evolve with them.</Copy>
-        <Copy className="mt-4">Intrinsic provides ongoing management across network architecture, connectivity, wireless infrastructure, performance, and security integration. We maintain visibility across the infrastructure while managing the changes required to support current operations and future requirements.</Copy>
+        <Copy className="mt-4">Intrinsic Technology Group provides ongoing management across network architecture, connectivity, wireless infrastructure, performance, and security integration. We maintain visibility across the infrastructure while managing the changes required to support current operations and future requirements.</Copy>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-6 flex justify-end">
         <NetworkCoreDiagram max={560} />
@@ -113,7 +113,7 @@ const Visibility = () => (
         <Kicker testId="network-visibility-eyebrow">Performance &amp; Operational Visibility</Kicker>
         <H2>Managing the Network<br className="hidden lg:inline" /> with Current Information</H2>
         <Copy className="mt-5">Network management depends on an accurate understanding of how the infrastructure is configured and performing.</Copy>
-        <Copy className="mt-4">Intrinsic maintains visibility across network devices, connectivity, configurations, bandwidth utilization, latency, and performance trends. This information supports day-to-day management while providing the technical context required to investigate recurring issues and identify developing constraints.</Copy>
+        <Copy className="mt-4">Intrinsic Technology Group maintains visibility across network devices, connectivity, configurations, bandwidth utilization, latency, and performance trends. This information supports day-to-day management while providing the technical context required to investigate recurring issues and identify developing constraints.</Copy>
         <Copy className="mt-4">Performance data also informs decisions around capacity, configuration, connectivity, and infrastructure changes. Rather than treating individual network events in isolation, we evaluate them in the context of the broader infrastructure and the systems it supports.</Copy>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-6 flex justify-end">
@@ -165,7 +165,7 @@ const Security = () => (
         <H2>Security Incorporated into Network Architecture</H2>
         <Copy className="mt-5">Network architecture and cybersecurity are closely connected.</Copy>
         <Copy className="mt-4">Segmentation, access controls, secure configurations, and traffic protection influence how users, systems, locations, and applications communicate across the organization.</Copy>
-        <Copy className="mt-4">Intrinsic incorporates these requirements into network design and ongoing management so that security considerations are addressed as part of the infrastructure itself rather than added independently.</Copy>
+        <Copy className="mt-4">Intrinsic Technology Group incorporates these requirements into network design and ongoing management so that security considerations are addressed as part of the infrastructure itself rather than added independently.</Copy>
       </Reveal>
       <Reveal delay={120}><SecurityDiagram /></Reveal>
     </div>

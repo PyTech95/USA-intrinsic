@@ -64,7 +64,7 @@ export const SiemFunnel = ({ className = "" }) => {
       <circle cx="280" cy="330" r="44" fill="none" stroke="#faaf6a" strokeOpacity="0.5" className="topo-ping" />
       {/* SOC card */}
       <rect x="170" y="352" width="220" height="66" rx="10" fill="#00388e" />
-      <text x="280" y="382" textAnchor="middle" style={{ fontFamily: "Playfair Display, serif", fontSize: 17, fontWeight: 700 }} fill="#ffffff">Intrinsic SOC</text>
+      <text x="280" y="382" textAnchor="middle" style={{ fontFamily: "Playfair Display, serif", fontSize: 13.5, fontWeight: 700 }} fill="#ffffff">Intrinsic Technology Group SOC</text>
       <text x="280" y="401" textAnchor="middle" style={{ fontFamily: "Inter", fontSize: 9, fontWeight: 600, letterSpacing: 1 }} fill="#faaf6a">MONITORING · INVESTIGATION · RESPONSE</text>
     </svg>
   );

@@ -63,7 +63,7 @@ const Industries = () => {
           <Reveal delay={120}>
             <p className="text-slatesage text-[16px] leading-relaxed">
               Every organization has unique priorities, requirements, regulations, and risks.
-              Intrinsic combines industry knowledge with technology expertise to design and manage
+              Intrinsic Technology Group combines industry knowledge with technology expertise to design and manage
               environments that support how your teams work—securely, efficiently, and compliantly.
             </p>
             <p className="font-semibold text-midnight mt-5 text-[16px]">Industry knowledge. Technology expertise. One accountable partner.</p>

@@ -46,7 +46,7 @@ const Hero = () => (
       <div className="lg:col-span-5 max-w-[540px]">
         <Kicker testId="ps-hero-eyebrow">Professional Services</Kicker>
         <h1 className="font-serif leading-[1.1] animate-fade-up" data-testid="ps-hero-title">Technology That Supports Client Service</h1>
-        <Copy className="mt-6 animate-fade-up">Intrinsic manages the technology professional services firms rely on to collaborate securely, protect client information and keep client work moving.</Copy>
+        <Copy className="mt-6 animate-fade-up">Intrinsic Technology Group manages the technology professional services firms rely on to collaborate securely, protect client information and keep client work moving.</Copy>
         <div className="mt-8 animate-fade-up"><FlatBtn testId="ps-hero-cta">Talk With Our Team</FlatBtn></div>
         <Tags className="mt-9 animate-fade-up" items={["Clients", "Collaboration", "Continuity"]} />
       </div>

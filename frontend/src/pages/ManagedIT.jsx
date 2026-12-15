@@ -102,7 +102,7 @@ const Operate = () => (
       <Reveal className="max-w-[900px]">
         <Kicker testId="managed-operate-eyebrow">How We Operate</Kicker>
         <H2>Defined Processes. Clear Ownership, Continuous Oversight.</H2>
-        <Copy className="mt-5">Intrinsic follows a structured operating model from the beginning of the relationship through ongoing service delivery.</Copy>
+        <Copy className="mt-5">Intrinsic Technology Group follows a structured operating model from the beginning of the relationship through ongoing service delivery.</Copy>
       </Reveal>
       <Reveal delay={120} className="mt-10 flex justify-center">
         <ImageMotion src="/images/mit-operate.png" alt="01 Assess, 02 Transition, 03 Manage, 04 Review" testId="managed-steps" max={1176} className="w-full mx-auto" imgClassName="bc-wipe" w={1383} h={160} paths={[{ d: "M120 36 L1263 36", dur: 7, r: 3 }]} />

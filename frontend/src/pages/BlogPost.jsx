@@ -27,7 +27,7 @@ export default function BlogPost() {
   const guide = isGuide(post);
   const listPath = guide ? "/resources#guides" : "/resources#articles";
   const listLabel = guide ? "Guides and checklists" : "Articles and insights";
-  // An SEO title that already carries the brand (e.g. "… | Intrinsic") is used exactly as written.
+  // An SEO title that already carries the brand (e.g. "… | Intrinsic Technology Group") is used exactly as written.
   const seoTitle = post ? (post.seo_title || post.title) : "";
   const authorIsOrg = /intrinsic/i.test(post?.author || "") || !post?.author;
 

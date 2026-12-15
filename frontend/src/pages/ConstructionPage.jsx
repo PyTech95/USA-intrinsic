@@ -41,7 +41,7 @@ const Hero = () => (
         <Kicker testId="construction-hero-eyebrow">Construction</Kicker>
         <h1 className="font-serif leading-[1.12] animate-fade-up" data-testid="construction-hero-title">Technology Across<br className="hidden lg:inline" /> Every Project Environment</h1>
         <Copy className="mt-5 animate-fade-up">Construction organizations work across offices, active job sites, temporary locations, and distributed field teams. Locations change, project teams evolve, and access requirements shift throughout the work.</Copy>
-        <Copy className="mt-4 animate-fade-up">Intrinsic manages the technology environment connecting these locations—supporting reliable operations, secure access, protected information, and consistent support across the organization.</Copy>
+        <Copy className="mt-4 animate-fade-up">Intrinsic Technology Group manages the technology environment connecting these locations—supporting reliable operations, secure access, protected information, and consistent support across the organization.</Copy>
         <div className="mt-7 animate-fade-up"><FlatBtn testId="construction-hero-cta">Talk to Our Team</FlatBtn></div>
       </div>
       <div className="lg:col-span-7 flex justify-end animate-fade-in">
@@ -73,7 +73,7 @@ const Locations = () => (
       <Reveal className="lg:col-span-5">
         <Kicker testId="construction-locations-eyebrow">Supporting Work Across Every Location</Kicker>
         <H2>Connected Technology for<br className="hidden lg:inline" /> the Office and the Field</H2>
-        <Copy className="mt-5">Intrinsic provides managed IT and ongoing support to keep your technology secure, reliable, and ready for what&apos;s next.</Copy>
+        <Copy className="mt-5">Intrinsic Technology Group provides managed IT and ongoing support to keep your technology secure, reliable, and ready for what&apos;s next.</Copy>
         <Copy className="mt-4">We help you reduce disruption, keep projects moving, and get the most from the tools your teams use every day. From day-to-day support to long-term planning, we deliver practical solutions that help your people do more for your projects.</Copy>
       </Reveal>
       <div className="lg:col-span-7 grid grid-cols-2 lg:grid-cols-4 divide-x divide-[#1e3f9e]/60 lg:pl-6" data-testid="construction-location-list">
@@ -145,7 +145,7 @@ const Accountable = () => (
       <Reveal className="max-w-[980px]">
         <Kicker testId="construction-accountable-eyebrow">One Accountable Technology Relationship</Kicker>
         <H2>Coordinating Technology Across Every Project</H2>
-        <Copy className="mt-4">Intrinsic provides one accountable relationship across the technology areas that support construction organizations.</Copy>
+        <Copy className="mt-4">Intrinsic Technology Group provides one accountable relationship across the technology areas that support construction organizations.</Copy>
       </Reveal>
       <Reveal className="relative mt-10" data-testid="construction-areas">
         <span className="hidden lg:block absolute left-0 right-0 top-[5px] h-px draw-h" style={{ background: BLUE }} />
@@ -169,7 +169,7 @@ const Experience = () => (
       <Reveal className="lg:col-span-5">
         <Kicker testId="construction-experience-eyebrow">Construction Experience</Kicker>
         <H2>Your Organization Defines<br className="hidden lg:inline" /> the Requirements</H2>
-        <Copy className="mt-5">Construction experience provides context, but the solution is built around each organization&apos;s systems, project structure, people, risks and priorities. Intrinsic takes the time to understand your environment, then delivers right-sized technology solutions that support your projects and set you up for long-term success.</Copy>
+        <Copy className="mt-5">Construction experience provides context, but the solution is built around each organization&apos;s systems, project structure, people, risks and priorities. Intrinsic Technology Group takes the time to understand your environment, then delivers right-sized technology solutions that support your projects and set you up for long-term success.</Copy>
       </Reveal>
       <Reveal delay={120} className="lg:col-span-7 flex justify-end">
         <img src="/images/construction-experience-ref.png" alt="Office plans, projects build, field executes" className="w-full max-w-[680px] h-auto" width="1400" height="615" data-testid="construction-layers-image" />

@@ -21,7 +21,7 @@ const HomeIndustries = () => (
           <Eyebrow>Industries</Eyebrow>
           <H2 className="mt-5">Technology Management<br />Informed by Industry Context<Dot /></H2>
           <Body className="mt-6 max-w-[720px]">Every organization operates within a different combination of business requirements, information responsibilities, security risks, and regulatory considerations.</Body>
-          <Body className="mt-4 max-w-[720px]">Intrinsic combines industry experience with technology expertise to manage environments around the way each organization operates.</Body>
+          <Body className="mt-4 max-w-[720px]">Intrinsic Technology Group combines industry experience with technology expertise to manage environments around the way each organization operates.</Body>
         </Reveal>
         <Reveal delay={100} className="lg:col-span-4 lg:pt-3 lg:flex lg:justify-end"><TextLink to="/industries" testId="home-explore-industries">Explore Industries</TextLink></Reveal>
       </div>

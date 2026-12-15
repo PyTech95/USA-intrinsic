@@ -33,6 +33,9 @@ from pymongo.errors import DuplicateKeyError
 
 from scripts.seed_it_partner_article import ARTICLE as IT_PARTNER_ARTICLE
 from scripts.seed_cybersecurity_article import ARTICLE as CYBERSECURITY_ARTICLE
+from scripts.seed_change_it_provider_article import ARTICLE as CHANGE_PROVIDER_ARTICLE
+from scripts.seed_wealth_management_cybersecurity_article import ARTICLE as WEALTH_MANAGEMENT_ARTICLE
+from scripts.seed_managed_vs_co_managed_article import ARTICLE as MANAGED_VS_CO_MANAGED_ARTICLE
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +50,10 @@ ARTICLE_UPDATES = [
     # live database and skipped it, but nothing was published, so /blog/choosing-it-services-partner
     # returned 404. The client supplied this article for publication.
     ("article-choosing-it-services-partner-v2", IT_PARTNER_ARTICLE, "publish"),
+    # 15 Dec 2026 release: articles 03, 04 and 05, supplied by the client with publishing briefs.
+    ("article-when-to-change-it-service-provider-v1", CHANGE_PROVIDER_ARTICLE, "publish"),
+    ("article-cybersecurity-wealth-management-firms-v1", WEALTH_MANAGEMENT_ARTICLE, "publish"),
+    ("article-managed-it-vs-co-managed-it-v1", MANAGED_VS_CO_MANAGED_ARTICLE, "publish"),
 ]
 
 
@@ -208,9 +215,101 @@ async def apply_brand_update(db, key: str) -> str:
     return ", ".join(f"{name}: {n}" for name, n in counts.items())
 
 
+# ---- Cover pictures for articles that have none (Dec 2026) -----------------------------------
+ARTICLE_COVERS = {
+    "choosing-it-services-partner": "/images/articles/choosing-it-services-partner.svg",
+    "cybersecurity-managed-it": "/images/articles/cybersecurity-managed-it.svg",
+}
+
+
+async def apply_article_covers(db, key: str) -> str:
+    """Give each listed article its cover picture, but only where the article has no picture.
+    A picture chosen in the admin panel is never replaced."""
+    done = []
+    for slug, image in ARTICLE_COVERS.items():
+        async for post in db.blogs.find({"slug": slug}):
+            if not (post.get("image") or "").strip():
+                await _backup(db, key, "blogs", post)
+                await db.blogs.update_one({"_id": post["_id"]}, {"$set": {"image": image}})
+                done.append(slug)
+    return "covers added: " + (", ".join(done) or "none")
+
+
+# ---- Full company name everywhere (15 Dec 2026) -----------------------------------------------
+# The client asked for the name to be written in full wherever the site names the company, in
+# page text and in titles and descriptions alike, so that Google and AI assistants read one name:
+# "Intrinsic Technology Group". The code carries the new wording; this update corrects the text
+# that is saved in the database. Left as they are:
+# - client quotes (the testimonials collection and any field named "quote"): a client's words;
+# - the home page line "Security Isn't an Add-On. It's Intrinsic.", where the word is an adjective;
+# - titles of articles, case studies and jobs, because their web addresses are built from them;
+# - web addresses, file paths, email addresses and sign-in details.
+_SHORT_NAME = re.compile(r"(?<![@./#\w-])Intrinsic\b(?! Tech| America)")
+_ADJECTIVE = re.compile(r"(It(?:'|\u2019)s )Intrinsic\b")
+_KEEP_FIELDS = {"quote", "testimonial"}
+_ADDRESS_FIELDS = {"title", "slug", "id"}            # in articles, case studies and jobs
+_FULL_NAME_COLLECTIONS = ("blogs", "case_studies", "jobs", "service_briefs", "site")
+
+
+def _full_name(text: str) -> str:
+    """`text` with the company named in full (also fixes the misspelling and a missing "Group")."""
+    if _is_link_or_path(text):
+        return text
+    text = _ADJECTIVE.sub(lambda m: m.group(1) + "\x00", _fix_name(text))
+    return _SHORT_NAME.sub(FULL_NAME, text).replace("\x00", "Intrinsic")
+
+
+def _rewrite_fields(value, fix, skip=frozenset()):
+    """Like _rewrite, but leaves the values of the fields named in `skip` untouched."""
+    if isinstance(value, str):
+        return fix(value)
+    if isinstance(value, list):
+        return [_rewrite_fields(v, fix, skip) for v in value]
+    if isinstance(value, dict):
+        return {k: (v if k in skip else _rewrite_fields(v, fix, skip)) for k, v in value.items()}
+    return value
+
+
+async def apply_full_name_everywhere(db, key: str) -> str:
+    """Write "Intrinsic Technology Group" wherever saved text says only "Intrinsic"."""
+    counts = {"settings": 0, "content": 0, "editor_text": 0}
+
+    seo = await db.settings.find_one({"key": "seo"})
+    if seo:
+        counts["settings"] += await _update_changed_fields(db, key, "settings", seo, _rewrite_fields(seo, _full_name, _KEEP_FIELDS | {"key"}))
+
+    email = await db.settings.find_one({"key": "email"})
+    if email:                                         # only the wording; never addresses or the password
+        fixed = {**email, **{f: _full_name(email[f]) for f in ("from_name", "subject", "body") if isinstance(email.get(f), str)}}
+        counts["settings"] += await _update_changed_fields(db, key, "settings", email, fixed)
+
+    for name in _FULL_NAME_COLLECTIONS:
+        skip = _KEEP_FIELDS | (_ADDRESS_FIELDS if name in ("blogs", "case_studies", "jobs") else {"key"})
+        async for doc in db[name].find({}):
+            counts["content"] += 1 if await _update_changed_fields(db, key, name, doc, _rewrite_fields(doc, _full_name, skip)) else 0
+
+    # Visual editor: text typed in the editor, and the editor's own note of which element was edited
+    # (the note quotes the text of that element and is sent to the browser with the page).
+    async for edit in db.live_edits.find({}):
+        text, label = (edit.get("props") or {}).get("text"), edit.get("label")
+        changes = {}
+        if isinstance(text, str) and _full_name(text) != text:
+            changes["props.text"] = _full_name(text)
+        if isinstance(label, str) and _full_name(label) != label:
+            changes["label"] = _full_name(label)
+        if changes:
+            await _backup(db, key, "live_edits", edit)
+            await db.live_edits.update_one({"_id": edit["_id"]}, {"$set": changes})
+            counts["editor_text"] += 1
+
+    return ", ".join(f"{name}: {n}" for name, n in counts.items())
+
+
 # (update key, coroutine). Add new entries at the end; never reuse a key.
 DATA_UPDATES = [
     ("brand-intrinsic-technology-group-v1", apply_brand_update),
+    ("article-covers-v1", apply_article_covers),
+    ("brand-full-name-everywhere-v2", apply_full_name_everywhere),
 ]
 
 

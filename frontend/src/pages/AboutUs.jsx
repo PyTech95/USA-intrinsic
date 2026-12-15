@@ -28,7 +28,7 @@ const Hero = () => (
           Technology Management with Clear Responsibility
         </h1>
         <p className="text-white/80 text-[16px] sm:text-[17px] leading-[1.72] mt-8 max-w-[52ch] animate-fade-up" style={{ animationDelay: "180ms" }}>
-          Intrinsic brings technical expertise, operational responsibility, and strategic direction together within one accountable technology relationship.
+          Intrinsic Technology Group brings technical expertise, operational responsibility, and strategic direction together within one accountable technology relationship.
         </p>
       </div>
       <div className="lg:col-span-6 animate-fade-in" style={{ animationDelay: "220ms" }}>
@@ -47,7 +47,7 @@ const Partner = () => (
       </Reveal>
       <Reveal delay={140} className="lg:col-span-6 lg:border-l lg:border-royal/15 lg:pl-16">
         <Paras className="text-[#3b4453]" items={[
-          "Intrinsic is a managed technology and cybersecurity partner providing ongoing management across IT infrastructure, cloud, security, users, and business continuity.",
+          "Intrinsic Technology Group is a managed technology and cybersecurity partner providing ongoing management across IT infrastructure, cloud, security, users, and business continuity.",
           "We work with organizations that require more than technical support\u2014bringing together experienced professionals, defined operating processes, and ongoing oversight to manage technology as a critical business function.",
         ]} />
         <div className="mt-9">
@@ -66,7 +66,7 @@ const Principles = () => (
         <H2>A Disciplined Approach to Technology Management</H2>
         <Paras className="text-[#3b4453] mt-6" items={[
           "Effective technology management requires more than resolving individual issues. It requires clear responsibility, consistent processes, technical standards, and an informed view of the environment as a whole.",
-          "Intrinsic's approach is built around four operating principles.",
+          "Intrinsic Technology Group's approach is built around four operating principles.",
         ]} />
       </Reveal>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-y-12 gap-x-8 lg:gap-x-0 mt-16">
@@ -90,7 +90,7 @@ const HowWeWork = () => (
     <div className="container-x">
       <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         <Reveal className="lg:col-span-5">
-          <Eyebrow color="text-deepamber">How Intrinsic Works</Eyebrow>
+          <Eyebrow color="text-deepamber">How Intrinsic Technology Group Works</Eyebrow>
           <H2>Operational Management Informed by the Environment</H2>
         </Reveal>
         <Reveal delay={140} className="lg:col-span-7 lg:border-l lg:border-royal/15 lg:pl-16">
@@ -117,7 +117,7 @@ const Expertise = () => (
           <H2>Expertise Across the Technology Environment</H2>
         </Reveal>
         <Reveal delay={120} className="lg:col-span-6 lg:border-l lg:border-royal/15 lg:pl-16">
-          <p className="text-[#3b4453] text-[16px] leading-[1.7]">Technology environments require different areas of expertise at different times. Intrinsic brings these disciplines together within a coordinated service model.</p>
+          <p className="text-[#3b4453] text-[16px] leading-[1.7]">Technology environments require different areas of expertise at different times. Intrinsic Technology Group brings these disciplines together within a coordinated service model.</p>
         </Reveal>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-y-12 gap-x-8 lg:gap-x-0">
@@ -143,7 +143,7 @@ const Organizations = () => (
         <Eyebrow color="text-amber">The Organizations We Support</Eyebrow>
         <H2 className="text-white">Experience Across Distinct Operating Environments</H2>
         <Paras className="text-white/82 mt-6" items={[
-          "Intrinsic adapts technology management to each client's operating model, systems, information requirements, risk profile, and business priorities.",
+          "Intrinsic Technology Group adapts technology management to each client's operating model, systems, information requirements, risk profile, and business priorities.",
         ]} />
         <div className="mt-9">
           <a href="/industries" className="btn-amber" data-testid="about-explore-industries"><span>Explore Industries</span><span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span></a>

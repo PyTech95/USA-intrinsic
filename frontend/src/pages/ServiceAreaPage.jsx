@@ -5,12 +5,13 @@ import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
 import { ArrowRight, MapPin, Phone, Mail } from "lucide-react";
 import { usePageSeo } from "../lib/SeoContext";
+import LocationPage, { LOCATIONS } from "./LocationPage";
 
 const AREAS = {
   "new-york": {
     slug: "new-york",
     title: "Managed IT Services in New York City",
-    seoTitle: "Managed IT Services NYC | On-site IT Support | Intrinsic",
+    seoTitle: "Managed IT Services NYC | On-site IT Support | Intrinsic Technology Group",
     label: "New York IT Services",
     description: "Managed IT, cybersecurity and cloud support for New York City organizations, from our 14 Wall Street office. On-site and remote. Talk to our team.",
     office: "14 Wall Street, Suite 5C, New York, NY 10005",
@@ -27,7 +28,7 @@ const AREAS = {
   "new-jersey": {
     slug: "new-jersey",
     title: "Managed IT Services in New Jersey",
-    seoTitle: "Managed IT Services in New Jersey | Intrinsic",
+    seoTitle: "Managed IT Services in New Jersey | Intrinsic Technology Group",
     label: "New Jersey IT Services",
     description: "Managed IT, cybersecurity and cloud support for northern New Jersey organizations, on site and remote, with 24/7 monitoring and a help desk.",
     office: "46–48 Camden Avenue, Paterson, NJ 07501",
@@ -45,7 +46,10 @@ const AREAS = {
 
 export default function ServiceAreaPage() {
   const { slug } = useParams();
-  const area = AREAS[slug];
+  // City pages with the full layout (Boston, Washington DC) live in LocationPage; the areas
+  // below keep the short layout. Both use the same title, description and structured data.
+  const location = LOCATIONS[slug];
+  const area = location ? { ...location, label: `${location.city} IT Services` } : AREAS[slug];
 
   usePageSeo(area ? {
     // seoTitle is the full title tag from On-page Fix Pack 1 (it already carries the brand), so it is
@@ -64,6 +68,7 @@ export default function ServiceAreaPage() {
   } : null);
 
   if (!area) return <Navigate to="/contact" replace />;
+  if (location) return <LocationPage location={location} />;
 
   return (
     <div className="bg-white page-in" data-testid="service-area-page">

@@ -83,7 +83,7 @@ const Bars = ({ x, y, s = 1, fill = "#fff" }) => (
 
 export const SiemInfographic = ({ className = "" }) => (
   <div className={className} data-testid="siem-infographic">
-    <svg viewBox="0 0 1160 1300" className="w-full h-auto overflow-visible" role="img" aria-label="How Intrinsic SIEM collects, correlates and analyzes security data">
+    <svg viewBox="0 0 1160 1300" className="w-full h-auto overflow-visible" role="img" aria-label="How Intrinsic Technology Group SIEM collects, correlates and analyzes security data">
       <defs>
         <linearGradient id="sg-box" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#2f74e6" />

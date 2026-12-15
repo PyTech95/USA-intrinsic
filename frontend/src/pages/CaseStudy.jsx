@@ -133,7 +133,7 @@ export default function CaseStudy() {
                   <p className="text-[#2e3745] text-[15px] leading-[1.75] mt-4" data-testid="case-study-about-copy">
                     {cs.about || `Intrinsic Technology Group provides managed IT services, cybersecurity, cloud services, infrastructure
                     management, endpoint protection, managed print, help desk services, and onsite IT support to small and
-                    midsize organizations. Headquartered in New York City, Intrinsic works with businesses across healthcare,
+                    midsize organizations. Headquartered in New York City, Intrinsic Technology Group works with businesses across healthcare,
                     financial services, legal, construction, nonprofit, and retail sectors through a coordinated technology
                     relationship that reduces the cost and complexity of working with multiple vendors. Intrinsic Technology
                     Group is a proud women-owned and minority-owned business.`}
