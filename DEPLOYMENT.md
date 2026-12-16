@@ -216,3 +216,17 @@ PyTech confirmed Intrinsic's approval to publish on 15 Dec 2026.
   `Content update article-when-to-change-it-service-provider-v1 applied (inserted)` and the same for the other two,
   `Content update article-covers-v1 applied (...)` and `Content update brand-full-name-everywhere-v2 applied (...)`.
 - Unit tests: `cd backend && python -m pytest tests/test_city_pages_and_articles.py tests/test_brand_update.py tests/test_content_updates.py -n 0`.
+
+## Release notes — Logo icon corner correction (Dec 2026)
+
+- What: in the logo file supplied by the client, the small end piece at the lower-right corner of the icon was drawn
+  slightly too small (about 5 px in the 6000 px wide file). That left a small step in the line. The corner was redrawn
+  so the lines run straight to the edge of the hexagon, as on the opposite corner. Nothing else in the artwork changed.
+- Files: the same 25 logo files as the first logo release, rebuilt from the corrected artwork with the same steps:
+  `frontend/src/assets/logo-*.{webp,png}`, `brand-mark*.png`, `frontend/public/favicon*`, `apple-touch-icon.png`,
+  `backend/assets/logo-white.png`, the three service-brief PDFs in `frontend/public/briefs/` and their covers in
+  `frontend/public/images/`. In each PDF only 94 pixels of the header picture differ; text and links are identical.
+- No code change, no text change, no database update.
+- Deploy: normal build and deploy, then re-run the prerender. The header and footer logo get new hashed file names, so
+  browsers load them at once. The favicon files, PDFs and covers keep their addresses, so a browser may show its saved
+  copy until it expires; at those sizes the difference is less than one pixel.
