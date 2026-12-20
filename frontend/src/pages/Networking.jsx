@@ -10,7 +10,7 @@ import { H2 } from "../components/industry/IndustrySections";
 const NAVY = "#0f2a5e", INK = "#2f3c52", SKY = "#2a63c9";
 const light = (extra = {}) => ({ "--type-eyebrow-ink": SKY, "--type-hero-ink": NAVY, "--type-section-ink": NAVY, "--type-body-ink": INK, "--type-small-ink": INK, "--type-subheading-ink": NAVY, "--type-section-desktop": 32, ...extra });
 
-const Kicker = ({ children, testId }) => <p className="eyebrow eyebrow-line mb-4" data-testid={testId}>{children}</p>;
+const Kicker = ({ children, testId, as: Tag = "p" }) => <Tag className="eyebrow eyebrow-line mb-4" data-testid={testId}>{children}</Tag>;
 const NavyBtn = ({ children, testId, outline }) => (
   <button type="button" data-contact-trigger data-testid={testId} className={`inline-flex items-center gap-3 rounded-[6px] px-6 py-3 font-mono uppercase tracking-[0.14em] text-[12.5px] font-medium transition-[background-color,transform] duration-200 hover:-translate-y-px ${outline ? "bg-white text-[#0f2a5e] hover:bg-[#eef3fb]" : "text-white hover:bg-[#173a7a]"}`} style={outline ? undefined : { background: "#12336e" }}>
     {children} <ArrowRight size={15} strokeWidth={2.2} />
@@ -32,8 +32,8 @@ const Hero = () => (
   <section className="pt-[var(--nav-h)]" style={{ background: "#ebf5fd", ...light({ "--type-hero-desktop": 40, "--type-hero-tablet": 36 }) }} data-testid="network-hero">
     <div className="container-x pt-10 lg:pt-12 pb-10 lg:pb-12 grid lg:grid-cols-12 gap-8 lg:gap-6 items-center">
       <div className="lg:col-span-5">
-        <Kicker testId="network-hero-eyebrow">Networking</Kicker>
-        <h1 className="font-serif leading-[1.1] animate-fade-up" data-testid="network-hero-title">The Network<br />Underneath<br />Everything Else.</h1>
+        <Kicker as="h1" testId="network-hero-eyebrow">Managed Network Services in NYC</Kicker>
+        <p data-type-role="hero" className="font-serif leading-[1.1] animate-fade-up" data-testid="network-hero-title">The Network{" "}<br />Underneath{" "}<br />Everything Else.</p>
         <Copy className="mt-5 animate-fade-up">Every business application, cloud platform, communication tool, and security control depends on the network beneath it.</Copy>
         <Copy className="mt-4 animate-fade-up">Intrinsic Technology Group designs, manages, and monitors network infrastructure across offices, cloud environments, and distributed operations—providing the performance, visibility, and resilience required to support the organization.</Copy>
         <div className="mt-7 animate-fade-up"><NavyBtn testId="network-hero-cta">Talk to Our Team</NavyBtn></div>

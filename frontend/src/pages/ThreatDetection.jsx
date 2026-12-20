@@ -29,8 +29,8 @@ const Hero = () => (
   <section className="relative overflow-hidden pt-[var(--nav-h)]" style={{ background: "radial-gradient(120% 120% at 80% 18%, #ffffff 0%, #eef4fb 55%, #e3edf8 100%)" }} data-testid="threat-hero">
     <div className="container-x relative z-10 pt-20 lg:pt-[100px] pb-20 lg:pb-[100px] grid lg:grid-cols-12 gap-10 items-center">
       <div className="lg:col-span-6 max-w-[620px]">
-        <p className="cyber-eyebrow text-[#f2a91c] inline-flex items-center gap-4 animate-fade-up">Threat Detection &amp; Response <span className="inline-block w-14 h-px bg-[#f2a91c]" /></p>
-        <h1 className="cyber-h1 text-royal mt-7 animate-fade-up" style={{ animationDelay: "80ms" }}>Continuous Security Operations Across Your Environment</h1>
+        <h1 className="cyber-eyebrow text-[#f2a91c] inline-flex items-center gap-4 animate-fade-up">Managed Detection &amp; Response (MDR) Services in NYC <span className="inline-block w-14 h-px bg-[#f2a91c]" /></h1>
+        <p data-type-role="hero" className="cyber-h1 text-royal mt-7 animate-fade-up" style={{ animationDelay: "80ms" }}>Continuous Security Operations Across Your Environment</p>
         <p className="cyber-p text-[#33414f] mt-7 animate-fade-up" style={{ animationDelay: "160ms" }}>Effective threat detection requires continuous visibility across the technology environment, experienced analysis of security activity, and the ability to respond when a threat is confirmed.</p>
         <p className="text-[#4a5259] text-[16px] leading-[1.7] mt-5 animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic Technology Group combines advanced detection technology, behavioral analysis, and security expertise to monitor activity across endpoints, networks, cloud platforms, and identity systems—providing continuous investigation and coordinated response.</p>
         <div className="mt-9 animate-fade-up" style={{ animationDelay: "260ms" }}>

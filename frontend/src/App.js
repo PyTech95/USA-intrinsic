@@ -6,6 +6,8 @@ import HomePage from "./pages/HomePage";
 const ComingSoon = lazy(() => import("./pages/ComingSoon"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const ServiceAreaPage = lazy(() => import("./pages/ServiceAreaPage"));
+const LawFirmsPage = lazy(() => import("./pages/LawFirmsPage"));
+const PricingPage = lazy(() => import("./pages/PricingPage"));
 // Code splitting: the homepage ships in the main bundle; every other page is loaded on demand,
 // so a visitor downloads the code for the page they open rather than for the whole site.
 // Admin + editor are split out the same way.
@@ -212,8 +214,11 @@ function App() {
           <Route path="/industries/financial-services" element={<FinancialServicesPage />} />
           <Route path="/industries/non-profit" element={<NonProfitPage />} />
           <Route path="/industries/healthcare" element={<HealthcarePage />} />
+          <Route path="/industries/law-firms" element={<LawFirmsPage />} />
           <Route path="/industries/:slug" element={<IndustryPage />} />
           <Route path="/service-areas/:slug" element={<ServiceAreaPage />} />
+          <Route path="/managed-it-pricing" element={<PricingPage />} />
+          <Route path="/cost-calculator" element={<Navigate to="/managed-it-pricing" replace />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminDashboard />} />
           {/* Legacy URL redirects (crawler 301s handled by prerendered stubs) */}

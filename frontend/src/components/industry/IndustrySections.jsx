@@ -2,7 +2,7 @@ import React from "react";
 import { ArrowRight, Cloud, GitMerge, BarChart3, Workflow, HardDrive, ShieldCheck, Fingerprint, MailCheck, SearchCheck, Radar, Server, DatabaseBackup, ClipboardCheck } from "lucide-react";
 import { Reveal } from "../common";
 
-export const Eyebrow = ({ children, color = "text-[#f2a91c]" }) => <p className={`eyebrow eyebrow-line ${color} mb-5`}>{children}</p>;
+export const Eyebrow = ({ children, color = "text-[#f2a91c]", as: Tag = "p" }) => <Tag className={`eyebrow eyebrow-line ${color} mb-5`}>{children}</Tag>;
 export const H2 = ({ children, className = "text-royal" }) => <h2 className={`font-serif font-semibold text-[32px] sm:text-[42px] leading-[1.14] ${className}`}>{children}</h2>;
 export const Paras = ({ items, className = "text-[#4a5259]" }) => (
   <div className={`space-y-5 text-[16px] leading-[1.72] ${className}`}>{items.map((p, i) => <p key={i}>{p}</p>)}</div>

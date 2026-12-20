@@ -66,15 +66,16 @@ class TestCityPages:
                 assert text in source, f"{path}: not in LocationPage.jsx: {text[:70]}"
 
     def test_routes_titles_and_descriptions(self):
-        assert set(LOCATION_PAGES) == {"/service-areas/boston", "/service-areas/washington-dc"}
+        assert set(LOCATION_PAGES) == {"/service-areas/boston", "/service-areas/washington-dc", "/service-areas/new-york",
+                                       "/service-areas/new-jersey", "/service-areas/paterson-nj", "/industries/law-firms"}
         for path, page in LOCATION_PAGES.items():
             route = ROUTES[path]
-            assert route["kind"] == "location" and route["title"] == page["title"]
+            assert route["kind"] == ("industry" if path.startswith("/industries/") else "location") and route["title"] == page["title"]
             html = render(path)
             title = html_lib.unescape(re.search(r"<title>(.*?)</title>", html, re.S).group(1))
             description = html_lib.unescape(re.search(r'<meta name="description" content="([^"]*)"', html).group(1))
             assert title == page["seo_title"] and title.endswith(" | Intrinsic Technology Group")
-            assert description == page["description"] and "Intrinsic Technology Group offers" in description
+            assert description == page["description"] and len(description) >= 60
             assert f'<link rel="canonical" href="{BASE}{path}"' in html
             assert 'content="index, follow"' in html
 

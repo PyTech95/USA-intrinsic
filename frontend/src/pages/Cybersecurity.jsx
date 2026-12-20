@@ -37,8 +37,8 @@ const Hero = () => (
   <section className="relative overflow-hidden text-white pt-[var(--nav-h)]" style={{ background: "#003e9e" }} data-testid="cyber-hero">
     <div className="container-x relative z-10 pt-12 lg:pt-14 pb-12 lg:pb-14 grid lg:grid-cols-12 gap-10 items-center">
       <div className="lg:col-span-6 max-w-[580px]">
-        <Eyebrow>Cybersecurity</Eyebrow>
-        <h1 className="cyber-h1 text-white mt-2 animate-fade-up" style={{ animationDelay: "80ms" }}>Managing Security Across Your Business Environment</h1>
+        <Eyebrow as="h1">Cybersecurity Services in New York City</Eyebrow>
+        <p data-type-role="hero" className="cyber-h1 text-white mt-2 animate-fade-up" style={{ animationDelay: "80ms" }}>Managing Security Across Your Business Environment</p>
         <p className="text-white/90 text-[16px] leading-[1.7] mt-6 animate-fade-up" style={{ animationDelay: "160ms" }}>Organizations depend on connected users, devices, cloud platforms, applications and information to operate. Protecting them requires coordinated management across every layer of technology.</p>
         <p className="text-white/90 text-[16px] leading-[1.7] mt-4 animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic Technology Group brings together security operations, technical controls and governance to strengthen protection, improve visibility and support long-term resilience.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "260ms" }}><AssessBtn testId="cyber-hero-cta" /></div>

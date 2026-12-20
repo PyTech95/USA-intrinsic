@@ -20,6 +20,7 @@ export const nav = [
   { label: "Managed IT", to: "/services/managed-it", items: [
     { label: "Managed IT Services", to: "/services/managed-it", desc: "A complete outsourced IT function." },
     { label: "Co-Managed IT", to: "/services/co-managed-it", desc: "Additional capability for internal IT teams." },
+    { label: "Managed IT Pricing", to: "/managed-it-pricing", desc: "Typical costs in New York City and a quick estimate." },
     { label: "Remote Monitoring & Management", to: "/services/remote-monitoring-management", desc: "Continuous visibility across your infrastructure." },
     { label: "Networking", to: "/services/networking", desc: "Reliable, secure connectivity everywhere." },
     { label: "Microsoft 365", to: "/services/microsoft-365", desc: "Get the most from your Microsoft stack." },
@@ -31,6 +32,7 @@ export const nav = [
     { label: "Healthcare", to: "/industries/healthcare", desc: "Protect patient data and stay compliant." },
     { label: "Non-Profit", to: "/industries/non-profit", desc: "Do more with technology that just works." },
     { label: "Professional Services", to: "/industries/professional-services", desc: "Reliable IT for client-focused firms." },
+    { label: "Law Firms", to: "/industries/law-firms", desc: "Confidentiality, security and support for legal teams." },
     { label: "Construction", to: "/industries/construction", desc: "IT that keeps job sites connected." },
   ] },
   { label: "About", to: "/about", items: [
@@ -318,7 +320,7 @@ export const footer = {
     ] },
     { title: "INDUSTRIES", links: [
       { label: "All Industries", to: "/industries" }, { label: "Financial Services", to: "/industries/financial-services" }, { label: "Healthcare", to: "/industries/healthcare" },
-      { label: "Non-Profit", to: "/industries/non-profit" }, { label: "Professional Services", to: "/industries/professional-services" }, { label: "Construction", to: "/industries/construction" },
+      { label: "Non-Profit", to: "/industries/non-profit" }, { label: "Professional Services", to: "/industries/professional-services" }, { label: "Law Firms", to: "/industries/law-firms" }, { label: "Construction", to: "/industries/construction" },
     ] },
   ],
 };

@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { api } from "../lib/api";
 import { SEO_ROUTE_MAP } from "./seoRoutes";
+import { PAGE_FAQS } from "./serviceFaqs";
 import { applyHead } from "./head";
 import { COMPANY } from "./seoText";
 
@@ -126,6 +127,12 @@ export function SeoController() {
       // Service schema for service pages
       if (pathname.startsWith("/services/") && routeDef) {
         jsonLd.push({ "@context": "https://schema.org", "@type": "Service", name: routeDef.title, description: routeDef.description, serviceType: routeDef.title, provider: { "@id": base + "/#organization" }, areaServed: "US", url: canonical });
+      }
+      // FAQ markup for the buyer FAQs shown on the page (components/PageFaqs), the same questions the
+      // server puts in the page source. Pages that set their own FAQ markup (city pages) are not listed there.
+      const pageFaqs = PAGE_FAQS[pathname] || [];
+      if (pageFaqs.length && !(extraLd || []).some((l) => l && l["@type"] === "FAQPage")) {
+        jsonLd.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: pageFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
       }
     }
     (extraLd || []).forEach((l) => l && jsonLd.push(l));

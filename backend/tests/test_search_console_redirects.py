@@ -35,7 +35,7 @@ NOT_FOUND_REDIRECTS = [
     ("/non-profit-organizations/", "/industries/non-profit"),
     ("/privacy/", "/privacy-policy"),
     ("/job-location/new-york/", "/careers"),
-    ("/cost-calculator/", "/contact"),
+    ("/cost-calculator/", "/managed-it-pricing"),
     ("/infrastructure-management/", "/services/remote-monitoring-management"),
     ("/Home", "/"),
     ("/strategic-projects/", "/services/vcio-vciso"),

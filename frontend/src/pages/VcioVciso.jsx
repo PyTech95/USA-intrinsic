@@ -41,8 +41,8 @@ const Hero = () => (
   <section className="relative overflow-hidden pt-[var(--nav-h)]" style={{ backgroundColor: CREAM }} data-type-tone="light" data-testid="vcio-hero">
     <div className="container-x pt-14 lg:pt-20 pb-14 lg:pb-20 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
       <div className="lg:col-span-5 max-w-[560px]">
-        <p className="cyber-eyebrow text-slatesage inline-flex items-center gap-4 animate-fade-up"><span className="inline-block w-10 h-[2px] bg-[#f2a91c]" /> Strategic Leadership</p>
-        <h1 className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>vCIO &amp; vCISO</h1>
+        <h1 className="cyber-eyebrow text-slatesage inline-flex items-center gap-4 animate-fade-up"><span className="inline-block w-10 h-[2px] bg-[#f2a91c]" /> vCIO &amp; vCISO Services in New York City</h1>
+        <p data-type-role="hero" className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Strategic Technology and Security Leadership</p>
         <p className="font-serif text-royal text-[22px] lg:text-[24px] leading-[1.3] mt-5 animate-fade-up" style={{ animationDelay: "160ms" }}>Distinct leadership for technology decisions and cybersecurity risk.</p>
         <p className="text-[#2e3745] text-[16px] leading-[1.72] mt-6 animate-fade-up" style={{ animationDelay: "240ms" }}>Intrinsic Technology Group helps organizations set direction, make informed decisions, and maintain oversight of the work that follows. Each service has a distinct scope and can be engaged independently.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "320ms" }}><Cta testId="vcio-hero-cta" /></div>

@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageFaqs from "../components/PageFaqs";
 import BcHeroMotion from "../components/BcHeroMotion";
 import { ScrollProgress, Reveal } from "../components/common";
 import { Eyebrow, H2, Paras } from "../components/industry/IndustrySections";
@@ -23,8 +24,8 @@ const Hero = () => (
   <section className="relative overflow-hidden pt-[var(--nav-h)] bc-hero" data-type-tone="light" data-testid="bdr-hero">
     <div className="container-x pt-14 lg:pt-20 pb-14 lg:pb-20 grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
       <div className="lg:col-span-5 max-w-[560px]">
-        <p className="cyber-eyebrow text-royal inline-flex items-center gap-4 animate-fade-up">Backup &amp; Disaster Recovery <span className="inline-block w-14 h-px bg-[#f2a91c]" /></p>
-        <h1 className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Business Continuity Built Around Recovery</h1>
+        <h1 className="cyber-eyebrow text-royal inline-flex items-center gap-4 animate-fade-up">Backup &amp; Disaster Recovery Services in NYC <span className="inline-block w-14 h-px bg-[#f2a91c]" /></h1>
+        <p data-type-role="hero" className="cyber-h1 text-royal mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Business Continuity Built Around Recovery</p>
         <p className="text-[#2e3745] text-[16px] leading-[1.7] mt-7 animate-fade-up" style={{ animationDelay: "200ms" }}>Protecting data is only part of business continuity. Organizations also need a reliable way to restore critical systems and resume operations.</p>
         <p className="text-[#2e3745] text-[16px] leading-[1.7] mt-4 animate-fade-up" style={{ animationDelay: "280ms" }}>Intrinsic Technology Group designs, manages, and tests backup and disaster recovery around your recovery objectives, infrastructure, and business priorities.</p>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "360ms" }}><Cta testId="bdr-hero-cta" /></div>
@@ -142,6 +143,7 @@ export default function BackupRecovery() {
         <Maintain />
         <Assess />
       </main>
+      <PageFaqs path="/services/backup-disaster-recovery" />
       <Footer />
     </div>
   );

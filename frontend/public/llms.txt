@@ -16,12 +16,15 @@
 - AI & Automation: https://intrinsicamerica.com/services/ai
 - vCIO & vCISO: https://intrinsicamerica.com/services/vcio-vciso
 - Backup & Disaster Recovery: https://intrinsicamerica.com/services/backup-disaster-recovery
+- Managed IT Pricing in New York City: https://intrinsicamerica.com/managed-it-pricing
 - Industries: https://intrinsicamerica.com/industries
 - Healthcare (HIPAA-aligned): https://intrinsicamerica.com/industries/healthcare
 - Financial Services: https://intrinsicamerica.com/industries/financial-services
+- IT Support and Cybersecurity for Law Firms in New York City: https://intrinsicamerica.com/industries/law-firms
 - Resources and Insights (articles, case studies, service briefs): https://intrinsicamerica.com/resources
 - New York IT Services: https://intrinsicamerica.com/service-areas/new-york
 - New Jersey IT Services: https://intrinsicamerica.com/service-areas/new-jersey
+- Paterson, NJ IT Services: https://intrinsicamerica.com/service-areas/paterson-nj
 - Boston IT Services: https://intrinsicamerica.com/service-areas/boston
 - Washington, DC IT Services: https://intrinsicamerica.com/service-areas/washington-dc
 - Careers: https://intrinsicamerica.com/careers
