@@ -27,4 +27,25 @@ export const PAGE_FAQS = {
     { q: "What does a vCIO or vCISO do?", a: "A vCIO guides technology strategy, budgeting, and roadmap; a vCISO guides security strategy, risk, and compliance—both on a fractional, as-needed basis." },
     { q: "Is this a full-time commitment?", a: "No. Our vCIO/vCISO services are fractional and scaled to your needs, giving executive-level direction without a full-time hire." },
   ],
+  "/services/cloud-infrastructure-migration": [
+    { q: "Do you provide cloud migration services in New York City?", a: "Yes. Intrinsic Technology Group plans and carries out migrations to Microsoft Azure and Microsoft 365 for New York City organizations from our 14 Wall Street office, with remote and onsite support." },
+    { q: "Which platforms do you migrate to?", a: "Our focus is Microsoft Azure and Microsoft 365, including email, SharePoint, Teams and server workloads." },
+    { q: "How long does a cloud migration take?", a: "It depends on the number of users, servers and applications. We start with an assessment, then agree a plan and schedule with you before any data moves." },
+    { q: "Can you migrate without disrupting our staff?", a: "We plan migrations to minimize disruption and, where feasible, cut over with little or no downtime. In one project we consolidated four email domains and more than 50 SharePoint sites with no reported downtime." },
+    { q: "Do you manage the cloud after the migration?", a: "Yes. We look after security, access, backups, monitoring and cost after the move, as part of managed IT or as a service on its own." },
+  ],
+  "/services/backup-disaster-recovery": [
+    { q: "What does backup and disaster recovery include?", a: "Backup of the systems and information your organization depends on, monitoring of backup health, a written recovery plan with agreed priorities, and regular recovery tests." },
+    { q: "What is the difference between backup and disaster recovery?", a: "Backup keeps copies of your data. Disaster recovery is the plan and capability to get systems and people working again after an outage, a cyberattack or the loss of an office." },
+    { q: "How do you know our backups will work?", a: "We monitor backup health and test restoration procedures on a schedule agreed with you, and report the results, so recovery is proven rather than assumed." },
+    { q: "Can you help us recover from ransomware?", a: "Yes. Protected, tested backups are the foundation of ransomware recovery. We contain the incident and restore systems in the order your business needs them." },
+    { q: "Do you provide backup and disaster recovery in New York City?", a: "Yes. We support organizations across New York City from our 14 Wall Street office and in New Jersey from our Paterson office, with 24/7 monitoring." },
+  ],
+  "/services/co-managed-it": [
+    { q: "What is co-managed IT?", a: "Co-managed IT combines your internal IT team with the expertise, tools and resources of Intrinsic Technology Group. Your team stays in charge of the areas it owns, and we take on the responsibilities you agree with us." },
+    { q: "Who is responsible for what in a co-managed model?", a: "Responsibilities are set out in writing across support, infrastructure, security, monitoring and projects, with clear processes for requests and escalation between our teams." },
+    { q: "Can you cover after-hours and on-call support?", a: "Yes. We can provide monitoring and support beyond business hours, so critical systems stay protected when your internal team is unavailable." },
+    { q: "Will our team get access to your tools?", a: "Yes. Your team can use our RMM, SIEM, endpoint management, automation and reporting platforms without taking on extra licensing." },
+    { q: "Do you provide co-managed IT in New York City?", a: "Yes. We work with internal IT teams across New York City from our 14 Wall Street office, and in New Jersey from our Paterson office." },
+  ],
 };

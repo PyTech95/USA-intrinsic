@@ -230,3 +230,32 @@ PyTech confirmed Intrinsic's approval to publish on 15 Dec 2026.
 - Deploy: normal build and deploy, then re-run the prerender. The header and footer logo get new hashed file names, so
   browsers load them at once. The favicon files, PDFs and covers keep their addresses, so a browser may show its saved
   copy until it expires; at those sizes the difference is less than one pixel.
+
+## Release notes — New York, New Jersey, Paterson, Law Firms and Pricing pages; service page headings (Dec 2026)
+
+Approved by the client on 20 Dec 2026 (design PDFs sent the same day).
+
+- **New pages:** `/service-areas/paterson-nj`, `/industries/law-firms`, `/managed-it-pricing` (with a cost estimator).
+- **Expanded pages:** `/service-areas/new-york` and `/service-areas/new-jersey` now use the full city-page layout
+  (`frontend/src/pages/LocationPage.jsx`), like Boston and Washington DC. Same addresses, titles and descriptions.
+- **One copy of the text for visitors and search engines:** city and law firm pages in `LocationPage.jsx` (React) and
+  `backend/location_pages.py` (page source); pricing page in `frontend/src/data/pricingPage.js` and
+  `backend/pricing_page.py`. `tests/test_city_pages_and_articles.py` and `tests/test_pricing_page.py` check they match.
+- **Eight service pages** (cloud migration, backup & DR, vCIO & vCISO, networking, co-managed IT, cybersecurity, network &
+  perimeter security, threat detection & response): the small label above the hero is now the H1 and names the service
+  and city (for example "Co-Managed IT Services in NYC"); the large heading keeps its look as a paragraph styled as the
+  hero heading (`data-type-role="hero"`). The page source uses the same H1 (`ROUTES[...]["h1"]` in `backend/ssr.py`).
+  vCIO page: large heading text is now "Strategic Technology and Security Leadership".
+- **FAQs:** new visible FAQs on cloud migration, backup & DR and co-managed IT (`frontend/src/lib/serviceFaqs.js` and
+  `FAQS` in `backend/ssr.py`). FAQPage markup is now added in the browser for every page that shows `PageFaqs`.
+- **Redirect:** `/cost-calculator` now goes to `/managed-it-pricing` (was `/contact`), on the server and in the app.
+- **Menus and lists:** "Managed IT Pricing" in the Managed IT menu, "Law Firms" in Industries (menu and footer),
+  "Paterson, NJ" under Service Areas in the footer; sitemap (`SEO_STATIC_ROUTES`), admin SEO list (`seoRoutes.js`),
+  `frontend/public/llms.txt` and the generated llms.txt list the new pages.
+- No new packages, no new settings, no database update.
+- **Deploy:** rebuild the frontend, restart the backend, then **re-run the prerender** so the three new addresses and
+  the changed pages are in the prerendered HTML. Check: `/managed-it-pricing`, `/industries/law-firms`,
+  `/service-areas/paterson-nj` return 200 with their own title; `/cost-calculator` redirects to `/managed-it-pricing`.
+- **Visual editor:** if saved visual edits target the hero heading of the eight service pages by position, they may now
+  land on the new H1 label. After deploy, open those pages with `?edit=1` and check the hero; remove or re-save any
+  edit that moved.

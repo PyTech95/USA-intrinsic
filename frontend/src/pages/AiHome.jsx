@@ -41,7 +41,7 @@ const Hero = () => (
     <div className="grid lg:grid-cols-2">
       <div className="px-5 sm:px-8 lg:pl-[max(2rem,calc((var(--vw)-1240px)/2+2rem))] lg:pr-14 py-12 lg:py-16 flex flex-col justify-center">
         <div className="animate-fade-up"><Kicker testId="ai-hero-eyebrow" rule light>AI</Kicker></div>
-        <h1 className="font-serif leading-[1.08] text-white animate-fade-up" style={{ animationDelay: "80ms" }} data-testid="ai-hero-title">AI That Works<br />Within Your<br />Business</h1>
+        <h1 className="font-serif leading-[1.08] text-white animate-fade-up" style={{ animationDelay: "80ms" }} data-testid="ai-hero-title">AI That Works{" "}<br />Within Your{" "}<br />Business</h1>
         <Copy className="mt-6 max-w-[520px] animate-fade-up" style={{ animationDelay: "160ms" }}>AI is changing how organizations work with information, applications, and business processes.</Copy>
         <Copy className="mt-4 max-w-[520px] animate-fade-up" style={{ animationDelay: "200ms" }}>Intrinsic Technology Group helps organizations identify where AI can provide practical value and bring those capabilities into the existing technology environment. From Microsoft Copilot and business workflows to information access and IT operations, we consider the technology, data, security, and management required to support AI effectively.</Copy>
         <div className="mt-8 animate-fade-up" style={{ animationDelay: "300ms" }}><GoldBtn testId="ai-hero-cta">Talk to Our Team</GoldBtn></div>

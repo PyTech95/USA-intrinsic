@@ -634,7 +634,8 @@ SEO_STATIC_ROUTES = [
     "/services/microsoft-365", "/services/vcio-vciso",
     "/industries", "/industries/construction", "/industries/professional-services",
     "/industries/financial-services", "/industries/non-profit", "/industries/healthcare",
-    "/service-areas/new-york", "/service-areas/new-jersey",
+    "/service-areas/new-york", "/service-areas/new-jersey", "/service-areas/paterson-nj",
+    "/industries/law-firms", "/managed-it-pricing",
     "/service-areas/boston", "/service-areas/washington-dc",
 ]
 

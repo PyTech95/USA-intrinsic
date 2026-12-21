@@ -16,6 +16,7 @@ import re
 from pathlib import Path
 
 from location_pages import LOCATION_PAGES
+from pricing_page import PRICING_PAGE
 
 PREFERRED_BASE = "https://intrinsicamerica.com"
 
@@ -54,22 +55,22 @@ ROUTES = {
     "/services/ai-readiness-assessment": {"label": "AI Readiness Assessment", "kind": "service", "title": "AI Readiness Assessment", "description": "Assess your AI readiness across business, data, security, governance, and organizational preparedness."},
     "/services/managed-ai": {"label": "Managed AI", "kind": "service", "title": "Managed AI", "description": "Ongoing management of AI tools, access, and governance so your organization benefits from AI safely."},
     "/services/ai-governance-compliance": {"label": "AI Governance & Compliance", "kind": "service", "title": "AI Governance & Compliance", "description": "Establish policy, oversight, and controls for responsible AI adoption."},
-    "/services/cybersecurity": {"label": "Cybersecurity", "kind": "service", "title": "Cybersecurity Services", "description": "Coordinated security management across users, devices, networks, cloud, applications, and data."},
-    "/services/threat-detection-response": {"label": "Threat Detection & Response", "kind": "service", "title": "Threat Detection & Response", "description": "Continuous monitoring, detection, and rapid response to security threats."},
+    "/services/cybersecurity": {"label": "Cybersecurity", "kind": "service", "h1": "Cybersecurity Services in New York City", "title": "Cybersecurity Services", "description": "Coordinated security management across users, devices, networks, cloud, applications, and data."},
+    "/services/threat-detection-response": {"label": "Threat Detection & Response", "kind": "service", "h1": "Managed Detection & Response (MDR) Services in NYC", "title": "Threat Detection & Response", "description": "Continuous monitoring, detection, and rapid response to security threats."},
     "/services/identity-endpoint-security": {"label": "Identity & Endpoint Security", "kind": "service", "title": "User, Identity & Endpoint Security", "description": "Protect identities and endpoints with layered controls and patch compliance."},
-    "/services/network-perimeter-security": {"label": "Network & Perimeter Security", "kind": "service", "title": "Network & Perimeter Security", "description": "Secure your network edge with firewalls, segmentation, and continuous monitoring."},
+    "/services/network-perimeter-security": {"label": "Network & Perimeter Security", "kind": "service", "h1": "Network & Perimeter Security Services in NYC", "title": "Network & Perimeter Security", "description": "Secure your network edge with firewalls, segmentation, and continuous monitoring."},
     "/services/security-monitoring-siem": {"label": "Security Monitoring & SIEM", "kind": "service", "title": "Security Monitoring & Analytics (SIEM)", "description": "Centralized logging, correlation, and analytics for faster threat insight."},
     "/services/security-assessments": {"label": "Security Assessments", "kind": "service", "title": "Security Assessments & Vulnerability Management", "description": "Regular assessments and vulnerability management to reduce risk."},
     "/services/security-governance-compliance": {"label": "Security Governance & Compliance", "kind": "service", "title": "Security Governance & Compliance", "description": "Security governance aligned to NIST CSF, HIPAA, NYDFS, and SOC 2 frameworks."},
-    "/services/networking": {"label": "Networking", "kind": "service", "title": "Networking Services", "description": "Design, deployment, and management of reliable, secure business networks."},
+    "/services/networking": {"label": "Networking", "kind": "service", "h1": "Managed Network Services in NYC", "title": "Networking Services", "description": "Design, deployment, and management of reliable, secure business networks."},
     "/services/cloud": {"label": "Cloud", "kind": "service", "title": "Cloud Services", "description": "Cloud infrastructure, migration, and management on Microsoft Azure and Microsoft 365."},
-    "/services/cloud-infrastructure-migration": {"label": "Cloud Infrastructure & Migration", "kind": "service", "title": "Cloud Infrastructure & Migration", "description": "Migrate and modernize on Microsoft Azure and Microsoft 365 without the chaos."},
-    "/services/backup-disaster-recovery": {"label": "Backup & Disaster Recovery", "kind": "service", "title": "Backup & Disaster Recovery", "description": "Protect your data and operations with tested backup and disaster recovery."},
+    "/services/cloud-infrastructure-migration": {"label": "Cloud Infrastructure & Migration", "kind": "service", "h1": "Cloud Migration & Infrastructure Services in NYC", "title": "Cloud Infrastructure & Migration", "description": "Migrate and modernize on Microsoft Azure and Microsoft 365 without the chaos."},
+    "/services/backup-disaster-recovery": {"label": "Backup & Disaster Recovery", "kind": "service", "h1": "Backup & Disaster Recovery Services in NYC", "title": "Backup & Disaster Recovery", "description": "Protect your data and operations with tested backup and disaster recovery."},
     "/services/managed-it": {"label": "Managed IT", "kind": "service", "title": "Managed IT Services", "description": "Complete oversight of your IT environment with proactive support, monitoring, and management."},
-    "/services/co-managed-it": {"label": "Co-Managed IT", "kind": "service", "title": "Co-Managed IT", "description": "Extend your internal IT team with coordinated managed services."},
+    "/services/co-managed-it": {"label": "Co-Managed IT", "kind": "service", "h1": "Co-Managed IT Services in NYC", "title": "Co-Managed IT", "description": "Extend your internal IT team with coordinated managed services."},
     "/services/remote-monitoring-management": {"label": "Remote Monitoring & Management", "kind": "service", "title": "Remote Monitoring & Management", "description": "24/7 monitoring and management of devices and systems."},
     "/services/microsoft-365": {"label": "Microsoft 365", "kind": "service", "title": "Microsoft 365 Services", "description": "Deploy, secure, and manage Microsoft 365 for productivity and compliance."},
-    "/services/vcio-vciso": {"label": "vCIO & vCISO", "kind": "service", "title": "vCIO & vCISO", "description": "Strategic technology and security leadership that guides priorities and investment."},
+    "/services/vcio-vciso": {"label": "vCIO & vCISO", "kind": "service", "h1": "vCIO & vCISO Services in New York City", "title": "vCIO & vCISO", "description": "Strategic technology and security leadership that guides priorities and investment."},
     "/industries": {"label": "Industries", "kind": "page", "title": "Industries We Serve", "description": "Technology services tailored to healthcare, financial services, legal, construction, nonprofit, and professional services."},
     "/industries/construction": {"label": "Construction", "kind": "industry", "title": "IT for Construction", "description": "Technology that extends to the field for construction and manufacturing firms."},
     "/industries/professional-services": {"label": "Professional Services", "kind": "industry", "title": "IT for Professional Services", "description": "Secure, reliable technology for professional services firms."},
@@ -96,8 +97,6 @@ INTRO = {
     "/industries/professional-services": ["We deliver secure, reliable technology for legal and professional services firms—protecting confidential client information and keeping billable teams productive.", "We support law firms, accounting practices, and consultancies."],
     "/industries/construction": ["We extend dependable technology to the field for construction and manufacturing—connecting job sites, mobile crews, and the back office.", "We support construction, manufacturing, and field-based organizations."],
     "/industries/non-profit": ["We provide affordable, dependable technology for nonprofit organizations, helping mission-driven teams do more with limited budgets.", "We support nonprofits that need secure, grant-ready, and cost-effective IT."],
-    "/service-areas/new-york": ["Intrinsic Technology Group is headquartered at 14 Wall Street in Lower Manhattan and provides on-site and remote managed IT, cybersecurity, and cloud services across the five boroughs and the greater New York City metro.", "Our local presence means fast on-site response in Manhattan and the surrounding area, combined with 24/7 remote monitoring and a responsive help desk for New York businesses in healthcare, financial services, legal, and nonprofit sectors."],
-    "/service-areas/new-jersey": ["From our office at 46–48 Camden Avenue in Paterson, Intrinsic Technology Group supports New Jersey businesses with managed IT, cybersecurity, and cloud services—on site where needed and remotely for day-to-day support.", "We serve organizations across northern New Jersey that want a responsive, security-focused technology partner close to home."],
     "/about": ["Intrinsic Technology Group is a managed technology and cybersecurity partner providing ongoing management across IT infrastructure, cloud, security, users, and business continuity. We bring technical expertise, operational responsibility, and strategic direction together within one accountable technology relationship.", "Intrinsic Technology Group, Inc. is a proud women-owned and minority-owned business headquartered in New York City, serving healthcare, financial services, legal, construction, and nonprofit organizations."],
 }
 
@@ -137,23 +136,43 @@ FAQS = {
         ("Can you help with SOC 2 and NYDFS?", "We align controls and documentation to SOC 2 and NYDFS requirements and support your audit readiness."),
         ("How do you protect sensitive financial data?", "We apply layered security—identity protection, endpoint and network controls, monitoring, and governance—tailored to financial data sensitivity."),
     ],
-    "/service-areas/new-york": [
-        ("Do you provide on-site IT support in New York City?", "Yes. From our 14 Wall Street headquarters we provide on-site support across Manhattan and the greater NYC metro, alongside 24/7 remote support."),
-        ("Which New York industries do you serve?", "We support healthcare, financial services, legal and professional services, construction, and nonprofit organizations across New York City."),
+    "/services/cloud-infrastructure-migration": [
+        ('Do you provide cloud migration services in New York City?', 'Yes. Intrinsic Technology Group plans and carries out migrations to Microsoft Azure and Microsoft 365 for New York City organizations from our 14 Wall Street office, with remote and onsite support.'),
+        ('Which platforms do you migrate to?', 'Our focus is Microsoft Azure and Microsoft 365, including email, SharePoint, Teams and server workloads.'),
+        ('How long does a cloud migration take?', 'It depends on the number of users, servers and applications. We start with an assessment, then agree a plan and schedule with you before any data moves.'),
+        ('Can you migrate without disrupting our staff?', 'We plan migrations to minimize disruption and, where feasible, cut over with little or no downtime. In one project we consolidated four email domains and more than 50 SharePoint sites with no reported downtime.'),
+        ('Do you manage the cloud after the migration?', 'Yes. We look after security, access, backups, monitoring and cost after the move, as part of managed IT or as a service on its own.'),
     ],
-    "/service-areas/new-jersey": [
-        ("Do you support businesses in New Jersey?", "Yes. From our Paterson, NJ office we support New Jersey organizations with on-site and remote managed IT, cybersecurity, and cloud services."),
-        ("Can you provide on-site visits in NJ?", "Yes, on-site visits are available across northern New Jersey, complemented by remote monitoring and help desk support."),
+    "/services/backup-disaster-recovery": [
+        ('What does backup and disaster recovery include?', 'Backup of the systems and information your organization depends on, monitoring of backup health, a written recovery plan with agreed priorities, and regular recovery tests.'),
+        ('What is the difference between backup and disaster recovery?', 'Backup keeps copies of your data. Disaster recovery is the plan and capability to get systems and people working again after an outage, a cyberattack or the loss of an office.'),
+        ('How do you know our backups will work?', 'We monitor backup health and test restoration procedures on a schedule agreed with you, and report the results, so recovery is proven rather than assumed.'),
+        ('Can you help us recover from ransomware?', 'Yes. Protected, tested backups are the foundation of ransomware recovery. We contain the incident and restore systems in the order your business needs them.'),
+        ('Do you provide backup and disaster recovery in New York City?', 'Yes. We support organizations across New York City from our 14 Wall Street office and in New Jersey from our Paterson office, with 24/7 monitoring.'),
+    ],
+    "/services/co-managed-it": [
+        ('What is co-managed IT?', 'Co-managed IT combines your internal IT team with the expertise, tools and resources of Intrinsic Technology Group. Your team stays in charge of the areas it owns, and we take on the responsibilities you agree with us.'),
+        ('Who is responsible for what in a co-managed model?', 'Responsibilities are set out in writing across support, infrastructure, security, monitoring and projects, with clear processes for requests and escalation between our teams.'),
+        ('Can you cover after-hours and on-call support?', 'Yes. We can provide monitoring and support beyond business hours, so critical systems stay protected when your internal team is unavailable.'),
+        ('Will our team get access to your tools?', 'Yes. Your team can use our RMM, SIEM, endpoint management, automation and reporting platforms without taking on extra licensing.'),
+        ('Do you provide co-managed IT in New York City?', 'Yes. We work with internal IT teams across New York City from our 14 Wall Street office, and in New Jersey from our Paterson office.'),
     ],
 }
 
-# City pages with their own full layout (Boston, Washington DC). Title, description, text and
-# FAQs come from location_pages.py, which holds the client's approved copy.
+# Pages with the full city layout (Boston, Washington DC, New York, New Jersey, Paterson, and the
+# law firms page). Title, description, text and FAQs come from location_pages.py, the same copy as
+# the React page. The law firms page sits under Industries; the others are service areas.
 for _path, _page in LOCATION_PAGES.items():
-    ROUTES[_path] = {"label": _page["label"], "kind": "location", "title": _page["title"],
-                     "seo_title": _page["seo_title"], "description": _page["description"]}
+    ROUTES[_path] = {"label": _page["label"], "kind": "industry" if _path.startswith("/industries/") else "location",
+                     "title": _page["title"], "seo_title": _page["seo_title"], "description": _page["description"]}
     INTRO[_path] = list(_page["intro"])
     FAQS[_path] = [(f["q"], f["a"]) for f in _page["faqs"]]
+
+# Managed IT pricing page: copy in pricing_page.py (same text as the React page).
+ROUTES[PRICING_PAGE["path"]] = {"label": PRICING_PAGE["label"], "kind": "page", "title": PRICING_PAGE["title"],
+                                "seo_title": PRICING_PAGE["seo_title"], "description": PRICING_PAGE["description"]}
+INTRO[PRICING_PAGE["path"]] = list(PRICING_PAGE["intro"])
+FAQS[PRICING_PAGE["path"]] = [(f["q"], f["a"]) for f in PRICING_PAGE["faqs"]]
 
 # Legacy URL -> current path (301). Trailing-slash variants handled in normalize().
 REDIRECTS = {
@@ -180,7 +199,7 @@ REDIRECTS = {
     "/application-cloud-support": "/services/cloud",
     "/infrastructure-management": "/services/remote-monitoring-management",
     "/strategic-projects": "/services/vcio-vciso",
-    "/cost-calculator": "/contact",
+    "/cost-calculator": "/managed-it-pricing",   # was /contact until the pricing page existed
     "/cookie-policy": "/privacy-policy",
     # Section addresses that have no page of their own. Google finds them through the breadcrumb
     # trail (Home > Services > Managed IT). The homepage carries the full list of services.
@@ -240,7 +259,8 @@ def faq_ld(faqs):
 def _nav_and_contact(base: str) -> str:
     links = [("/services/managed-it", "Managed IT"), ("/services/cybersecurity", "Cybersecurity"),
              ("/services/cloud", "Cloud"), ("/services/ai", "AI & Automation"),
-             ("/services/vcio-vciso", "vCIO & vCISO"), ("/industries", "Industries"),
+             ("/services/vcio-vciso", "vCIO & vCISO"), ("/managed-it-pricing", "Managed IT Pricing"),
+             ("/industries", "Industries"), ("/industries/law-firms", "IT for Law Firms"),
              ("/about", "About"), ("/resources", "Resources and Insights"), ("/contact", "Contact")]
     nav = "".join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in links)
     offices = "".join(f"<li>{esc(label)}: {esc(street)}, {esc(city)}, {esc(region)} {esc(zc)}</li>" for label, street, city, region, zc in OFFICES)

@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowRight } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageFaqs from "../components/PageFaqs";
 import { ScrollProgress, Reveal } from "../components/common";
 import { Eyebrow, H2, Paras } from "../components/industry/IndustrySections";
 import { MgmtTable, PlanNext } from "./CloudHome";
@@ -43,8 +44,8 @@ const Hero = () => (
         <img src="/images/cloud-migration-hero.png" alt="Migration from current environment to target environment" className="w-full h-auto live-float" style={{ maskImage: "radial-gradient(ellipse 78% 70% at 50% 50%, #000 62%, transparent 100%)", WebkitMaskImage: "radial-gradient(ellipse 78% 70% at 50% 50%, #000 62%, transparent 100%)" }} data-testid="cim-hero-image" />
       </Reveal>
       <div className="lg:col-span-6 order-1 lg:order-2">
-        <p className="eyebrow eyebrow-line text-[#f2a91c] mb-6 animate-fade-up">Cloud Infrastructure & Migration</p>
-        <h1 className="font-serif font-semibold text-royal text-[36px] sm:text-[46px] leading-[1.08] animate-fade-up" style={{ animationDelay: "80ms" }}>Modern Infrastructure. Thoughtfully Designed and Managed.</h1>
+        <h1 className="eyebrow eyebrow-line text-[#f2a91c] mb-6 animate-fade-up">Cloud Migration & Infrastructure Services in NYC</h1>
+        <p data-type-role="hero" className="font-serif font-semibold text-royal text-[36px] sm:text-[46px] leading-[1.08] animate-fade-up" style={{ animationDelay: "80ms" }}>Modern Infrastructure. Thoughtfully Designed and Managed.</p>
         <Paras className="text-[#3b4453] mt-6 animate-fade-up" items={[
           "Cloud decisions should begin with the requirements of the business and the technology environment—not with the assumption that every workload belongs in the cloud.",
           "Intrinsic Technology Group helps organizations evaluate, design, migrate, and manage cloud infrastructure across Azure, Microsoft 365, and hybrid environments. We consider applications, dependencies, security, connectivity, performance, and business continuity to establish an infrastructure model aligned with how the organization operates.",
@@ -215,6 +216,7 @@ export default function CloudInfrastructure() {
           testid="cim-plan"
         />
       </main>
+      <PageFaqs path="/services/cloud-infrastructure-migration" />
       <Footer />
     </div>
   );

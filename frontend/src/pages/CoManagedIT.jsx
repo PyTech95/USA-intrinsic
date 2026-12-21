@@ -1,6 +1,7 @@
 import React from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageFaqs from "../components/PageFaqs";
 import { ScrollProgress, Reveal } from "../components/common";
 import RelatedArticle, { ARTICLES } from "../components/shared/RelatedArticle";
 import { AiEyebrow, GoldBtn, NavyBtn, MiniArt, C } from "../components/ai/AiGraphics";
@@ -43,8 +44,8 @@ const Hero = () => (
   <section className="relative overflow-hidden pt-[var(--nav-h)]" style={{ background: "#eef1f8" }} data-testid="comanaged-hero">
     <div className="grid lg:grid-cols-2">
       <div className="px-5 sm:px-8 lg:pl-[max(2rem,calc((var(--vw)-1240px)/2+2rem))] lg:pr-14 py-12 lg:py-16 flex flex-col justify-center">
-        <AiEyebrow className="animate-fade-up">Co-Managed IT</AiEyebrow>
-        <h1 className="ai-h1 mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Keep Your IT Team. <br />Add Ours.</h1>
+        <AiEyebrow as="h1" className="animate-fade-up">Co-Managed IT Services in NYC</AiEyebrow>
+        <p data-type-role="hero" className="ai-h1 mt-6 animate-fade-up" style={{ animationDelay: "80ms" }}>Keep Your IT Team. <br />Add Ours.</p>
         <p className="ai-p mt-7 max-w-[520px] animate-fade-up" style={{ animationDelay: "160ms" }}>Co-managed IT combines the knowledge of your internal IT team with the expertise, tools, and resources of Intrinsic Technology Group. We extend your capabilities—not replace them—helping your team stay focused, secure, and prepared for what's next.</p>
         <div className="mt-9 animate-fade-up" style={{ animationDelay: "300ms" }}><GoldBtn testId="comanaged-hero-cta">Talk to Our Team</GoldBtn></div>
       </div>
@@ -171,6 +172,7 @@ export default function CoManagedIT() {
       <ScrollProgress />
       <Navbar />
       <main><Hero /><Strengthen /><Support /><Model /><Expertise /><Fit /><CTA /></main>
+      <PageFaqs path="/services/co-managed-it" />
       <Footer />
     </div>
   );

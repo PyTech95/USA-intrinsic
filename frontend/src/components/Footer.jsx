@@ -14,7 +14,7 @@ const COLUMNS = [
   [{ title: "Managed IT", to: byLabel("Managed IT").to, links: byLabel("Managed IT").items }],
   [{ title: "Industries", to: byLabel("Industries").to, links: byLabel("Industries").items },
    { title: "Service Areas", to: "/service-areas/new-york", links: [
-     { label: "New York", to: "/service-areas/new-york" }, { label: "New Jersey", to: "/service-areas/new-jersey" },
+     { label: "New York", to: "/service-areas/new-york" }, { label: "New Jersey", to: "/service-areas/new-jersey" }, { label: "Paterson, NJ", to: "/service-areas/paterson-nj" },
      { label: "Boston", to: "/service-areas/boston" }, { label: "Washington, DC", to: "/service-areas/washington-dc" },
    ] }],
   [{ title: "Governance", to: byLabel("Governance").to, links: [] },

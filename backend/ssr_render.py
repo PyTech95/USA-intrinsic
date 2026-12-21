@@ -5,6 +5,7 @@ from ssr import (ROUTES, INTRO, FAQS, REDIRECTS, REDIRECT_PREFIXES, OLD_JOB_PATH
                  esc, titlecase, normalize, breadcrumb_ld, faq_ld, _ld,
                  _nav_and_contact, _faq_html, _crumbs_html)
 from location_pages import LOCATION_PAGES
+from pricing_page import PRICING_PAGE
 import md_html
 
 COMPANY = "Intrinsic Technology Group"
@@ -31,8 +32,18 @@ def _city_page_sections(page: dict) -> tuple[list[str], str]:
         return f"<section><h2>{esc(title)}</h2>{inner}</section>"
     paras = lambda items: "".join(f"<p>{esc(x)}</p>" for x in items)
     out = [f"<p><strong>{esc(page['tagline'])}</strong></p>", paras(page["intro"])]
+    if page.get("office"):
+        out.append(f"<p>Office: {esc(page['office'])}</p>")
     cov = page["coverage"]
     out.append(section(cov["title"], paras(([cov["lead"]] if cov.get("lead") else []) + cov["body"])))
+    if page.get("areas"):
+        ar = page["areas"]
+        items = "".join(f"<li><h3>{esc(x['name'])}</h3><p>{esc(x['body'])}</p></li>" for x in ar["items"])
+        note = ""
+        if ar.get("note"):
+            n = ar["note"]
+            note = f'<p>{esc(n["text"])} <a href="{esc(n["to"])}">{esc(n["label"])}</a></p>'
+        out.append(section(ar["title"], paras([ar["intro"]]) + f"<ul>{items}</ul>" + note))
     svc = page["services"]
     items = "".join(f'<li><h3><a href="{esc(it["to"])}">{esc(it["title"])}</a></h3><p>{esc(it["body"])}</p></li>' for it in svc["items"])
     out.append(section(svc["title"], paras(svc["intro"]) + f"<ul>{items}</ul>"))
@@ -46,6 +57,30 @@ def _city_page_sections(page: dict) -> tuple[list[str], str]:
         out.append(section(steps["title"], "<ol>" + "".join(f"<li><strong>{esc(x['title'])}</strong> {esc(x['body'])}</li>" for x in steps["items"]) + "</ol>"))
     cta = page["cta"]
     closing = section(cta["title"], paras([cta["body"]]) + '<p><a href="/contact">Talk to Our Team</a></p>')
+    return out, closing
+
+
+def _pricing_sections(page: dict) -> tuple[list[str], str]:
+    """Managed IT pricing page in the page source: price table, estimator note, cost drivers,
+    pricing models and the worked example (the intro paragraphs come from INTRO)."""
+    def section(title, inner):
+        return f"<section><h2>{esc(title)}</h2>{inner}</section>"
+    items = lambda xs: "<ul>" + "".join(f"<li><h3>{esc(x['name'])}</h3><p>{esc(x['body'])}</p></li>" for x in xs) + "</ul>"
+    t = page["tiers"]
+    rows = "".join(f"<tr><th scope=\"row\">{esc(r['level'])}</th><td>{esc(r['range'])}</td><td>{esc(r['includes'])}</td><td>{esc(r['fits'])}</td></tr>" for r in t["rows"])
+    table = ("<table><thead><tr><th scope=\"col\">Level</th><th scope=\"col\">Typical range, per user a month</th>"
+             "<th scope=\"col\">What it usually includes</th><th scope=\"col\">Usually fits</th></tr></thead>"
+             f"<tbody>{rows}</tbody></table>")
+    out = [f"<p><strong>{esc(page['tagline'])}</strong></p>",
+           section(t["title"], f"<p>{esc(t['intro'])}</p>{table}<p>{esc(t['note'])}</p>"),
+           section(page["estimator"]["title"], f"<p>{esc(page['estimator']['intro'])}</p><p>{esc(page['estimator']['disclaimer'])}</p>"),
+           section(page["factors"]["title"], items(page["factors"]["items"])),
+           section(page["models"]["title"], items(page["models"]["items"]) + f"<p>{esc(page['models']['note'])}</p>")]
+    ex = page["example"]
+    out.append(section(ex["title"], "".join(f"<p>{esc(x)}</p>" for x in ex["body"])
+                       + f'<p>Source: <a href="{esc(ex["source"]["to"])}">{esc(ex["source"]["label"])}</a></p>'))
+    cta = page["cta"]
+    closing = section(cta["title"], f"<p>{esc(cta['body'])}</p>" + '<p><a href="/contact">Talk to Our Team</a></p>')
     return out, closing
 
 
@@ -230,7 +265,7 @@ async def _find_blog(db, slug):
 async def _static_body(p: str, r: dict, base: str, db, seo: dict):
     kind = r.get("kind")
     extra_ld = [] if p == "/" else [breadcrumb_ld(p, base)]
-    parts = [_crumbs_html(p), f"<h1>{esc(r['title'])}</h1>"]
+    parts = [_crumbs_html(p), f"<h1>{esc(r.get('h1') or r['title'])}</h1>"]
 
     if kind == "home":
         site = await db.site.find_one({"key": "content"}, {"_id": 0}) or {}
@@ -258,12 +293,15 @@ async def _static_body(p: str, r: dict, base: str, db, seo: dict):
         else:
             for para in INTRO.get(p, [r["description"]]):
                 parts.append(f"<p>{esc(para)}</p>")
+            if p == PRICING_PAGE["path"]:
+                pricing_sections, closing = _pricing_sections(PRICING_PAGE)
+                parts += pricing_sections
         faqs = FAQS.get(p)
         if faqs:
             parts.append(_faq_html(faqs))
             extra_ld.append(faq_ld(faqs))
         parts.append(closing)
-        if kind in ("service", "location"):
+        if kind in ("service", "location") or city:
             extra_ld.append({"@context": "https://schema.org", "@type": "Service", "name": r["title"],
                              "description": r["description"],
                              "serviceType": "Managed IT Services" if city else r["title"],

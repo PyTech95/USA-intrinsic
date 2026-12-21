@@ -5,8 +5,8 @@ import { ArrowRight } from "lucide-react";
 
 export const C = { navy: "#00388e", royal: "#1e56b8", sky: "#8fb4e6", pale: "#dbe7f5", ice: "#eef3fa", sage: "#7c9484", moss: "#4d6d5c", cream: "#e8e4d8", gold: "#f2a91c", white: "#ffffff" };
 
-export const AiEyebrow = ({ children, light = false, className = "" }) => (
-  <p className={`ai-eyebrow ${light ? "ai-eyebrow--light" : ""} ${className}`}><span className="ai-eyebrow-rule" />{children}</p>
+export const AiEyebrow = ({ children, light = false, className = "", as: Tag = "p" }) => (
+  <Tag className={`ai-eyebrow ${light ? "ai-eyebrow--light" : ""} ${className}`}><span className="ai-eyebrow-rule" />{children}</Tag>
 );
 
 export const GoldBtn = ({ children, to, testId, className = "" }) => {
