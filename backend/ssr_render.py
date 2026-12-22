@@ -176,7 +176,7 @@ async def render(path: str, host: str, db, seo: dict, template: str) -> dict:
         slug = p.split("/case-studies/", 1)[1]
         cs = await _find_by_slug(db.case_studies, slug, include_prev=True)
         if cs:
-            return _dynamic_page(template, base, p, _case_study_view(cs, base))
+            return _dynamic_page(template, base, p, _case_study_view(cs, base), crumbs_ld=_trail_ld(_case_trail(cs), base))
 
     # 6) dynamic blog posts (published only)
     if p.startswith("/blog/"):
@@ -387,6 +387,14 @@ def fit_title(title: str, limit: int = 60) -> str:
     return t + brand if COMPANY not in t and len(t + brand) <= limit else t
 
 
+def og_title(title: str) -> str:
+    """Title printed on a link-share image. The image carries the logo, so a company name at
+    the end of the page title ("... | Intrinsic Technology Group") is not printed again."""
+    t = (title or "").strip()
+    short = re.sub(r"\s*[|\u2013\u2014-]\s*" + re.escape(COMPANY) + r"\s*$", "", t).strip()
+    return short or t
+
+
 def fit_description(text: str, limit: int = 155) -> str:
     """At most `limit` characters: whole sentences if they fill enough of it, otherwise cut at
     the last whole word with an ellipsis. Same rule as frontend/src/lib/seoText.js."""
@@ -410,12 +418,55 @@ def _dynamic_page(template, base, p, view, crumbs_ld=None):
     return {"status": 200, "html": _inject_body(html, body), "content_type": "text/html; charset=utf-8"}
 
 
+def _case_blocks_html(blocks) -> str:
+    """Paragraphs, lists and tables of one case-study section (see `sections` in
+    scripts/seed_managed_it_transition_case_study.py)."""
+    out = []
+    for b in blocks or []:
+        kind = b.get("type")
+        if kind == "p":
+            out.append(f"<p>{esc(b.get('text'))}</p>")
+        elif kind == "list":
+            tag = "ol" if b.get("ordered") else "ul"
+            items = "".join(
+                f"<li><strong>{esc(it.get('lead'))}:</strong> {esc(it.get('text'))}</li>" if isinstance(it, dict) else f"<li>{esc(it)}</li>"
+                for it in b.get("items") or [])
+            out.append(f"<{tag}>{items}</{tag}>")
+        elif kind == "table":
+            head = "".join(f'<th scope="col">{esc(c)}</th>' for c in b.get("columns") or [])
+            rows = "".join(
+                "<tr>" + "".join(f'<th scope="row">{esc(c)}</th>' if i == 0 else f"<td>{esc(c)}</td>" for i, c in enumerate(row)) + "</tr>"
+                for row in b.get("rows") or [])
+            out.append(f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>")
+    return "".join(out)
+
+
+def _case_sections_html(cs) -> list:
+    """A case study written as free sections (overview, then the full case study): headings at
+    the level the page uses, then the closing call to action, related pages and company note."""
+    out = []
+    for sec in cs.get("sections") or []:
+        level = min(max(int(sec.get("level") or 2), 2), 4)
+        anchor = f' id="{esc(sec["id"])}"' if sec.get("id") else ""
+        out.append(f"<h{level}{anchor}>{esc(sec.get('heading'))}</h{level}>" + _case_blocks_html(sec.get("blocks")))
+    cta = cs.get("cta") or {}
+    if cta.get("title"):
+        out.append(f'<h2>{esc(cta["title"])}</h2><p><a href="{esc(cta.get("to") or "/contact")}">{esc(cta.get("link_text"))}</a> {esc(cta.get("text"))}</p>')
+    if cs.get("related"):
+        links = "".join(f'<li><a href="{esc(r["to"])}">{esc(r["label"])}</a></li>' for r in cs["related"] if r.get("to") and r.get("label"))
+        out.append(f'<nav aria-label="Related pages"><ul>{links}</ul></nav>')
+    if cs.get("about"):
+        out.append(f"<h2>About {esc(COMPANY)}</h2><p>{esc(cs['about'])}</p>")
+    return out
+
+
 def _case_study_view(cs, base):
     slug = _slug(cs.get("title", ""))
     title = fit_title(cs.get("seo_title") or cs.get("title"))
     desc = fit_description(cs.get("seo_description") or cs.get("geo_summary") or cs.get("summary") or str(cs.get("body") or ""))
     og = cs.get("og_image") or f"{base}/api/og/case-studies/{slug}.png"
-    sec = [_crumbs_html(f"/case-studies/{slug}"), f"<h1>{esc(cs.get('title'))}</h1>"]
+    crumbs = " / ".join(f'<a href="{path}">{esc(name)}</a>' for path, name in _case_trail(cs))
+    sec = [f'<nav aria-label="Breadcrumb">{crumbs}</nav>', f"<h1>{esc(cs.get('title'))}</h1>"]
     if cs.get("stat"):
         sec.append(f"<p><strong>{esc(cs['stat'])}</strong></p>")
     for para in _paras(cs.get("body")):
@@ -426,10 +477,12 @@ def _case_study_view(cs, base):
         sec.append("<h2>The Solution and Impact</h2>" + "".join(f"<p>{esc(x)}</p>" for x in _paras(cs["approach"])))
     if cs.get("results"):
         sec.append("<h2>Results</h2><ul>" + "".join(f"<li>{esc(x)}</li>" for x in cs["results"]) + "</ul>")
+    if cs.get("sections"):
+        sec += _case_sections_html(cs)
     if cs.get("quote"):
         sec.append(f"<blockquote><p>{esc(cs['quote'])}</p>{('<cite>' + esc(cs.get('quote_author')) + '</cite>') if cs.get('quote_author') else ''}</blockquote>")
     sec.append(_nav_and_contact(base))
-    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": cs.get("seo_title") or cs.get("title"),
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": cs.get("title") or cs.get("seo_title"),
            "description": desc, "image": og, "author": {"@type": "Organization", "name": ORG["name"]},
            "publisher": {"@type": "Organization", "name": ORG["name"]}, "articleSection": cs.get("tag") or None,
            "mainEntityOfPage": base + f"/case-studies/{slug}"}]
@@ -441,10 +494,22 @@ def _article_trail(post):
     return [("/", "Home"), ("/resources", ROUTES["/resources"]["label"]), (f"/blog/{_blog_slug(post)}", post.get("title") or "Article")]
 
 
-def _article_crumbs_ld(post, base):
+def _trail_ld(trail, base):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": name, "item": base + path}
-                                for i, (path, name) in enumerate(_article_trail(post))]}
+                                for i, (path, name) in enumerate(trail)]}
+
+
+def _article_crumbs_ld(post, base):
+    return _trail_ld(_article_trail(post), base)
+
+
+def _case_trail(cs):
+    """Case studies sit under Resources and Insights, like articles (/case-studies itself is not
+    a page; it redirects to /resources): Home / Resources and Insights / <title>. The title is
+    the real one, not rebuilt from the address ("Managed It Transition ...")."""
+    return [("/", "Home"), ("/resources", ROUTES["/resources"]["label"]),
+            (f"/case-studies/{_slug(cs.get('title', ''))}", cs.get("title") or "Case Study")]
 
 
 def _blog_view(post, base):

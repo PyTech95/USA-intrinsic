@@ -22,6 +22,10 @@ three things live only in the database and are corrected here, once (see apply_b
   logo on some pages (they would keep the old logo on screen after the release);
 - the misspelling "Intrrinsic" in visible content.
 Every document is copied to `content_backups` before it is changed or removed.
+
+Case studies (Dec 2026): the live site was seeded once, so a case study supplied later is added
+here (see insert_case_study). It is added at the end of the list and only if no case study with
+the same address exists; an existing one is never changed.
 """
 from __future__ import annotations
 import logging
@@ -36,6 +40,7 @@ from scripts.seed_cybersecurity_article import ARTICLE as CYBERSECURITY_ARTICLE
 from scripts.seed_change_it_provider_article import ARTICLE as CHANGE_PROVIDER_ARTICLE
 from scripts.seed_wealth_management_cybersecurity_article import ARTICLE as WEALTH_MANAGEMENT_ARTICLE
 from scripts.seed_managed_vs_co_managed_article import ARTICLE as MANAGED_VS_CO_MANAGED_ARTICLE
+from scripts.seed_managed_it_transition_case_study import CASE_STUDY as MANAGED_IT_TRANSITION_CASE_STUDY
 
 logger = logging.getLogger(__name__)
 
@@ -305,11 +310,41 @@ async def apply_full_name_everywhere(db, key: str) -> str:
     return ", ".join(f"{name}: {n}" for name, n in counts.items())
 
 
+def _case_slug(title: str) -> str:
+    """Same rule as the page address of a case study (frontend/src/lib/slug.js)."""
+    return re.sub(r"[^a-z0-9]+", "-", (title or "").lower().replace("&", "and")).strip("-")
+
+
+async def insert_case_study(db, case_study: dict) -> str:
+    """Add a case study at the end of the list unless one with the same address is there already
+    (by its title or one of its earlier titles). An existing case study is left exactly as it is."""
+    slug = _case_slug(case_study["title"])
+    async for existing in db.case_studies.find({}, {"title": 1, "previous_titles": 1}):
+        titles = [existing.get("title") or "", *(existing.get("previous_titles") or [])]
+        if slug in {_case_slug(t) for t in titles}:
+            return "already present"
+    last = await db.case_studies.find_one({}, {"_id": 0, "order": 1}, sort=[("order", -1)])
+    doc = {
+        **case_study,
+        "id": str(uuid.uuid4()),
+        "order": (last["order"] + 1) if last and isinstance(last.get("order"), int) else 0,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+    await db.case_studies.insert_one(doc)
+    return "inserted"
+
+
+async def apply_managed_it_transition_case_study(db, key: str) -> str:
+    return await insert_case_study(db, MANAGED_IT_TRANSITION_CASE_STUDY)
+
+
 # (update key, coroutine). Add new entries at the end; never reuse a key.
 DATA_UPDATES = [
     ("brand-intrinsic-technology-group-v1", apply_brand_update),
     ("article-covers-v1", apply_article_covers),
     ("brand-full-name-everywhere-v2", apply_full_name_everywhere),
+    # 22 Dec 2026 release: case study "Managed IT Transition and Client Onboarding", supplied by the client.
+    ("case-study-managed-it-transition-v1", apply_managed_it_transition_case_study),
 ]
 
 

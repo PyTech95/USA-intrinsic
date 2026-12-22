@@ -26,6 +26,10 @@ SLUG = "choosing-it-services-partner"
 # articles 03, 04 and 05, registered on 15 Dec 2026
 DEC_2026_ARTICLES = ["article-when-to-change-it-service-provider-v1", "article-cybersecurity-wealth-management-firms-v1",
                      "article-managed-it-vs-co-managed-it-v1"]
+# database updates that are not articles, in the order they run (the last one adds the
+# "Managed IT Transition and Client Onboarding" case study, 22 Dec 2026)
+DATA_UPDATE_KEYS = ["brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2",
+                    "case-study-managed-it-transition-v1"]
 
 
 def run(coro):
@@ -49,7 +53,7 @@ class TestArticleUpdate:
         first, second, posts, second_article = run(go())
         assert first == ["article-choosing-it-services-partner-v1", "article-cybersecurity-managed-it-v1",
                          "article-choosing-it-services-partner-v2", *DEC_2026_ARTICLES,
-                         "brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2"] and second == []
+                         *DATA_UPDATE_KEYS] and second == []
         assert len(posts) == 1
         post = posts[0]
         assert post["published"] is True and post["order"] == 3
@@ -96,7 +100,7 @@ class TestArticleUpdate:
             return first, second, await db.blogs.find({}).to_list(10), await db.content_backups.find({}).to_list(10)
         first, second, posts, backups = run(go())
         assert first == ["article-choosing-it-services-partner-v2", *DEC_2026_ARTICLES,
-                         "brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2"] and second == []
+                         *DATA_UPDATE_KEYS] and second == []
         partner = [p for p in posts if p["title"] == ARTICLE["title"]]
         assert len(partner) == 1 and len(posts) == 4                   # replaced in place, not duplicated; three new articles added
         post = partner[0]

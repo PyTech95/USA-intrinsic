@@ -831,7 +831,7 @@ async def _with_boot_data(html: str, path: str) -> str:
 
 @api_router.get("/og/page.png")
 async def og_page(title: str = "Intrinsic Technology Group", label: str = "Intrinsic Technology Group"):
-    data = await asyncio.to_thread(_render_og, title[:160], label[:70])
+    data = await asyncio.to_thread(_render_og, ssr_render.og_title(title)[:160], label[:70])
     return Response(content=data, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
 
 @api_router.get("/og/default.png")
@@ -927,7 +927,8 @@ async def og_image(coll: str, slug: str):
                  or _slugify_py(x.get("title", "")) == slug or x.get("id") == slug), None)
     if not item:
         raise HTTPException(status_code=404, detail="Not found")
-    title = item.get("seo_title") or item.get("title") or "Intrinsic Technology Group"
+    # the logo is on the image, so the company name at the end of an SEO title is not printed twice
+    title = ssr_render.og_title(item.get("seo_title") or item.get("title") or "Intrinsic Technology Group")
     label = item.get("category") or item.get("tag") or ("Article" if cname == "blogs" else "Case Study")
     data = await asyncio.to_thread(_render_og, title, label)
     return Response(content=data, media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})

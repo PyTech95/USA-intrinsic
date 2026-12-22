@@ -259,3 +259,29 @@ Approved by the client on 20 Dec 2026 (design PDFs sent the same day).
 - **Visual editor:** if saved visual edits target the hero heading of the eight service pages by position, they may now
   land on the new H1 label. After deploy, open those pages with `?edit=1` and check the hero; remove or re-save any
   edit that moved.
+
+## Release notes — Case study: Managed IT Transition and Client Onboarding (Dec 2026)
+
+- New page `/case-studies/managed-it-transition-and-client-onboarding`, from the client's two Word documents for the
+  same case study (an abridged overview and the full version). Both are on one page: the overview first, the full case
+  study below it with its six tables. Wording is the client's. "ITG" is written as "Intrinsic Technology Group", and
+  the company paragraph appears once, in the About block. It describes a representative engagement, so it shows no
+  result figures.
+- Content: `backend/scripts/seed_managed_it_transition_case_study.py` (new field `sections`). Cover picture:
+  `frontend/public/images/cases/case-managed-it-transition.webp`.
+- Page: `frontend/src/pages/CaseStudy.jsx` shows `sections` (paragraphs, lists, tables; on phones a table becomes one
+  card per row), a closing call to action and related links. A case study without `sections` looks as before.
+- Page source: `backend/ssr_render.py` writes the same sections, tables included. For every case study the breadcrumb
+  is now Home / Resources and Insights / the real title (it was rebuilt from the address, for example "Managed It
+  Transition ..."), and the Article headline is the title shown on the page.
+- Link-share images (`/api/og/...`) no longer print "| Intrinsic Technology Group" after the title, because the logo is
+  already on the image. This also tidies the share images of the three articles whose SEO title ends with the name.
+- **One-time database update** (`backend/content_updates.py`, key `case-study-managed-it-transition-v1`, runs once at
+  backend start, logged as `Content update case-study-managed-it-transition-v1 applied (inserted)`): adds the case
+  study at the end of the list, unless one with the same address is already there. No existing case study is changed
+  and nothing is removed.
+- Admin: the case-study form does not show `sections`. Saving other fields there keeps them. To change the section
+  text, change the script and register it under a new update key.
+- Deploy: rebuild the frontend, restart the backend, then **re-run the prerender** so the new address is included.
+  The sitemap goes from 56 to 57 addresses.
+- Unit tests: `cd backend && python -m pytest tests/test_managed_it_transition_case_study.py tests/test_content_updates.py -n 0`.
