@@ -18,7 +18,10 @@
   };
   const getJson = async (url) => {
     const answer = await fetch(url, { headers: { Accept: "application/json" }, credentials: "omit" });
-    if (!answer.ok) throw new Error(String(answer.status));
+    if (!answer.ok) {
+      await answer.body?.cancel();          // an answer nobody reads would keep its request open
+      throw new Error(String(answer.status));
+    }
     return answer.json();
   };
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -32,7 +35,9 @@
     "service desk": "The queue, the chat and security reports",
     "account manager": "Their clients, approvals and reports",
     "administrator": "Organizations, users, publishing and the audit log",
+    "super administrator": "Everything, and the accounts of the administrators",
   };
+  const OWN = "your own work email";   // a demo set up for named people: their addresses are never shown here
   const IN_THE_FILMS = { "employee": "R. Gomez" };      // the person the phone app film signs in as
 
   function pick(people, kind, role) {
@@ -42,7 +47,7 @@
   function named(person, as) {
     return [el("b", { text: person.name }), `, ${as}`];
   }
-  function fillWho(people) {
+  function fillWho(people, ownAddress) {
     const manager = pick(people, "client", "manager");
     const employee = pick(people, "client", "employee");
     const technician = pick(people, "staff", "service desk");
@@ -50,11 +55,13 @@
     const set = (key, parts) => { const node = $(`[data-who="${key}"]`); if (node && parts) node.replaceChildren(...parts); };
     if (manager) set("portal", ["Sign in as ", ...named(manager, "manager.")]);
     if (technician && administrator) set("staff", ["Sign in as ", ...named(technician, "technician, or "), ...named(administrator, "administrator.")]);
+    else if (ownAddress) set("staff", [`Sign in with ${OWN}.`]);
     if (employee) set("phone", ["Sign in as ", ...named(employee, "employee.")]);
     const names = { manager, employee, technician, administrator };
     for (const node of $$("[data-who-name]")) {
       const person = names[node.dataset.whoName];
       if (person) node.textContent = `as ${person.name}`;
+      else if (ownAddress && ["technician", "administrator"].includes(node.dataset.whoName)) node.textContent = `with ${OWN}`;
     }
   }
   async function people() {
@@ -64,7 +71,9 @@
       const options = await getJson("/api/v1/auth/options");
       const list = options.demo_mode ? options.demo_accounts ?? [] : [];
       if (!list.length) throw new Error("no sample people");
-      fillWho(list);
+      const ownAddress = Boolean(options.demo_mode && options.own_address_accounts);
+      fillWho(list, ownAddress);
+      if (ownAddress) for (const node of $$("[data-own-address]")) node.hidden = false;
       if (!table) return;
       const body = $("tbody", table);
       // The roles keep it a table for screen readers where the narrow layout shows it as a list.
@@ -74,7 +83,7 @@
         cell(p.name), cell(p.role_label), cell(GOOD_FOR[p.role_label.toLowerCase()] ?? ""),
       ])));
       group("Sample Client LLC, in the portal and the phone app"); rows("client");
-      group("Staff, in the staff console"); rows("staff");
+      if (list.some((p) => p.kind === "staff")) { group("Staff, in the staff console"); rows("staff"); }
       table.hidden = false;
       note.textContent = "Invented people of an invented company. The same list is on every sign-in screen.";
     } catch {

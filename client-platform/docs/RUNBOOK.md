@@ -90,12 +90,13 @@ sudo sed -i 's/portal\.example\.com/<portal host>/g' /etc/nginx/sites-available/
 sudo ln -s /etc/nginx/sites-available/client-portal /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 
-# 6. The first administrator of the staff console
+# 6. The first super administrator of the staff console
 sudo -u clientplatform bash -c 'set -a; . /etc/client-platform/api.env; set +a; \
   cd /var/www/client-platform/current/api && /var/www/client-platform/venv/bin/python -m app.manage \
   create-admin --email name@company.com --name "Full Name"'
 # That person opens https://<portal host>/staff, signs in with a code sent to that address,
 # sets up the authenticator app, and invites everyone else from the staff console.
+# Only a super administrator can make administrators. Make a second super administrator soon.
 
 # 7. The nightly backup: section 7
 ```
@@ -236,7 +237,8 @@ The sample requests then take the next free request numbers.
 own, `deploy/render/` holds a Docker image and a small server that serve the API, the portal,
 the phone app's browser preview and a start page for reviewers from one address, with the
 sample data kept in memory. It is for looking at, never for real data. How to put it up, its
-settings and how to check it: `deploy/render/README.md`.
+settings and how to check it: `deploy/render/README.md`. It can be set up for named people,
+who then sign in to the staff console with their own work email (`DEMO_STAFF_ACCOUNTS`).
 
 **Store review account.** Apple and Google sign in to the app during a review. Set
 `REVIEW_ACCOUNT_EMAIL` (a mailbox that exists) and a `REVIEW_ACCOUNT_CODE` of six digits of your own choice, add the sample

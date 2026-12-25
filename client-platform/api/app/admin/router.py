@@ -415,6 +415,7 @@ class StaffInviteIn(BaseModel):
 
 class StaffUserPatch(BaseModel):
     name: Line | None = Field(default=None, min_length=2, max_length=120)
+    email: Email | None = None            # the sign-in address: a super administrator only
     role: str | None = None
     scope: Literal["org", "locations"] | None = None
     location_ids: list[str] | None = None
@@ -426,8 +427,7 @@ async def _target(svc, ctx: Ctx, user_id: str) -> dict:
     user = await svc.db.users.find_one({"id": user_id, "deleted_at": None}, {"_id": 0})
     if not user:
         raise not_found("That user")
-    if user["kind"] == "staff" and not ctx.can("staff.admin"):
-        raise forbidden()
+    users.staff_may_touch(ctx, user)      # administrator and super administrator accounts: a super administrator only
     return user
 
 
@@ -469,22 +469,21 @@ async def invite_user(body: StaffInviteIn, ctx: OrgEditor, svc: Svc):
 async def change_user(user_id: str, body: StaffUserPatch, ctx: OrgEditor, svc: Svc):
     user = await _target(svc, ctx, user_id)
     data = body.model_dump(exclude_unset=True)
+    email = data.pop("email", None)
+    if email and email != user["email"] and not ctx.can("staff.accounts"):
+        raise forbidden()                     # the sign-in address: a super administrator only
     if user["kind"] == "staff":
-        upd = {k: v for k, v in data.items() if k in ("name", "phone") and v is not None}
         if data.get("role") and data["role"] != user["role"]:
-            if data["role"] not in ("technician", "account_manager", "administrator"):
-                raise ApiError(400, "Please choose a role.", "bad_role")
-            if user["id"] == ctx.id:
-                raise ApiError(400, "You cannot change your own role.", "own_role")
-            upd["role"] = data["role"]
-            await audit(svc, "user.role_changed", actor=ctx, org_id=None, target=user_id,
-                        detail={"from": user["role"], "to": data["role"]})
-            await revoke_all(svc, user_id, reason="role_changed")
+            user = await users.change_staff_role(svc, actor=ctx, user=user, role=data["role"])
+        upd = {k: v for k, v in data.items() if k in ("name", "phone") and v is not None}
         upd["updated_at"] = now()
         await svc.db.users.update_one({"id": user_id}, {"$set": upd})
-        return public_user({**user, **upd})
+        user = {**user, **upd}
+        return public_user(await users.change_email(svc, actor=ctx, user=user, email=email) if email else user)
     org = await svc.db.organizations.find_one({"id": user["org_id"]}, {"_id": 0})
-    return public_user(await users.update_client(svc, org=org, actor=ctx, user=user, **data), org["name"])
+    user = await users.update_client(svc, org=org, actor=ctx, user=user, **data)
+    return public_user(await users.change_email(svc, actor=ctx, user=user, email=email) if email else user,
+                       org["name"])
 
 
 @router.post("/users/{user_id}/disable", response_model=UserOut)

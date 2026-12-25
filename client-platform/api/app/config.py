@@ -1,12 +1,47 @@
 """Settings for the client platform API. Every value comes from the environment (see .env.example)."""
+import re
 from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from .permissions import STAFF_ROLES
 
 COMPANY_NAME = "Intrinsic Technology Group"
 SAMPLE_ORG_SLUG = "sample-client"
 SAMPLE_EMAIL_DOMAIN = "sampleclient.example"
 STAFF_SAMPLE_DOMAIN = "staff.sampleclient.example"
+
+
+def parse_demo_staff(value: str) -> list[dict]:
+    """DEMO_STAFF_ACCOUNTS: staff accounts for named people in a demo, so they sign in with their
+    own address. Entries are separated by ';', the parts of an entry by '|':
+
+        address|Full name|role|job title        (the job title may be left out)
+
+    The role is one of the staff roles. A problem is reported by the number of the entry, never
+    by its text, so no address ends up in a log."""
+    out: list[dict] = []
+    seen: set[str] = set()
+    for n, raw in enumerate((e for e in value.split(";") if e.strip()), 1):
+        parts = [p.strip() for p in raw.split("|")]
+        if len(parts) not in (3, 4):
+            raise ValueError(f"DEMO_STAFF_ACCOUNTS, entry {n}: write address|name|role, or "
+                             "address|name|role|job title.")
+        email, name, role = parts[0].lower(), parts[1], parts[2]
+        if not re.fullmatch(r"[^@\s|;]+@[^@\s|;]+\.[^@\s|;]+", email):
+            raise ValueError(f"DEMO_STAFF_ACCOUNTS, entry {n}: the first part must be an email address.")
+        if not 2 <= len(name) <= 120:
+            raise ValueError(f"DEMO_STAFF_ACCOUNTS, entry {n}: the name must have 2 to 120 characters.")
+        if role not in STAFF_ROLES:
+            raise ValueError(f"DEMO_STAFF_ACCOUNTS, entry {n}: the role must be one of {', '.join(STAFF_ROLES)}.")
+        if email in seen:
+            raise ValueError(f"DEMO_STAFF_ACCOUNTS, entry {n}: that address is already in an earlier entry.")
+        seen.add(email)
+        title = parts[3][:120] if len(parts) == 4 and parts[3] else None
+        out.append({"email": email, "name": name, "role": role, "job_title": title})
+    if len(out) > 25:
+        raise ValueError("DEMO_STAFF_ACCOUNTS takes at most 25 entries.")
+    return out
 
 
 class Settings(BaseSettings):
@@ -41,6 +76,7 @@ class Settings(BaseSettings):
 
     demo_mode: bool = False
     demo_fixed_code: str = ""
+    demo_staff_accounts: str = ""   # demo only: staff accounts for named people (see parse_demo_staff)
     review_account_email: str = ""
     review_account_code: str = ""
 
@@ -74,6 +110,11 @@ class Settings(BaseSettings):
     def cookie_secure(self) -> bool:
         return not self.is_local
 
+    @property
+    def demo_staff(self) -> list[dict]:
+        """The named staff accounts of a demo. Empty outside demo mode, whatever the setting says."""
+        return parse_demo_staff(self.demo_staff_accounts) if self.demo_mode else []
+
     def check(self) -> None:
         """Refuse to start with a configuration that would be unsafe."""
         problems = []
@@ -92,6 +133,14 @@ class Settings(BaseSettings):
             if not self.portal_url.startswith("https://") or portal_host in ("", "localhost", "127.0.0.1"):
                 # Links in emails are built from it, and the live connection is only accepted from it.
                 problems.append("PORTAL_URL must be the https address of the portal, exactly as people open it.")
+        if self.demo_staff_accounts.strip():
+            if not self.demo_mode:
+                # These accounts sign in with the demo code. Outside a demo that must never happen.
+                problems.append("DEMO_STAFF_ACCOUNTS is only for a demo: set DEMO_MODE=true or leave it empty.")
+            try:
+                parse_demo_staff(self.demo_staff_accounts)
+            except ValueError as exc:
+                problems.append(str(exc))
         if self.review_account_email and not (len(self.review_account_code) == 6
                                               and self.review_account_code.isdigit()):
             # The code field of the apps takes six digits, like a real sign-in code.

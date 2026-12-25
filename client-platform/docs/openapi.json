@@ -3363,7 +3363,8 @@
         "enum": [
          "technician",
          "account_manager",
-         "administrator"
+         "administrator",
+         "super_administrator"
         ],
         "type": "string"
        }
@@ -3462,6 +3463,17 @@
    },
    "StaffUserPatch": {
     "properties": {
+     "email": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Email"
+     },
      "job_title": {
       "anyOf": [
        {
@@ -5513,7 +5525,7 @@
   },
   "/api/v1/auth/options": {
    "get": {
-    "description": "What the sign-in page needs before anyone is signed in. In demo mode it also lists the\nsample accounts (never a code), so a demo can be tried without typing an address.",
+    "description": "What the sign-in page needs before anyone is signed in. In demo mode it also lists the\nsample accounts (never a code), so a demo can be tried without typing an address. Accounts\nmade for named people are never listed: the page only learns that there are some.",
     "operationId": "sign_in_options_api_v1_auth_options_get",
     "responses": {
      "200": {

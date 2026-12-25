@@ -199,9 +199,12 @@ def build():
     api = create_app()
     films = (SITE / "media" / "manifest.json").is_file()
     squeezed = (PORTAL / "index.html.gz").is_file()
+    # How many staff accounts were set up for named people. The number only: never a name or an address.
+    named = len(api.state.svc.settings.demo_staff)
     print(json.dumps({"message": "review_demo", "address": os.environ.get("PORTAL_URL", ""),
                       "monthly_report_pdf": can_make_reports(), "films_and_documents": films,
-                      "files_kept_compressed": squeezed, "says_it_sleeps": SLEEPS}), flush=True)
+                      "files_kept_compressed": squeezed, "says_it_sleeps": SLEEPS,
+                      "staff_accounts_for_named_people": named}), flush=True)
 
     async def demo(scope, receive, send):
         path = scope.get("path", "")

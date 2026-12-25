@@ -25,8 +25,17 @@ def bad_code() -> ApiError:
                     "bad_code")
 
 
-def is_demo_account(svc: Services, email: str) -> bool:
-    return svc.settings.demo_mode and email.endswith(("@" + SAMPLE_EMAIL_DOMAIN, "@" + STAFF_SAMPLE_DOMAIN))
+def is_sample_address(email: str) -> bool:
+    return email.endswith(("@" + SAMPLE_EMAIL_DOMAIN, "@" + STAFF_SAMPLE_DOMAIN))
+
+
+def is_demo_account(svc: Services, email: str, user: dict | None = None) -> bool:
+    """Demo mode only (it cannot run in production): a sample address, or an account the demo
+    made for a named person (DEMO_STAFF_ACCOUNTS). Such an account carries the mark itself, so
+    it stays a demo account when its sign-in address is changed."""
+    if not svc.settings.demo_mode:
+        return False
+    return is_sample_address(email) or bool(user and user.get("demo"))
 
 
 async def is_review_account(svc: Services, user: dict | None) -> bool:
@@ -54,10 +63,10 @@ async def find_login_user(svc: Services, email: str) -> dict | None:
 async def request_code(svc: Services, email: str, ip: str | None) -> None:
     # Sample accounts in demo mode (never in production) are signed in again and again while
     # the product is shown, and no real mailbox is behind them, so their limit is wider.
-    demo = is_demo_account(svc, email)
+    user = await find_login_user(svc, email)
+    demo = is_demo_account(svc, email, user)
     await limit(svc, "otp-ip:" + svc.crypto.hash_ip(ip), 300 if demo else 20, 3600)
     await limit(svc, "otp:" + svc.crypto.hash_key(email), 120 if demo else svc.settings.otp_per_hour, 3600)
-    user = await find_login_user(svc, email)
     if not user:
         return
     code = svc.crypto.new_code()
@@ -66,8 +75,9 @@ async def request_code(svc: Services, email: str, ip: str | None) -> None:
         "id": new_id(), "email": email, "code_hash": svc.crypto.hash_code(email, code), "attempts": 0,
         "created_at": now(), "expires_at": now() + timedelta(minutes=svc.settings.otp_minutes)})
     if demo:
-        # Demo mode only (it cannot run in production): the code of a sample account goes to the
-        # log. No email is sent, because the sample addresses do not exist.
+        # Demo mode only (it cannot run in production): the code of a demo account goes to the
+        # log. No email is sent: the sample addresses do not exist, and a named person's own
+        # address must not get mail from a demo.
         logger.info("demo_sign_in_code", extra={"demo_code": code})
         return
     await svc.spawn(svc.mailer.send(
@@ -86,7 +96,7 @@ async def check_code(svc: Services, email: str, code: str, ip: str | None) -> di
     fixed_ok = False
     if await is_review_account(svc, user) and svc.crypto.same(code, s.review_account_code):
         fixed_ok = True
-    if user and is_demo_account(svc, email) and s.demo_fixed_code and svc.crypto.same(code, s.demo_fixed_code):
+    if user and is_demo_account(svc, email, user) and s.demo_fixed_code and svc.crypto.same(code, s.demo_fixed_code):
         fixed_ok = True
     if not fixed_ok:
         doc = await svc.db.otp_codes.find_one({"email": email}, {"_id": 0})
@@ -137,7 +147,7 @@ async def check_totp(svc: Services, user: dict, code: str, *, pending: bool, ip:
     secret = svc.crypto.decrypt(totp.get("secret_encrypted") or "")
     code = code.strip().replace(" ", "")
     s = svc.settings
-    if is_demo_account(svc, user["email"]) and s.demo_fixed_code and svc.crypto.same(code, s.demo_fixed_code):
+    if is_demo_account(svc, user["email"], user) and s.demo_fixed_code and svc.crypto.same(code, s.demo_fixed_code):
         return
     counter = svc.crypto.totp_counter(secret, code, totp.get("last_counter", 0)) if secret else None
     if counter is None or (not pending and not totp.get("enabled")):

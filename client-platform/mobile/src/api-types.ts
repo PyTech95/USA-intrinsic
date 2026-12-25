@@ -294,7 +294,8 @@ export interface paths {
         /**
          * Sign In Options
          * @description What the sign-in page needs before anyone is signed in. In demo mode it also lists the
-         *     sample accounts (never a code), so a demo can be tried without typing an address.
+         *     sample accounts (never a code), so a demo can be tried without typing an address. Accounts
+         *     made for named people are never listed: the page only learns that there are some.
          */
         get: operations["sign_in_options_api_v1_auth_options_get"];
         put?: never;
@@ -3676,7 +3677,7 @@ export interface components {
             /** Phone */
             phone?: string | null;
             /** Role */
-            role: ("employee" | "manager" | "executive") | ("technician" | "account_manager" | "administrator");
+            role: ("employee" | "manager" | "executive") | ("technician" | "account_manager" | "administrator" | "super_administrator");
             /**
              * Scope
              * @default org
@@ -3710,6 +3711,8 @@ export interface components {
         };
         /** StaffUserPatch */
         StaffUserPatch: {
+            /** Email */
+            email?: string | null;
             /** Job Title */
             job_title?: string | null;
             /** Location Ids */

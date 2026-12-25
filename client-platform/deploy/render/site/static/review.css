@@ -118,6 +118,7 @@ h3 { font: 700 1.125rem/1.35 var(--text); }
 .people { background: var(--ice); border-radius: 1.1rem; padding: clamp(1.25rem, 3vw, 2rem); }
 .people h3 { font: 700 1.35rem/1.2 var(--display); color: var(--royal); }
 .people-note { margin-top: 0.7rem; color: var(--muted); }
+.people-own { margin-top: 1rem; }
 .people-table { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: 0.97rem; }
 .people-table th { text-align: left; font: 500 0.7rem/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase;
   color: var(--muted); padding: 0 0.75rem 0.6rem 0; border-bottom: 1px solid var(--powder); }

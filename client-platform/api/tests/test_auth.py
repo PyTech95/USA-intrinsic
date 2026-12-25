@@ -403,6 +403,7 @@ async def test_sign_in_options_list_sample_accounts_only_in_demo_mode(client, wo
     await world.user(org, email=f"sarah@{SAMPLE_EMAIL_DOMAIN}")
     plain = (await client.get(f"{API}/auth/options")).json()
     assert plain == {"company_name": "Intrinsic Technology Group", "demo_mode": False, "demo_accounts": [],
+                     "own_address_accounts": False,
                      "microsoft": {"enabled": False, "client_id": None, "authority": plain["microsoft"]["authority"]}}
     app = create_app(make_settings(demo_mode=True, demo_fixed_code="246810"))
     demo_world = World(app)
@@ -415,3 +416,64 @@ async def test_sign_in_options_list_sample_accounts_only_in_demo_mode(client, wo
     assert demo["demo_accounts"] == [{"email": f"sarah@{SAMPLE_EMAIL_DOMAIN}", "name": "Sarah Patel", "kind": "client",
                                       "role_label": "Manager"}]
     assert "246810" not in str(demo)                                  # the code is never published
+    assert demo["own_address_accounts"] is False
+    # An account the demo made for a named person is never listed. The page only learns that there is one.
+    await demo_world.staff("super_administrator", email="nina.owner@named.example", name="Nina Owner", demo=True)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        named = (await c.get(f"{API}/auth/options")).json()
+    assert named["own_address_accounts"] is True and named["demo_accounts"] == demo["demo_accounts"]
+    assert "nina" not in str(named).lower()
+
+
+async def test_a_named_persons_demo_account_signs_in_with_the_demo_code_and_gets_no_email():
+    app = create_app(make_settings(demo_mode=True, demo_fixed_code="246810"))
+    app.state.svc.inline_tasks = True
+    await ensure_indexes(app.state.svc.db, True)
+    world = World(app)
+    secret = {"enabled": True, "secret_encrypted": app.state.svc.crypto.encrypt(pyotp.random_base32()),
+              "last_counter": 0}
+    named = await world.staff("administrator", email="raj.named@named.example", name="Raj Named", demo=True,
+                              totp=secret)
+    plain = await world.staff("administrator", email="other.admin@named.example", totp=secret)  # not the demo's
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        for _ in range(8):                                                  # the wider limit of a demo account
+            assert (await c.post(f"{API}/auth/email-code/request", json={"email": named["email"]})).status_code == 200
+        assert len(app.state.svc.mailer.outbox) == 0                        # a demo sends a named person no mail
+        r = await c.post(f"{API}/auth/email-code/verify", json={"email": named["email"], "code": "246810",
+                                                                "device": WEB})
+        assert r.json()["status"] == "totp_required"                        # staff always take the second step
+        done = await c.post(f"{API}/auth/totp/verify", json={"challenge_token": r.json()["challenge_token"],
+                                                             "code": "246810", "device": WEB})
+        assert done.status_code == 200 and done.json()["user"]["role"] == "administrator"
+        no = await c.post(f"{API}/auth/email-code/verify", json={"email": plain["email"], "code": "246810",
+                                                                 "device": WEB})
+        assert no.status_code == 400                            # the mark is on the account, not on the address
+    # Outside demo mode the mark does nothing at all.
+    real = create_app(make_settings(demo_mode=False, demo_fixed_code="246810"))
+    await ensure_indexes(real.state.svc.db, True)
+    marked = await World(real).staff("administrator", email="raj.named@named.example", demo=True, totp=secret)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=real), base_url="http://test") as c:
+        assert (await c.post(f"{API}/auth/email-code/verify", json={"email": marked["email"], "code": "246810",
+                                                                    "device": WEB})).status_code == 400
+
+
+def test_named_demo_accounts_are_refused_outside_a_demo_and_when_written_wrongly():
+    line = ("nina.owner@named.example|Nina Owner|super_administrator|Owner; "
+            "raj.named@named.example|Raj Named|administrator")
+    demo = Settings(env="local", demo_mode=True, demo_staff_accounts=line)
+    demo.check()
+    assert [(a["name"], a["role"], a["job_title"]) for a in demo.demo_staff] == [
+        ("Nina Owner", "super_administrator", "Owner"), ("Raj Named", "administrator", None)]
+    off = Settings(env="local", demo_mode=False, demo_staff_accounts=line)
+    assert off.demo_staff == []                                             # never used outside demo mode
+    with pytest.raises(RuntimeError, match="DEMO_STAFF_ACCOUNTS is only for a demo"):
+        off.check()
+    for bad, why in (("nina.owner@named.example|Nina Owner", "address\\|name\\|role"),
+                     ("not-an-address|Nina Owner|administrator", "email address"),
+                     ("nina.owner@named.example|N|administrator", "2 to 120"),
+                     ("nina.owner@named.example|Nina Owner|owner", "one of technician"),
+                     (line + ";NINA.owner@named.example|Nina Again|technician", "entry 3"),
+                     (";".join(f"p{i}@named.example|Person {i}|technician" for i in range(26)), "at most 25")):
+        with pytest.raises(RuntimeError, match=why) as failure:
+            Settings(env="local", demo_mode=True, demo_staff_accounts=bad).check()
+        assert "@" not in str(failure.value)                                # a problem never repeats an address

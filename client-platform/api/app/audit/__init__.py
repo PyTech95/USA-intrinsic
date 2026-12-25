@@ -3,7 +3,7 @@ from ..services import Services
 from ..util import new_id, now
 
 ACTIONS = {
-    "sign_in", "sign_in_failed", "sign_out", "user.invited", "user.role_changed", "user.removed",
+    "sign_in", "sign_in_failed", "sign_out", "user.invited", "user.role_changed", "user.email_changed", "user.removed",
     "user.disabled", "user.enabled", "user.second_factor_reset", "approval.decided", "document.downloaded",
     "ticket.status_changed", "ticket.merged", "notice.published", "advisory.published", "event.published",
     "feature.changed", "org.created", "org.updated", "settings.changed", "data.export",

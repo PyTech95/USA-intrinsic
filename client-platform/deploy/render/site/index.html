@@ -74,6 +74,8 @@
             <li>
               <h3>Choose a sample person</h3>
               <p>Every sign-in screen lists them. Choose one, then press Send me a code.</p>
+              <p data-own-address hidden>In the staff console, type your own work email instead. It was set
+                up for this demo.</p>
             </li>
             <li>
               <h3>Enter the demo code</h3>
@@ -96,6 +98,9 @@
             <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Role</th><th scope="col" role="columnheader">Good for looking at</th></tr></thead>
             <tbody role="rowgroup"></tbody>
           </table>
+          <p class="people-own" data-own-address hidden><strong>The staff console is your own team.</strong>
+            Sign in there with your own work email and the same demo code. Your addresses are not shown on
+            this page.</p>
         </div>
       </div>
     </section>
@@ -164,7 +169,10 @@
           <li data-sleeps hidden><strong>The demo rests when nobody uses it.</strong> After about 15 quiet
             minutes it goes to sleep. The next visit takes up to a minute to open, and the sample data starts
             fresh: anything you added is gone.</li>
-          <li><strong>No email leaves this demo.</strong> Sample people never receive mail, and invitations
+          <li data-own-address hidden><strong>The staff accounts carry your own names.</strong> They were set
+            up so the console looks like your office. The client, the requests and the messages they show
+            are still sample data.</li>
+          <li><strong>No email leaves this demo.</strong> Nobody receives mail from it, and invitations
             you send from the Users page are not delivered.</li>
           <li><strong>The phone app here is a preview.</strong> It runs the app's own code in your browser.
             Notifications on the lock screen, Face ID and voice notes belong to the installed app on an

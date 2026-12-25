@@ -11,7 +11,7 @@ article list.
 flowchart LR
   subgraph People
     C[Client user<br/>employee, manager, executive]
-    S[Staff<br/>service desk, account manager, administrator]
+    S[Staff<br/>service desk, account manager,<br/>administrator, super administrator]
   end
 
   subgraph Apps

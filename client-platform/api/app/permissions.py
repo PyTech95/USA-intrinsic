@@ -2,13 +2,16 @@
 (section 7 of the build brief). The apps hide what a role cannot use; hiding is never the control."""
 
 CLIENT_ROLES = ("employee", "manager", "executive")
-STAFF_ROLES = ("technician", "account_manager", "administrator")
+STAFF_ROLES = ("technician", "account_manager", "administrator", "super_administrator")
+# The two senior staff roles. Only a super administrator may give, change or take them away.
+SENIOR_STAFF_ROLES = ("administrator", "super_administrator")
 ROLE_RANK = {"employee": 1, "manager": 2, "executive": 3}
 
 _ALL_CLIENT = set(CLIENT_ROLES)
 _LEADS = {"manager", "executive"}
 _ALL_STAFF = set(STAFF_ROLES)
-_AM_ADMIN = {"account_manager", "administrator"}
+_ADMINS = set(SENIOR_STAFF_ROLES)
+_AM_ADMIN = {"account_manager"} | _ADMINS
 
 CLIENT_CAPS: dict[str, set[str]] = {
     "ticket.create": _ALL_CLIENT,            # create a request, add photo, video, voice note
@@ -38,8 +41,10 @@ STAFF_CAPS: dict[str, set[str]] = {
     "staff.orgs.read": _ALL_STAFF,           # see organizations and their users
     "staff.users.manage": _AM_ADMIN,         # manage the users of client organizations
     "staff.reports": _AM_ADMIN,
-    "staff.admin": {"administrator"},        # create organizations, feature switches, staff users, settings
-    "staff.audit": {"administrator"},
+    "staff.admin": _ADMINS,                  # create organizations, feature switches, staff users, settings
+    "staff.audit": _ADMINS,
+    # Administrator and super administrator accounts, and the sign-in email of any user.
+    "staff.accounts": {"super_administrator"},
 }
 
 DOCUMENT_CATEGORY_CAP = {

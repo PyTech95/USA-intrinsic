@@ -31,7 +31,11 @@ CODE = os.environ.get("DEMO_CODE", "")
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 ARGS = ["--no-sandbox", "--no-proxy-server", "--disable-background-networking", "--disable-component-update", "--disable-sync",
         "--no-first-run", "--autoplay-policy=no-user-gesture-required", "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"]
-COLLEAGUE, EMPLOYEE, TECHNICIAN = "m.chen@sampleclient.example", "r.gomez@sampleclient.example", "michael.r@staff.sampleclient.example"
+COLLEAGUE, EMPLOYEE = "m.chen@sampleclient.example", "r.gomez@sampleclient.example"
+# The technician of the demo. A demo set up for named people (DEMO_STAFF_ACCOUNTS) has other staff:
+# name the technician in the environment.
+TECHNICIAN = os.environ.get("TECHNICIAN_EMAIL", "michael.r@staff.sampleclient.example")
+TECHNICIAN_NAME = os.environ.get("TECHNICIAN_NAME", "Michael R.")
 errors = []
 
 
@@ -83,7 +87,19 @@ def main():
         review = one_browser.new_page(); watch(review, "start page")
         review.goto(BASE + "/review")
         expect(review.get_by_role("heading", level=1, name="Client app, portal and staff console")).to_be_visible()
-        expect(review.locator("[data-people] tbody tr:not(.group)")).to_have_count(8, timeout=15000)
+        options = review.request.get(API + "/auth/options").json()
+        listed, own_address = options["demo_accounts"], options["own_address_accounts"]
+        assert "@" not in str([a for a in listed if a["kind"] == "staff" and not a["email"].endswith(".example")]), "a real address is listed"
+        expect(review.locator("[data-people] tbody tr:not(.group)")).to_have_count(len(listed), timeout=15000)
+        if own_address:      # a demo set up for named people: the page says so, and shows none of their addresses
+            expect(review.locator('[data-who="staff"]')).to_have_text("Sign in with your own work email.")
+            expect(review.locator("[data-own-address]:visible")).to_have_count(3)
+            shown = review.locator("body").inner_text()
+            assert not [a for a in shown.split() if "@" in a], "the start page shows an email address"
+        else:
+            assert len(listed) >= 8 and sum(a["kind"] == "staff" for a in listed) == 3, listed   # the three sample staff
+            expect(review.locator('[data-who="staff"]')).to_contain_text(TECHNICIAN_NAME)
+            expect(review.locator("[data-own-address]:visible")).to_have_count(0)
         expect(review.locator('[data-who="portal"]')).to_contain_text("Sarah Patel")
         expect(review.locator('[data-who="phone"]')).to_contain_text("R. Gomez")
         assert review.locator("[data-phone-door]").get_attribute("href") == "/review/phone"
@@ -114,7 +130,7 @@ def main():
         wide = small.evaluate("() => document.documentElement.scrollWidth - document.documentElement.clientWidth")
         assert wide <= 0, f"the start page scrolls sideways by {wide} px at 390 px"
         narrow.close()
-        step(f"start page: sample people, three ways in, {'films and documents' if has_media else 'no films in this copy'}; {len(set(linked))} files answer; no sideways scroll at 390 px")
+        step(f"start page: {'sample clients and own-address staff' if own_address else 'sample people'}, three ways in, {'films and documents' if has_media else 'no films in this copy'}; {len(set(linked))} files answer; no sideways scroll at 390 px")
 
         # ------------------------------------------------------------- 2. two people in one browser
         portal = one_browser.new_page(); watch(portal, "portal")
@@ -150,7 +166,7 @@ def main():
         detail = call(f"/tickets/{ticket_id}", token=staff)
         assert detail["source"] == "app" and detail["requester"]["name"] == "R. Gomez", detail["requester"]
         call(f"/staff/tickets/{ticket_id}/assign-me", {}, token=staff)
-        at_once(app.get_by_text("Michael R.").locator("visible=true").first, "The technician's name on the request")
+        at_once(app.get_by_text(TECHNICIAN_NAME).locator("visible=true").first, "The technician's name on the request")
         tid("open-chat").click()
         call(f"/tickets/{ticket_id}/messages", {"text": "Please switch the printer off and on again."}, token=staff)
         at_once(app.get_by_text("Please switch the printer off and on again.").locator("visible=true").first, "The technician's message")

@@ -25,6 +25,10 @@ API = os.environ.get("API_URL", "http://127.0.0.1:8100") + "/api/v1"
 CODE = os.environ.get("DEMO_CODE", "")
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 SHOTS = os.environ.get("SHOTS", "")
+# The technician of the demo. A demo set up for named people (DEMO_STAFF_ACCOUNTS) has other staff:
+# name the technician in the environment.
+TECHNICIAN = os.environ.get("TECHNICIAN_EMAIL", "michael.r@staff.sampleclient.example")
+TECHNICIAN_NAME = os.environ.get("TECHNICIAN_NAME", "Michael R.")
 ARGS = ["--no-sandbox", "--no-proxy-server", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--no-first-run",
         "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1"]
 
@@ -112,7 +116,7 @@ def main():
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=CHROME, args=ARGS)
-        staff = api_token("michael.r@staff.sampleclient.example")
+        staff = api_token(TECHNICIAN)
 
         # ------------------------------------------------------------------ employee
         emp = App(browser, "employee")
@@ -148,7 +152,7 @@ def main():
         # the service desk takes it; the app follows without a refresh
         call(f"/staff/tickets/{ticket_id}/assign-me", {}, token=staff)
         emp.go(f"/requests/{ticket_id}")
-        emp.see("Michael R.", timeout=20000)
+        emp.see(TECHNICIAN_NAME, timeout=20000)
         emp.see("Assigned")
         step("live tracking: the request shows the technician after it is assigned")
 
