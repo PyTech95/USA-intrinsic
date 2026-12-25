@@ -190,3 +190,49 @@ describe("approval", () => {
     expect(screen.queryByRole("button", { name: "Decline" })).not.toBeInTheDocument();
   });
 });
+
+describe("staff accounts", () => {
+  const person = (id: string, name: string, role: string, role_label: string) => ({ id, name, email: `${id}@example.test`, kind: "staff", role, role_label, scope: "org", location_ids: [], status: "active", second_factor: true, org_id: null, last_login_at: null });
+  const TEAM = [person("desk", "Desk Person", "technician", "Service Desk"), person("admin2", "Other Admin", "administrator", "Administrator"), person("boss", "Top Boss", "super_administrator", "Super administrator")];
+  const staffMe = (who: ReturnType<typeof person>, caps: string[]) => ({ user: who, org: null, support: { phone: null, phone_label: "Call us", hours_label: null }, caps, notification_prefs: {}, unread_notifications: 0, approvals_waiting: 0, company_name: "Intrinsic Technology Group", demo_mode: false });
+  const ADMIN_CAPS = ["staff.tickets", "staff.kb", "staff.publish", "staff.orgs.read", "staff.users.manage", "staff.reports", "staff.admin", "staff.audit"];
+  const open = (who: ReturnType<typeof person>, caps: string[], extra: Record<string, Handler> = {}) =>
+    setup("/staff/users", { "GET /me": () => staffMe(who, caps), "GET /staff/orgs": () => ({ items: [] }), "GET /staff/users": () => TEAM, ...extra });
+
+  it("gives an administrator no way to change an administrator, or to make one", async () => {
+    const user = open(person("admin1", "First Admin", "administrator", "Administrator"), ADMIN_CAPS);
+    await user.click(await screen.findByRole("tab", { name: "Staff users" }));
+    expect(await screen.findByRole("button", { name: "Actions for Desk Person" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Actions for Other Admin" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Actions for Top Boss" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Add a staff user" }));
+    const roles = within(await screen.findByRole("dialog")).getAllByRole("option").map((o) => o.textContent);
+    expect(roles).toEqual(["Service Desk", "Account manager"]);
+  });
+
+  it("lets a super administrator change the email a staff user signs in with", async () => {
+    const boss = TEAM[2];
+    const user = open(boss, [...ADMIN_CAPS, "staff.accounts"], { "PATCH /staff/users/admin2": (call) => ({ ...TEAM[1], ...(call.body as object) }) });
+    await user.click(await screen.findByRole("tab", { name: "Staff users" }));
+    const trigger = await screen.findByRole("button", { name: "Actions for Other Admin" });
+    trigger.focus();
+    await user.keyboard("{Enter}");
+    await user.click(await screen.findByRole("menuitem", { name: "Edit" }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getAllByRole("option").map((o) => o.textContent)).toEqual(["Service Desk", "Account manager", "Administrator", "Super administrator"]);
+    const email = within(dialog).getByLabelText("Sign-in email");
+    await user.clear(email);
+    await user.type(email, "Other.Admin@Example.test");
+    await user.click(within(dialog).getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(sent("PATCH", "/staff/users/admin2")).toHaveLength(1));
+    expect(sent("PATCH", "/staff/users/admin2")[0].body).toEqual({ name: "Other Admin", role: "administrator", email: "other.admin@example.test" });
+  });
+
+  it("tells a visitor of a demo that an own work email may have been set up, without listing it", async () => {
+    setup("/sign-in", { "GET /me": () => ({ status: 401, body: { detail: "Please sign in.", code: "not_signed_in" } }),
+      "GET /auth/options": () => ({ demo_mode: true, own_address_accounts: true, demo_accounts: [{ email: "sarah.patel@sampleclient.example", name: "Sarah Patel", kind: "client", role_label: "Manager" }], microsoft: { enabled: false, client_id: null, authority: "" } }) });
+    expect(await screen.findByText(/Was your own work email set up for this demo\?/)).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").filter((li) => li.textContent?.includes("Sarah Patel"))).toHaveLength(1);
+    expect(screen.queryByText(/Staff ·/)).not.toBeInTheDocument();
+  });
+});

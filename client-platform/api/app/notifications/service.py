@@ -66,7 +66,10 @@ async def notify(svc: Services, type_: str, user_ids, *, title: str, body: str, 
         if rule["push"] and wanted:
             push_users.append(user["id"])
         wants_email = rule["email"] is True or (rule["email"] == "urgent" and urgent)
-        if wants_email and wanted and email:
+        # An account a demo made for a named person carries that person's own address. A demo
+        # must never send mail there, so such an account gets the in-app message only.
+        named_in_demo = svc.settings.demo_mode and user.get("demo")
+        if wants_email and wanted and email and not named_in_demo:
             email_users.append(user)
     if inbox:
         await svc.db.notifications.insert_many(inbox)

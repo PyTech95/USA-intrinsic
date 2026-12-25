@@ -69,16 +69,21 @@ async def totp_verify(body: TotpIn, request: Request, response: Response, svc: S
 @router.get("/options")
 async def sign_in_options(svc: Svc):
     """What the sign-in page needs before anyone is signed in. In demo mode it also lists the
-    sample accounts (never a code), so a demo can be tried without typing an address."""
+    sample accounts (never a code), so a demo can be tried without typing an address. Accounts
+    made for named people are never listed: the page only learns that there are some."""
     on = microsoft.enabled(svc)
     out: dict = {"company_name": COMPANY_NAME, "demo_mode": svc.settings.demo_mode, "demo_accounts": [],
+                 "own_address_accounts": False,
                  "microsoft": {"enabled": on, "client_id": svc.settings.ms_client_id if on else None,
                                "authority": microsoft.MS_AUTHORITY}}
     if svc.settings.demo_mode:
         docs = await svc.db.users.find({"status": {"$in": ["active", "invited"]}, "deleted_at": None},
-                                       {"_id": 0, "email": 1, "name": 1, "role": 1, "kind": 1}).to_list(length=200)
-        order = ["manager", "executive", "employee", "technician", "account_manager", "administrator"]
-        demo = [d for d in docs if service.is_demo_account(svc, d["email"])]
+                                       {"_id": 0, "email": 1, "name": 1, "role": 1, "kind": 1, "demo": 1}
+                                       ).to_list(length=200)
+        order = ["manager", "executive", "employee", "technician", "account_manager", "administrator",
+                 "super_administrator"]
+        demo = [d for d in docs if service.is_sample_address(d["email"])]
+        out["own_address_accounts"] = any(d.get("demo") and not service.is_sample_address(d["email"]) for d in docs)
         demo.sort(key=lambda d: (d["kind"] == "staff", order.index(d["role"]) if d["role"] in order else 9, d["name"]))
         out["demo_accounts"] = [{"email": d["email"], "name": d["name"], "kind": d["kind"],
                                  "role_label": ROLE_LABELS.get(d["role"], d["role"])} for d in demo]

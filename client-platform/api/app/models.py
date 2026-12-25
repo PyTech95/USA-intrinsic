@@ -26,7 +26,7 @@ Email = Annotated[str, AfterValidator(_email)]
 Line = Annotated[str, AfterValidator(_clean)]
 
 ClientRole = Literal["employee", "manager", "executive"]
-StaffRole = Literal["technician", "account_manager", "administrator"]
+StaffRole = Literal["technician", "account_manager", "administrator", "super_administrator"]
 TicketStatus = Literal["received", "assigned", "in_progress", "waiting_on_client", "resolved", "closed", "cancelled"]
 HelpCategory = Literal["email", "computer", "network", "access", "printer", "other"]
 Category = Literal["email", "computer", "network", "access", "printer", "other", "security", "service_request",
@@ -43,7 +43,8 @@ STATUS_LABELS = {
 }
 OPEN_STATUSES = ("received", "assigned", "in_progress", "waiting_on_client")
 ROLE_LABELS = {"employee": "Employee", "manager": "Manager", "executive": "Executive",
-               "technician": "Service Desk", "account_manager": "Account manager", "administrator": "Administrator"}
+               "technician": "Service Desk", "account_manager": "Account manager", "administrator": "Administrator",
+               "super_administrator": "Super administrator"}
 
 
 class Out(BaseModel):

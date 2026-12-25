@@ -11,7 +11,7 @@ from ..errors import ApiError
 from ..integrations.monitoring import monitoring_for
 from ..models import OPEN_STATUSES, HomeOut, Line, MeOut, Message
 from ..notifications.service import PREF_GROUPS, notify, prefs_of, staff_ids
-from ..permissions import caps_for
+from ..permissions import SENIOR_STAFF_ROLES, caps_for
 from ..publishing import client_view, visible_query
 from ..security.router import pending_verifications
 from ..tickets import service as tickets
@@ -122,7 +122,7 @@ async def request_account_deletion(ctx: CtxDep, svc: Svc):
     await svc.db.deletion_requests.insert_one({"id": new_id(), "user_id": ctx.id, "org_id": ctx.org_id,
                                                "status": "waiting", "created_at": t})
     await audit(svc, "account.deletion_requested", actor=ctx)
-    await notify(svc, "staff.message.new", await staff_ids(svc, roles=("administrator",)),
+    await notify(svc, "staff.message.new", await staff_ids(svc, roles=SENIOR_STAFF_ROLES),
                  title="Account deletion requested", body="A user asked for their account to be deleted.",
                  link="/staff/users?deletion=1")
     return {"detail": f"We have your request. {COMPANY_NAME} will delete your account and confirm by email."}

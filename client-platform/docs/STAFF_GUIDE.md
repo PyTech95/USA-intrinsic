@@ -15,20 +15,32 @@ Names of screens and buttons are written exactly as you see them.
 There is no password. Staff always need the authenticator step. Never share your account:
 every action is recorded under your name.
 
-If you lost your phone, ask an administrator for **Reset multi-factor sign-in**.
+If you lost your phone, ask an administrator for **Reset multi-factor sign-in**. An
+administrator asks the super administrator.
 
 ## 2. Who can do what
 
-| | Service desk | Account manager | Administrator |
-|---|---|---|---|
-| Work on requests, chat, internal notes | Yes | Yes | Yes |
-| Write knowledge base articles | Yes | Yes | Yes |
-| See organizations and their users | Yes | Yes | Yes |
-| Add, change and remove client users | No | Yes | Yes |
-| Publish notices, advisories, events, documents, the service catalog | No | Yes | Yes |
-| Reports | No | Yes | Yes |
-| Create organizations, feature switches, staff users, settings | No | No | Yes |
-| Audit log | No | No | Yes |
+| | Service desk | Account manager | Administrator | Super administrator |
+|---|---|---|---|---|
+| Work on requests, chat, internal notes | Yes | Yes | Yes | Yes |
+| Write knowledge base articles | Yes | Yes | Yes | Yes |
+| See organizations and their users | Yes | Yes | Yes | Yes |
+| Add, change and remove client users | No | Yes | Yes | Yes |
+| Publish notices, advisories, events, documents, the service catalog | No | Yes | Yes | Yes |
+| Reports | No | Yes | Yes | Yes |
+| Create organizations, feature switches, settings | No | No | Yes | Yes |
+| Accounts of the service desk and the account managers | No | No | Yes | Yes |
+| Audit log | No | No | Yes | Yes |
+| Accounts of administrators and super administrators | No | No | No | Yes |
+| Change the email a person signs in with (staff or client) | No | No | No | Yes |
+
+The super administrator is the person at the top, for example the owner of the company. Keep
+at least two, so one can help the other after a lost phone. The last super administrator
+cannot be disabled or removed.
+
+When a sign-in email is changed, the person is signed out everywhere and signs in again with
+the new address. The authenticator app stays as it is. The old address gets an email that
+says so.
 
 ## 3. The queue
 

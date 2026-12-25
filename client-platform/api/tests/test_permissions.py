@@ -11,18 +11,19 @@ from app.util import new_id, now
 
 API = "/api/v1"
 E, M, X = "employee", "manager", "executive"
-T, A, AD = "technician", "account_manager", "administrator"
+T, A, AD, SA = "technician", "account_manager", "administrator", "super_administrator"
 NEW_EMPLOYEE = {"name": "Jordan Lee", "department": "Finance", "start_date": "2027-01-04", "device_needed": "Laptop"}
 
 
 @pytest_asyncio.fixture
 async def setup(world, client):
-    """One organization with the three client roles and all features on, plus the three staff roles."""
+    """One organization with the three client roles and all features on, plus the four staff roles."""
     w = world
     org = await w.org(features={**DEFAULT_FEATURES, **{k: True for k in DEFAULT_FEATURES}}, is_demo=True)
     users = {E: await w.user(org, E), M: await w.user(org, M), X: await w.user(org, X)}
     colleague = await w.user(org, E)
-    staff = {T: await w.staff(T), A: await w.staff(A), AD: await w.staff(AD)}
+    staff = {T: await w.staff(T), A: await w.staff(A), AD: await w.staff(AD), SA: await w.staff(SA)}
+    other_admin = await w.staff(AD)                                     # an administrator who is nobody's own account
     headers = {role: await w.login(u) for role, u in {**users, **staff}.items()}
     theirs = await w.ticket(client, await w.login(colleague))          # a request of another employee
     t = now()
@@ -35,7 +36,7 @@ async def setup(world, client):
                                            "form_fields": [], "active": True, "order": 0, "created_at": t})
     await w.db.security_snapshots.insert_one({"id": new_id(), "org_id": org["id"], "at": t, "score": 92})
     return {"org": org, "users": users, "headers": headers, "theirs": theirs, "approval": approval,
-            "colleague": colleague}
+            "colleague": colleague, "other_admin": other_admin}
 
 
 # name, method, path (may use {ticket} {approval}), body, roles that are allowed
@@ -81,34 +82,42 @@ async def test_client_permission_table(setup, client, role, name, method, path, 
 
 
 STAFF_ROWS = [
-    ("work requests", "GET", "/staff/queue", None, {T, A, AD}),
-    ("internal notes", "POST", "/staff/tickets/{ticket}/notes", {"text": "Checked the device."}, {T, A, AD}),
-    ("chat on a request", "POST", "/tickets/{ticket}/messages", {"text": "We are on it."}, {T, A, AD}),
+    ("work requests", "GET", "/staff/queue", None, {T, A, AD, SA}),
+    ("internal notes", "POST", "/staff/tickets/{ticket}/notes", {"text": "Checked the device."}, {T, A, AD, SA}),
+    ("chat on a request", "POST", "/tickets/{ticket}/messages", {"text": "We are on it."}, {T, A, AD, SA}),
     ("knowledge base articles", "POST", "/staff/kb", {"title": "Reset my password", "steps": ["Open the page."]},
-     {T, A, AD}),
-    ("notices", "POST", "/staff/notices", {"title": "Planned maintenance", "published": False}, {A, AD}),
-    ("advisories", "POST", "/staff/advisories", {"title": "Fake sign-in emails", "published": False}, {A, AD}),
-    ("events", "POST", "/staff/events", {"title": "Webinar one", "starts_at": "2027-02-01T17:00:00Z"}, {A, AD}),
-    ("service catalog", "POST", "/staff/catalog", {"title": "Office move"}, {A, AD}),
-    ("documents", "GET", "/staff/documents", None, {A, AD}),
-    ("see organizations", "GET", "/staff/orgs", None, {T, A, AD}),
-    ("see client users", "GET", "/staff/users?kind=client", None, {T, A, AD}),
+     {T, A, AD, SA}),
+    ("notices", "POST", "/staff/notices", {"title": "Planned maintenance", "published": False}, {A, AD, SA}),
+    ("advisories", "POST", "/staff/advisories", {"title": "Fake sign-in emails", "published": False}, {A, AD, SA}),
+    ("events", "POST", "/staff/events", {"title": "Webinar one", "starts_at": "2027-02-01T17:00:00Z"}, {A, AD, SA}),
+    ("service catalog", "POST", "/staff/catalog", {"title": "Office move"}, {A, AD, SA}),
+    ("documents", "GET", "/staff/documents", None, {A, AD, SA}),
+    ("see organizations", "GET", "/staff/orgs", None, {T, A, AD, SA}),
+    ("see client users", "GET", "/staff/users?kind=client", None, {T, A, AD, SA}),
     ("change an organization's users", "POST", "/staff/users",
      {"kind": "client", "org_id": "{org}", "email": "new.person@example.test", "name": "New Person",
-      "role": "employee"}, {A, AD}),
-    ("create organizations", "POST", "/staff/orgs", {"name": "Brand New Client"}, {AD}),
-    ("set feature switches", "PATCH", "/staff/orgs/{org}/features", {"assets": True}, {AD}),
-    ("staff users", "GET", "/staff/users?kind=staff", None, {AD}),
-    ("settings", "PATCH", "/staff/settings", {"auto_close_days": 7}, {AD}),
-    ("reports", "GET", "/staff/reports", None, {A, AD}),
-    ("audit log", "GET", "/staff/audit", None, {AD}),
+      "role": "employee"}, {A, AD, SA}),
+    ("create organizations", "POST", "/staff/orgs", {"name": "Brand New Client"}, {AD, SA}),
+    ("set feature switches", "PATCH", "/staff/orgs/{org}/features", {"assets": True}, {AD, SA}),
+    ("staff users", "GET", "/staff/users?kind=staff", None, {AD, SA}),
+    ("settings", "PATCH", "/staff/settings", {"auto_close_days": 7}, {AD, SA}),
+    ("reports", "GET", "/staff/reports", None, {A, AD, SA}),
+    ("audit log", "GET", "/staff/audit", None, {AD, SA}),
+    ("service desk accounts", "POST", "/staff/users",
+     {"kind": "staff", "email": "new.desk@example.test", "name": "New Desk", "role": "technician"}, {AD, SA}),
+    ("administrator accounts", "POST", "/staff/users",
+     {"kind": "staff", "email": "new.admin@example.test", "name": "New Admin", "role": "administrator"}, {SA}),
+    ("change an administrator's account", "PATCH", "/staff/users/{administrator}", {"name": "Renamed Admin"}, {SA}),
+    ("the sign-in address of a user", "PATCH", "/staff/users/{employee}", {"email": "moved.person@example.test"},
+     {SA}),
 ]
 
 
 @pytest.mark.parametrize("name,method,path,body,allowed", STAFF_ROWS, ids=[r[0] for r in STAFF_ROWS])
-@pytest.mark.parametrize("role", [T, A, AD])
+@pytest.mark.parametrize("role", [T, A, AD, SA])
 async def test_staff_permission_table(setup, client, role, name, method, path, body, allowed):
-    fill = {"ticket": setup["theirs"]["id"], "org": setup["org"]["id"]}
+    fill = {"ticket": setup["theirs"]["id"], "org": setup["org"]["id"], "employee": setup["users"][E]["id"],
+            "administrator": setup["other_admin"]["id"]}
     path = path.format(**fill)
     if body:
         body = {k: (v.format(**fill) if isinstance(v, str) and "{" in v else v) for k, v in body.items()}
@@ -130,7 +139,7 @@ async def test_client_users_never_reach_the_staff_console(setup, client, role):
         assert r.status_code == 403, f"{role} {method} {path} -> {r.status_code}"
 
 
-@pytest.mark.parametrize("role", [T, A, AD])
+@pytest.mark.parametrize("role", [T, A, AD, SA])
 async def test_staff_do_not_act_as_clients(setup, client, role):
     h = setup["headers"][role]
     for method, path, body in (("GET", "/tickets", None), ("GET", "/me/home", None), ("GET", "/documents", None),

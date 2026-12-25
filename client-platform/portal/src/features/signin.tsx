@@ -14,6 +14,7 @@ import { COMPANY } from "@/lib/strings";
 type Options = {
   demo_mode: boolean;
   demo_accounts: { email: string; name: string; kind: string; role_label: string }[];
+  own_address_accounts?: boolean;   // a demo with accounts for named people: they type their own address
   microsoft: { enabled: boolean; client_id: string | null; authority: string };
 };
 type Step = { name: "email" } | { name: "code"; email: string } | { name: "totp"; challenge: string } | { name: "setup"; challenge: string };
@@ -170,6 +171,7 @@ function EmailStep({ options, onSent }: { options?: Options; onSent: (email: str
               </li>
             ))}
           </ul>
+          {options.own_address_accounts && <p className="mt-3 text-[13px] text-umber">Was your own work email set up for this demo? Type it in the field above and use the same demo code.</p>}
         </div>
       )}
     </form>
@@ -201,7 +203,7 @@ function CodeStep({ email, demo, onBack, onDone }: { email: string; demo: boolea
       <Heading icon={KeyRound} title="Enter your code" text={<>If <strong className="text-midnight">{email}</strong> belongs to an account, we sent a 6-digit code. It is valid for 10 minutes.</>} />
       <div className="space-y-4">
         <CodeBox value={code} onChange={setCode} label="6-digit code" />
-        {demo && <p className="rounded-lg bg-peach/40 px-3 py-2 text-[13px] text-umber">Demo: no email is sent to sample accounts. Use the demo code you were given.</p>}
+        {demo && <p className="rounded-lg bg-peach/40 px-3 py-2 text-[13px] text-umber">Demo: no email is sent to sample accounts, or to an address that was set up for this demo. Use the demo code you were given.</p>}
         <FormError error={verify.error ?? again.error} />
         <Button type="submit" variant="amber" block arrow loading={verify.isPending} disabled={code.length !== 6}>Sign in</Button>
         <p className="text-center text-[14px] text-muted">

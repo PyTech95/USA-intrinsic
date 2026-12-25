@@ -84,7 +84,7 @@ export function ReportsPage() {
 
 // ------------------------------------------------------------------------------ audit log
 type AuditRow = { id: string; at: string; action: string; actor?: string | null; actor_kind?: string; organization?: string | null; target?: string | null; detail: Record<string, unknown> };
-const ACTIONS = ["sign_in", "sign_in_failed", "sign_out", "user.invited", "user.role_changed", "user.removed", "user.disabled", "user.enabled", "user.second_factor_reset", "approval.decided", "document.downloaded",
+const ACTIONS = ["sign_in", "sign_in_failed", "sign_out", "user.invited", "user.role_changed", "user.email_changed", "user.removed", "user.disabled", "user.enabled", "user.second_factor_reset", "approval.decided", "document.downloaded",
   "ticket.status_changed", "ticket.merged", "notice.published", "advisory.published", "event.published", "feature.changed", "org.created", "org.updated", "settings.changed", "data.export", "retention.purged",
   "account.deletion_requested", "account.deleted", "identity.check_requested", "identity.check_answered", "sessions.signed_out_everywhere"];
 const words = (action: string) => { const s = action.replace(/[._]/g, " "); return s[0].toUpperCase() + s.slice(1); };

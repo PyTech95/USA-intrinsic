@@ -6,6 +6,7 @@
 
 The demo code comes from the environment and is never written into the repository.
 Set SHOTS=<folder> to keep a picture of each step.
+For a demo set up for named people, set TECHNICIAN_EMAIL, TECHNICIAN_NAME and ACCOUNT_MANAGER_EMAIL.
 """
 import io
 import os
@@ -21,6 +22,11 @@ BASE = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PORTAL_URL", "http:
 CODE = os.environ.get("DEMO_CODE", "")
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 SHOTS = os.environ.get("SHOTS") or tempfile.mkdtemp(prefix="portal-e2e-")
+# The staff of the demo. A demo set up for named people (DEMO_STAFF_ACCOUNTS) has other staff: name
+# them in the environment. An administrator can stand in for the account manager.
+TECHNICIAN = os.environ.get("TECHNICIAN_EMAIL", "michael.r@staff.sampleclient.example")
+TECHNICIAN_NAME = os.environ.get("TECHNICIAN_NAME", "Michael R.")
+ACCOUNT_MANAGER = os.environ.get("ACCOUNT_MANAGER_EMAIL", "dana.w@staff.sampleclient.example")
 if not CODE:
     sys.exit("Set DEMO_CODE to the demo code of your local or staging demo server.")
 os.makedirs(SHOTS, exist_ok=True)
@@ -87,7 +93,7 @@ with sync_playwright() as p:
     step(f"employee sent request #{number} with a photo")
 
     # 2. The service desk takes it, answers, resolves.
-    sctx, staff = sign_in(browser, "michael.r@staff.sampleclient.example")
+    sctx, staff = sign_in(browser, TECHNICIAN)
     first = staff.locator("a[href^='/staff/requests/']").first
     expect(first).to_contain_text(f"#{number}")                       # urgent, so it is first
     expect(first).to_contain_text("Urgent")
@@ -106,7 +112,7 @@ with sync_playwright() as p:
 
     # The employee sees the reply live, and never the internal note.
     expect(emp.get_by_text("I am checking the toner now.")).to_be_visible(timeout=15000)
-    expect(emp.get_by_text("Michael R., Service Desk").first).to_be_visible()
+    expect(emp.get_by_text(f"{TECHNICIAN_NAME}, Service Desk").first).to_be_visible()
     assert "INTERNAL" not in emp.content(), "internal note leaked to the client page"
     emp.get_by_label("Write a message").fill("Thank you!")
     emp.get_by_role("button", name="Send message").click()
@@ -179,7 +185,7 @@ with sync_playwright() as p:
     step("document download, Save my seat, calendar file")
 
     # 6. An account manager publishes a notice; the client sees it at once.
-    actx, am = sign_in(browser, "dana.w@staff.sampleclient.example")
+    actx, am = sign_in(browser, ACCOUNT_MANAGER)
     am.goto(BASE + "/staff/publish")
     am.get_by_role("button", name=re.compile("new notice", re.I)).click()
     dlg = am.get_by_role("dialog")
@@ -191,7 +197,9 @@ with sync_playwright() as p:
     expect(am.get_by_text("Published. The audience has been told.")).to_be_visible()
     mgr.goto(BASE + "/")
     expect(mgr.get_by_text("Phone lines move to a new provider on Friday").first).to_be_visible(timeout=15000)
-    assert am.get_by_role("link", name="Audit log").count() == 0, "account manager sees the audit log"
+    role = am.evaluate("fetch('/api/v1/me').then((r) => r.json()).then((me) => me.user.role)")
+    if role == "account_manager":     # in a named demo an administrator may stand in, and an administrator has it
+        assert am.get_by_role("link", name="Audit log").count() == 0, "account manager sees the audit log"
     step("publish a notice -> the client's Home shows it")
 
     # 7. Knowledge base search and instant answer; settings; users.

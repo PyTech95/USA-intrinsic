@@ -20,19 +20,21 @@ const ROLE_HELP: Record<string, string> = {
 type Draft = { id?: string; email: string; name: string; role: string; scope: string; location_ids: string[]; job_title: string; phone: string };
 const EMPTY: Draft = { email: "", name: "", role: "employee", scope: "org", location_ids: [], job_title: "", phone: "" };
 
-export function UserForm({ draft, orgLocations, isExecutive, error, busy, onSubmit, onCancel, allowExecutive = true }: {
+export function UserForm({ draft, orgLocations, isExecutive, error, busy, onSubmit, onCancel, allowExecutive = true, canChangeEmail = false }: {
   draft: Draft; orgLocations: S["Location"][]; isExecutive: boolean; error: unknown; busy: boolean; onSubmit: (d: Draft) => void; onCancel: () => void; allowExecutive?: boolean;
+  canChangeEmail?: boolean;   // the staff console, for a super administrator: the sign-in email of an existing user
 }) {
   const [f, setF] = useState(draft);
   useEffect(() => setF(draft), [draft]);
   const editing = !!draft.id;
   const toggleOffice = (id: string) => setF((v) => ({ ...v, location_ids: v.location_ids.includes(id) ? v.location_ids.filter((x) => x !== id) : [...v.location_ids, id] }));
-  const valid = f.name.trim().length >= 2 && (editing || /^\S+@\S+\.\S+$/.test(f.email.trim())) && (f.scope === "org" || f.role === "employee" || f.location_ids.length > 0);
+  const lockedEmail = editing && !canChangeEmail;
+  const valid = f.name.trim().length >= 2 && (lockedEmail || /^\S+@\S+\.\S+$/.test(f.email.trim())) && (f.scope === "org" || f.role === "employee" || f.location_ids.length > 0);
   return (
     <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); if (valid) onSubmit(f); }}>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Full name">{(ids) => <Input ids={ids} value={f.name} maxLength={120} required onChange={(e) => setF({ ...f, name: e.target.value })} />}</Field>
-        <Field label="Work email">{(ids) => <Input ids={ids} type="email" value={f.email} disabled={editing} required onChange={(e) => setF({ ...f, email: e.target.value })} />}</Field>
+        <Field label="Work email" hint={editing && canChangeEmail ? "After a change they are signed out everywhere and sign in again with the new address." : undefined}>{(ids) => <Input ids={ids} type="email" value={f.email} disabled={lockedEmail} required onChange={(e) => setF({ ...f, email: e.target.value })} />}</Field>
         <Field label="Job title" optional>{(ids) => <Input ids={ids} value={f.job_title} maxLength={120} onChange={(e) => setF({ ...f, job_title: e.target.value })} />}</Field>
         <Field label="Phone" optional>{(ids) => <Input ids={ids} type="tel" value={f.phone} maxLength={40} onChange={(e) => setF({ ...f, phone: e.target.value })} />}</Field>
       </div>

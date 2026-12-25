@@ -216,7 +216,7 @@ with sync_playwright() as p:
     dialog(page, "dialog: menu on a narrow screen", page.get_by_role("button", name="Open the menu"), "Open the menu")
     ctx.close()
 
-    ctx, page = sign_in(browser, "alex.p@staff.sampleclient.example", (1360, 900))
+    ctx, page = sign_in(browser, os.environ.get("ADMINISTRATOR_EMAIL", "alex.p@staff.sampleclient.example"), (1360, 900))
     # One organization and one request, by their ids in the sample data.
     found = page.evaluate("""async () => {
       const get = async (path) => (await fetch('/api/v1' + path, { credentials: 'include' })).json();

@@ -57,6 +57,9 @@ Sample accounts (sample organization "Sample Client LLC", offices New York, Bost
 | `dana.w@staff.sampleclient.example` | Account manager |
 | `alex.p@staff.sampleclient.example` | Administrator |
 
+The fourth staff role, super administrator, has no sample person. `make create-admin` makes
+one on a server, and `DEMO_STAFF_ACCOUNTS` makes one in a demo (see `api/.env.example`).
+
 The sample accounts and the demo code work only when `DEMO_MODE=true`. The API refuses to
 start with `DEMO_MODE=true` when `ENV=production`.
 
@@ -72,7 +75,7 @@ make app-preview     the phone app in a browser on port 8090 (for developers)
 make test            all automated tests
 make check           lint, type checks, all tests and the text scan
 make seed-demo       empty the database of api/.env and load the sample organization (demo servers only)
-make create-admin    first administrator of the staff console on a new server
+make create-admin    first super administrator of the staff console on a new server
 make gen-api-types   rebuild docs/openapi.json and the TypeScript types of the portal and the app
 make e2e             browser checks of the portal and the app, and a keyboard-only walk through the portal
 make e2e-demo        the same checks against the one-address review demo (deploy/render/README.md)
@@ -96,11 +99,11 @@ brief forbids.
 
 Checked where the code was written (25 December 2026), with sample data only:
 
-- API: 236 tests, 94.5% line coverage (sign-in 97%, permissions 100%), lint clean. A test for every row of the permission table, tenant isolation tests for every data endpoint, a test that internal notes never reach a client.
-- Portal: type check, lint, 14 tests, production build, and an end-to-end run in a real browser (`scripts/portal_e2e.py`, 11 steps, with a check that no request leaves the portal and that a chat message or a status change shows on the other person's screen at once).
+- API: 276 tests, 94.7% line coverage (sign-in 97%, permissions 100%), lint clean. A test for every row of the permission table, for all four staff roles, tenant isolation tests for every data endpoint, a test that internal notes never reach a client.
+- Portal: type check, lint, 17 tests, production build, and an end-to-end run in a real browser (`scripts/portal_e2e.py`, 11 steps, with a check that no request leaves the portal and that a chat message or a status change shows on the other person's screen at once).
 - Phone app: type check, lint, 31 tests, iPhone and Android bundles build, and an end-to-end run of the app in its browser preview against the real API (`scripts/app_e2e.py`, 11 steps: sign-in, request with a photo, live tracking, chat, the resolved and rating steps, suspicious-email report, a request written offline, approvals).
 - Desktop app: 6 tests of the safety rules, and the real app started on a virtual screen (3 checks, including a picture of the screen attached to a request).
-- Review demo on one address (`deploy/render/`): the portal journeys, the app journeys and the keyboard walk pass against it, and `scripts/demo_e2e.py` checks what only matters there (the start page and its files; two people in one browser keep their own identity and live updates; the service worker keeps to the portal). The same checks pass from a clean copy of the files with a fresh install. The Docker image itself is built on the hosting service, not where the code was written.
+- Review demo on one address (`deploy/render/`): the portal journeys, the app journeys and the keyboard walk pass against it, and `scripts/demo_e2e.py` checks what only matters there (the start page and its files; two people in one browser keep their own identity and live updates; the service worker keeps to the portal). The same checks pass from a clean copy of the files with a fresh install. The Docker image itself is built on the hosting service, not where the code was written. The same four checks also pass against a demo set up for named people (`DEMO_STAFF_ACCOUNTS`), with the staff named in the environment (`TECHNICIAN_EMAIL`, `TECHNICIAN_NAME`, `ACCOUNT_MANAGER_EMAIL`, `ADMINISTRATOR_EMAIL`).
 - Accessibility: an automatic scan of 32 portal and staff pages and 24 app screens, and a keyboard-only walk through 54 pages and tabs and 3 dialogs (`scripts/keyboard_check.py`). What they found is fixed; the numbers are in `docs/ARCHITECTURE.md`.
 - Speed, as a first look only: the same section has the numbers and says what must be measured on staging and on a real phone.
 

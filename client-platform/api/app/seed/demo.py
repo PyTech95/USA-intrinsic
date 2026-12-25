@@ -18,7 +18,7 @@ from ..config import SAMPLE_EMAIL_DOMAIN, SAMPLE_ORG_SLUG, STAFF_SAMPLE_DOMAIN
 from ..db import INDEXES
 from ..permissions import DEFAULT_FEATURES
 from ..services import Services
-from ..util import aware, default_month, month_label, new_id, now, to_db
+from ..util import aware, default_month, display_name, month_label, new_id, now, to_db
 
 TZ = "America/New_York"
 ZONE = ZoneInfo(TZ)
@@ -166,6 +166,27 @@ async def seed_demo(svc: Services, *, reset: bool = True, as_of: datetime | None
     alex = user("Alex P.", f"alex.p@{STAFF_SAMPLE_DOMAIN}", "staff", "administrator", job_title="Administrator")
     people = [sarah, david, chen, gomez, rivera]
     staff = [michael, dana, alex]
+    # A demo for named people (DEMO_STAFF_ACCOUNTS): they sign in with their own address, and they
+    # take the place of the sample staff, so the console shows their own office. Each sample part
+    # goes to the first named account that can play it; a part nobody can play keeps its sample person.
+    named = [user(a["name"], a["email"], "staff", a["role"], job_title=a["job_title"], demo=True)
+             for a in svc.settings.demo_staff]
+    if named:
+        free = list(named)
+
+        def play(sample, *roles):
+            for role in roles:
+                found = next((u for u in free if u["role"] == role), None)
+                if found:
+                    free.remove(found)
+                    return found
+            return sample
+
+        michael = play(michael, "technician")                                  # works the sample requests
+        dana = play(dana, "account_manager", "administrator")                  # the organization's account manager
+        alex = play(alex, "administrator", "super_administrator")
+        staff = list({u["id"]: u for u in [michael, dana, alex] + named}.values())
+    technician_name = display_name(michael["name"])
     review = svc.settings.review_account_email.strip().lower()
     if review:
         # The store reviewers' account: a manager of the sample organization, nothing else.
@@ -517,14 +538,17 @@ async def seed_demo(svc: Services, *, reset: bool = True, as_of: datetime | None
          "offices.", "estimated_cost": 2400, "created_at": t, "updated_at": t}])
     await db.notifications.insert_many([
         {"id": new_id(), "user_id": sarah["id"], "type": "ticket.updated", "read_at": None,
-         "title": "Michael R. is working on your request", "body": f"#{shared['number']} Cannot open shared drive",
+         "title": f"{technician_name} is working on your request",
+         "body": f"#{shared['number']} Cannot open shared drive",
          "link": f"/requests/{shared['id']}", "created_at": _at(demo_day, 9, 15)},
         {"id": new_id(), "user_id": sarah["id"], "type": "approval.waiting", "read_at": None,
          "title": "Waiting for your approval", "body": "Jordan Lee, Finance", "link": "/approvals",
          "created_at": laptop["created_at"]}])
     return {"organization": "Sample Client LLC", "requests": len(tickets),
             "report_month": month_label(year, month),
-            "client_sign_in": [u["email"] for u in people], "staff_sign_in": [u["email"] for u in staff]}
+            "client_sign_in": [u["email"] for u in people],
+            # Sample addresses only: a named person's own address is never printed or logged.
+            "staff_sign_in": [u["email"] for u in staff if not u.get("demo")], "named_staff": len(named)}
 
 
 async def _main() -> None:

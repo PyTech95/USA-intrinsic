@@ -63,7 +63,7 @@ text-scan:       ## No short company name, no competitor name, no secret, no for
 seed-demo:       ## EMPTY the database of api/.env and load the sample organization (demo servers only)
 	cd api && .venv/bin/python -m app.seed.demo
 
-create-admin:    ## First administrator of the staff console: make create-admin EMAIL=name@company.com NAME="Full Name"
+create-admin:    ## First super administrator of the staff console: make create-admin EMAIL=name@company.com NAME="Full Name"
 	@test -n "$(EMAIL)" && test -n "$(NAME)" || { echo 'Usage: make create-admin EMAIL=name@company.com NAME="Full Name"'; exit 2; }
 	cd api && .venv/bin/python -m app.manage create-admin --email "$(EMAIL)" --name "$(NAME)"
 

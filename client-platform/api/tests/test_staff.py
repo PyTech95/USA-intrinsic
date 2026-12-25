@@ -14,6 +14,7 @@ from app.errors import ApiError
 from app.main import create_app
 from app.models import DeviceIn
 from app.seed.demo import seed_demo
+from app.users import service as users_service
 from app.util import iso, now
 from tests.conftest import World, make_settings
 
@@ -221,14 +222,105 @@ async def test_staff_accounts_are_managed_by_an_administrator_only(world, client
     up = await client.patch(f"{API}/staff/users/{d['tech2']['id']}", headers=ha, json={"role": "account_manager"})
     assert up.status_code == 200 and up.json()["role"] == "account_manager"
     assert (await client.get(f"{API}/me", headers=h2)).status_code == 401            # must sign in again
+    # An administrator's account, their own included, is changed by a super administrator only.
     assert (await client.patch(f"{API}/staff/users/{d['admin']['id']}", headers=ha, json={"role": "technician"})
-            ).json()["code"] == "own_role"
-    own = await client.post(f"{API}/staff/users/{d['admin']['id']}/disable", headers=ha)
-    assert own.json()["code"] == "own_account"
+            ).status_code == 403
+    assert (await client.post(f"{API}/staff/users/{d['admin']['id']}/disable", headers=ha)).status_code == 403
     out = await client.post(f"{API}/staff/users/{d['user']['id']}/sign-out-everywhere", headers=d["h_am"])
     assert out.status_code == 200 and (await client.get(f"{API}/me", headers=d["h"])).status_code == 401
     assert (await client.post(f"{API}/staff/users/{d['user']['id']}/reset-second-factor", headers=d["h_am"])
             ).status_code == 200
+
+
+async def test_administrator_accounts_and_sign_in_addresses_belong_to_the_super_administrator(world, client):
+    d = await desk(world)
+    boss = await world.staff("super_administrator", name="Olivia Stone")
+    admin2 = await world.staff("administrator", name="Second Admin")
+    hb, ha, h_am = await world.login(boss), d["h_admin"], d["h_am"]
+    url = f"{API}/staff/users"
+    # An administrator looks after the service desk and the account managers, and nobody above them.
+    for role in ("administrator", "super_administrator"):
+        r = await client.post(url, headers=ha, json={"kind": "staff", "email": f"new.{role}@example.test",
+                                                     "name": "New Senior", "role": role})
+        assert r.status_code == 403
+    assert (await client.patch(f"{url}/{d['tech']['id']}", headers=ha, json={"role": "administrator"})
+            ).status_code == 403
+    for target in (admin2, boss):
+        assert (await client.patch(f"{url}/{target['id']}", headers=ha, json={"name": "Changed Name"})
+                ).status_code == 403
+        for action in ("disable", "enable", "sign-out-everywhere", "reset-second-factor"):
+            assert (await client.post(f"{url}/{target['id']}/{action}", headers=ha)).status_code == 403
+        assert (await client.delete(f"{url}/{target['id']}", headers=ha)).status_code == 403
+        assert (await world.db.users.find_one({"id": target["id"]}))["name"] == target["name"]
+    # Nobody but a super administrator changes the address a person signs in with.
+    for headers, target in ((ha, d["user"]), (h_am, d["user"]), (ha, d["tech"])):
+        r = await client.patch(f"{url}/{target['id']}", headers=headers, json={"email": "moved@example.test"})
+        assert r.status_code == 403
+        assert (await world.db.users.find_one({"id": target["id"]}))["email"] == target["email"]
+    # The super administrator makes and changes administrators.
+    made = await client.post(url, headers=hb, json={"kind": "staff", "email": "third.admin@example.test",
+                                                    "name": "Third Admin", "role": "administrator"})
+    assert made.status_code == 201 and made.json()["role_label"] == "Administrator"
+    up = await client.patch(f"{url}/{d['tech']['id']}", headers=hb, json={"role": "super_administrator"})
+    assert up.status_code == 200 and up.json()["role_label"] == "Super administrator"
+    assert (await client.get(f"{API}/me", headers=d["h_tech"])).status_code == 401     # signs in again
+    down = await client.patch(f"{url}/{admin2['id']}", headers=hb, json={"role": "technician", "name": "Second Desk"})
+    assert down.status_code == 200 and (down.json()["role"], down.json()["name"]) == ("technician", "Second Desk")
+    assert (await client.patch(f"{url}/{boss['id']}", headers=hb, json={"role": "administrator"})
+            ).json()["code"] == "own_role"
+    assert (await client.patch(f"{url}/{d['tech2']['id']}", headers=hb, json={"role": "executive"})
+            ).json()["code"] == "bad_role"
+    me = (await client.get(f"{API}/me", headers=hb)).json()
+    assert me["user"]["role_label"] == "Super administrator" and "staff.accounts" in me["caps"]
+    assert "staff.accounts" not in (await client.get(f"{API}/me", headers=ha)).json()["caps"]
+    # A new sign-in address: the old sessions end, the old address is told, and only the new one gets a code.
+    box = world.svc.mailer.outbox
+    box.clear()
+    old = d["am"]["email"]
+    moved = await client.patch(f"{url}/{d['am']['id']}", headers=hb, json={"email": " Alex.Park@Example.test "})
+    assert moved.status_code == 200 and moved.json()["email"] == "alex.park@example.test"
+    assert (await client.get(f"{API}/me", headers=h_am)).status_code == 401
+    assert (box[-1]["to"], box[-1]["subject"]) == (old, "Your sign-in address was changed")
+    assert "alex.park@example.test" in box[-1]["text"] and len(box) == 1
+    await client.post(f"{API}/auth/email-code/request", json={"email": old})
+    assert len(box) == 1                                                  # the old address has no account any more
+    await client.post(f"{API}/auth/email-code/request", json={"email": "alex.park@example.test"})
+    assert len(box) == 2 and box[-1]["to"] == "alex.park@example.test" and "Your code is" in box[-1]["text"]
+    taken = await client.patch(f"{url}/{d['tech2']['id']}", headers=hb, json={"email": d["user"]["email"]})
+    assert taken.status_code == 409 and taken.json()["code"] == "email_in_use"
+    # A client's new address must still be one of the organization's own.
+    await world.db.organizations.update_one({"id": d["org"]["id"]},
+                                            {"$set": {"allowed_email_domains": ["alphalegal.example"]}})
+    r = await client.patch(f"{url}/{d['user']['id']}", headers=hb, json={"email": "chris@elsewhere.example"})
+    assert r.status_code == 400 and r.json()["code"] == "email_domain_not_allowed"
+    ok = await client.patch(f"{url}/{d['user']['id']}", headers=hb, json={
+        "email": "chris.morgan@alphalegal.example", "job_title": "Partner"})
+    assert ok.status_code == 200
+    assert (ok.json()["email"], ok.json()["job_title"], ok.json()["role"]) == (
+        "chris.morgan@alphalegal.example", "Partner", "employee")
+    assert (await client.get(f"{API}/me", headers=d["h"])).status_code == 401
+    same = await client.patch(f"{url}/{d['user']['id']}", headers=hb, json={"email": "chris.morgan@alphalegal.example"})
+    assert same.status_code == 200                                         # the same address again changes nothing
+    log = (await client.get(f"{API}/staff/audit?action=user.email_changed", headers=hb)).json()["items"]
+    assert sorted(x["detail"]["to"] for x in log) == ["alex.park@example.test", "chris.morgan@alphalegal.example"]
+    assert {x["actor"] for x in log} == {"Olivia Stone"}
+    # There is always a super administrator left.
+    assert (await client.post(f"{url}/{boss['id']}/disable", headers=hb)).json()["code"] == "own_account"
+    other = await world.db.users.find_one({"id": d["tech"]["id"]}, {"_id": 0})     # the second super administrator
+    assert (await client.post(f"{url}/{other['id']}/disable", headers=hb)).status_code == 200
+
+    class Anyone:
+        id, kind, ip, is_staff = "someone-else", "staff", None, True
+
+        def can(self, cap):
+            return True
+
+    for call in (users_service.set_disabled(world.svc, actor=Anyone(), user=boss, disabled=True),
+                 users_service.remove(world.svc, actor=Anyone(), user=boss)):
+        with pytest.raises(ApiError) as last:
+            await call
+        assert last.value.code == "last_super_administrator"
+    assert (await world.db.users.find_one({"id": boss["id"]}))["status"] == "active"
 
 
 # ----------------------------------------------------------------------- reports, audit, settings
@@ -376,6 +468,76 @@ async def test_sample_data_matches_the_brief(demo):
     assert (again["resolved"], again["average_rating"], again["open_now"]) == (46, 4.8, 2)
 
 
+NAMED = ("nina.owner@named.example|Nina Owner|super_administrator|Owner; "
+         "raj.named@named.example|Raj Named|administrator; kim.named@named.example|Kim Named|administrator; "
+         "desk@named.example|Support|technician|Service Desk")
+PHONE = {"id": "named-phone-01", "platform": "ios", "name": "Test phone"}
+
+
+async def named_demo(line: str):
+    app = create_app(make_settings(demo_mode=True, demo_fixed_code="246810", demo_staff_accounts=line))
+    app.state.svc.inline_tasks = True
+    await ensure_indexes(app.state.svc.db, True)
+    return app, await seed_demo(app.state.svc)
+
+
+async def test_named_people_take_the_place_of_the_sample_staff_in_a_demo():
+    app, summary = await named_demo(NAMED)
+    world = World(app)
+    staff = await world.db.users.find({"kind": "staff"}, {"_id": 0}).to_list(50)
+    assert sorted((u["name"], u["role"], u["job_title"]) for u in staff) == [
+        ("Kim Named", "administrator", None), ("Nina Owner", "super_administrator", "Owner"),
+        ("Raj Named", "administrator", None), ("Support", "technician", "Service Desk")]
+    assert all(u["demo"] is True and u["totp"]["enabled"] and u["status"] == "active" for u in staff)
+    # A named person's own address is never printed: the summary of the loader goes to a terminal or a log.
+    assert summary["named_staff"] == 4 and summary["staff_sign_in"] == [] and "named.example" not in str(summary)
+    who = {u["name"]: u for u in staff}
+    org = await world.db.organizations.find_one({"slug": SAMPLE_ORG_SLUG}, {"_id": 0})
+    assert org["account_manager_id"] == who["Raj Named"]["id"]             # the first administrator
+    shared = await world.db.tickets.find_one({"number": 24817}, {"_id": 0})
+    assert shared["assignee_id"] == who["Support"]["id"]                   # the service desk works the requests
+    assert await world.db.notifications.count_documents({"title": "Support is working on your request"}) == 1
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://test") as c:
+        options = (await c.get(f"{API}/auth/options")).json()
+        assert options["own_address_accounts"] is True and len(options["demo_accounts"]) == 5
+        assert all(a["kind"] == "client" for a in options["demo_accounts"])  # no staff account is listed
+        assert "named.example" not in str(options)
+        manager = await demo_login(world, f"sarah.patel@{SAMPLE_EMAIL_DOMAIN}")
+        seen = (await c.get(f"{API}/tickets/{shared['id']}", headers=manager)).json()
+        assert seen["assignee"]["name"] == "Support"
+        # Nina signs in with her own address and the demo code, in both steps. No mail goes to her
+        # address: not the code, and not the "new sign-in" notice a real account would get.
+        r = await c.post(f"{API}/auth/email-code/verify", json={"email": "nina.owner@named.example",
+                                                                "code": "246810", "device": PHONE})
+        assert r.json()["status"] == "totp_required"
+        done = await c.post(f"{API}/auth/totp/verify", json={"challenge_token": r.json()["challenge_token"],
+                                                             "code": "246810", "device": PHONE})
+        nina = {"Authorization": f"Bearer {done.json()['access_token']}"}
+        me = (await c.get(f"{API}/me", headers=nina)).json()
+        assert me["user"]["role_label"] == "Super administrator" and me["user"]["job_title"] == "Owner"
+        # She gives Raj another address. He still signs in with the demo code, and nobody gets mail.
+        moved = await c.patch(f"{API}/staff/users/{who['Raj Named']['id']}", headers=nina,
+                              json={"email": "raj.moved@named.example"})
+        assert moved.status_code == 200 and moved.json()["email"] == "raj.moved@named.example"
+        again = await c.post(f"{API}/auth/email-code/verify", json={
+            "email": "raj.moved@named.example", "code": "246810", "device": {**PHONE, "id": "named-phone-02"}})
+        assert again.json()["status"] == "totp_required"
+        gone = await c.post(f"{API}/auth/email-code/verify", json={
+            "email": "raj.named@named.example", "code": "246810", "device": {**PHONE, "id": "named-phone-03"}})
+        assert gone.status_code == 400
+        assert not [m for m in app.state.svc.mailer.outbox if m["to"].endswith("named.example")]
+
+
+async def test_a_sample_part_nobody_can_play_keeps_its_sample_person():
+    app, summary = await named_demo("solo@named.example|Solo Admin|administrator")
+    staff = await World(app).db.users.find({"kind": "staff"}, {"_id": 0}).to_list(50)
+    assert sorted(u["name"] for u in staff) == ["Alex P.", "Michael R.", "Solo Admin"]   # she is the account manager
+    assert summary["named_staff"] == 1 and len(summary["staff_sign_in"]) == 2
+    plain, _ = await named_demo("")
+    names = sorted(u["name"] for u in await World(plain).db.users.find({"kind": "staff"}, {"_id": 0}).to_list(50))
+    assert names == ["Alex P.", "Dana W.", "Michael R."]
+
+
 async def test_sample_data_stays_inside_the_sample_organization(demo):
     """The sample providers answer for the sample organization only."""
     world, client = demo
@@ -488,7 +650,7 @@ async def test_the_first_administrator_is_created_from_the_command_line(world, c
     made = await create_admin(world.svc, " First.Admin@Example.test ", "First Admin")
     assert made["created"] and made["user"]["email"] == "first.admin@example.test"
     user = made["user"]
-    assert (user["kind"], user["role"], user["status"]) == ("staff", "administrator", "invited")
+    assert (user["kind"], user["role"], user["status"]) == ("staff", "super_administrator", "invited")
     again = await create_admin(world.svc, "first.admin@example.test", "First Admin")
     assert again["created"] is False
     assert await world.db.users.count_documents({"email": "first.admin@example.test"}) == 1

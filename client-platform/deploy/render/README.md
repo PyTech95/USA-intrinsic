@@ -37,6 +37,7 @@ Set these where the service runs. Never write a value into a file of this reposi
 | `ENCRYPTION_KEY` | At least 32 random characters, different from the first |
 | `DEMO_FIXED_CODE` | Six digits of your choice. The sample people sign in with it, in both steps. Not the value used in the tests. Hand it to reviewers yourself; no page shows it. |
 | `REVIEW_SLEEPS_WHEN_IDLE` | `true` on a plan that puts the service to sleep when nobody uses it. The start page then says so. |
+| `DEMO_STAFF_ACCOUNTS` | Optional. Staff accounts for the people who review the demo, so they sign in to the staff console with their own work email and the demo code, and see their own names instead of the sample staff. Entries are separated by `;`, the parts by `\|`: `address\|Full name\|role\|job title` (the job title may be left out). Roles: `technician`, `account_manager`, `administrator`, `super_administrator`. No page lists these addresses and no email is sent to them. The start line of the server says how many were set up. |
 
 Set by the image, change only with a reason: `ENV=staging`, `DEMO_MODE=true`,
 `MONGO_URL=memory://`, `PUSH_ENABLED=false`, `LOCAL_STORAGE_DIR=/data/uploads`.

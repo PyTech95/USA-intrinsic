@@ -15,8 +15,12 @@ const failed = (e: unknown) => toast.error(e instanceof ApiError ? e.message : "
 const STAFF_ROLES: [string, string, string][] = [
   ["technician", "Service Desk", "Works requests and chat, writes internal notes and knowledge base articles."],
   ["account_manager", "Account manager", "Also publishes notices, advisories, events and documents, manages client users, sees reports."],
-  ["administrator", "Administrator", "Everything: organizations, switches, staff users, settings and the audit log."],
+  ["administrator", "Administrator", "Also organizations, switches, settings, the audit log, and the accounts of the service desk and the account managers."],
+  ["super_administrator", "Super administrator", "Everything. Only a super administrator makes or changes administrators, and changes the email a person signs in with."],
 ];
+const SENIOR = ["administrator", "super_administrator"];
+// The roles the signed-in person may give: administrators and above come from a super administrator only.
+const rolesFor = (senior: boolean) => STAFF_ROLES.filter(([value]) => senior || !SENIOR.includes(value));
 type Draft = { id?: string; email: string; name: string; role: string; scope: string; location_ids: string[]; job_title: string; phone: string };
 
 export function UsersTable({ orgId, org, kind = "client", q = "", deletion = false }: { orgId?: string; org?: Org; kind?: "client" | "staff"; q?: string; deletion?: boolean }) {
@@ -24,6 +28,8 @@ export function UsersTable({ orgId, org, kind = "client", q = "", deletion = fal
   const { can, me } = useSession();
   const orgs = useOrgs();
   const manage = kind === "staff" ? can("staff.admin") : can("staff.users.manage");
+  const senior = can("staff.accounts");
+  const mayChange = (u: User) => manage && (u.kind !== "staff" || senior || !SENIOR.includes(u.role));
   const key = ["staff-users", kind, orgId ?? "", q, deletion];
   const users = useQuery({ queryKey: key, queryFn: () => get<User[]>("/staff/users", { kind, org_id: orgId, q, deletion: deletion || undefined }) });
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -31,7 +37,7 @@ export function UsersTable({ orgId, org, kind = "client", q = "", deletion = fal
   const [staffEdit, setStaffEdit] = useState<User | null>(null);
   const refresh = () => qc.invalidateQueries({ queryKey: ["staff-users"] });
   const save = useMutation({
-    mutationFn: (d: Draft) => patch<User>(`/staff/users/${d.id}`, { name: d.name.trim(), role: d.role, scope: d.scope, location_ids: d.location_ids, job_title: d.job_title.trim(), phone: d.phone.trim() }),
+    mutationFn: (d: Draft) => patch<User>(`/staff/users/${d.id}`, { name: d.name.trim(), role: d.role, scope: d.scope, location_ids: d.location_ids, job_title: d.job_title.trim(), phone: d.phone.trim(), ...(senior ? { email: d.email.trim().toLowerCase() } : {}) }),
     onSuccess: () => { toast.success("Saved."); setDraft(null); refresh(); },
   });
   const act = useMutation({
@@ -66,7 +72,7 @@ export function UsersTable({ orgId, org, kind = "client", q = "", deletion = fal
                   {u.second_factor && <Chip tone="green">Multi-factor on</Chip>}
                   {u.deletion_requested && <Chip tone="red">Asked to be deleted</Chip>}
                 </div>
-                {manage && (
+                {mayChange(u) && (
                   <Dropdown.Root>
                     <Dropdown.Trigger className="grid size-10 place-items-center rounded-lg text-navy hover:bg-ice" aria-label={`Actions for ${u.name}`}><MoreHorizontal className="size-5" /></Dropdown.Trigger>
                     <Dropdown.Portal>
@@ -91,7 +97,7 @@ export function UsersTable({ orgId, org, kind = "client", q = "", deletion = fal
         )}
       </QueryState>
       <Modal open={!!draft} onClose={() => setDraft(null)} wide title="Edit user">
-        {draft && <UserForm draft={draft} orgLocations={orgOf({ org_id: users.data?.find((x) => x.id === draft.id)?.org_id } as User)?.locations ?? []} isExecutive error={save.error} busy={save.isPending} onSubmit={(d) => save.mutate(d)} onCancel={() => setDraft(null)} />}
+        {draft && <UserForm draft={draft} orgLocations={orgOf({ org_id: users.data?.find((x) => x.id === draft.id)?.org_id } as User)?.locations ?? []} isExecutive canChangeEmail={senior} error={save.error} busy={save.isPending} onSubmit={(d) => save.mutate(d)} onCancel={() => setDraft(null)} />}
       </Modal>
       <Invite open={inviting} onClose={() => setInviting(false)} kind={kind} org={org ?? orgs.data?.items.find((o) => o.id === orgId)} onDone={refresh} />
       <StaffEdit user={staffEdit} onClose={() => setStaffEdit(null)} onDone={refresh} />
@@ -100,6 +106,8 @@ export function UsersTable({ orgId, org, kind = "client", q = "", deletion = fal
 }
 
 function Invite({ open, onClose, kind, org, onDone }: { open: boolean; onClose: () => void; kind: "client" | "staff"; org?: Org; onDone: () => void }) {
+  const { can } = useSession();
+  const roles = rolesFor(can("staff.accounts"));
   const [staff, setStaff] = useState({ name: "", email: "", role: "technician" });
   const invite = useMutation({
     mutationFn: (body: Record<string, unknown>) => post<User>("/staff/users", body),
@@ -119,7 +127,7 @@ function Invite({ open, onClose, kind, org, onDone }: { open: boolean; onClose: 
       <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); if (ok) invite.mutate({ kind: "staff", email: staff.email.trim().toLowerCase(), name: staff.name.trim(), role: staff.role }); }}>
         <Field label="Full name">{(ids) => <Input ids={ids} value={staff.name} maxLength={120} onChange={(e) => setStaff({ ...staff, name: e.target.value })} />}</Field>
         <Field label="Work email">{(ids) => <Input ids={ids} type="email" value={staff.email} onChange={(e) => setStaff({ ...staff, email: e.target.value })} />}</Field>
-        <Field label="Role" hint={STAFF_ROLES.find((r) => r[0] === staff.role)?.[2]}>{(ids) => <Select ids={ids} value={staff.role} onChange={(e) => setStaff({ ...staff, role: e.target.value })}>{STAFF_ROLES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}</Field>
+        <Field label="Role" hint={STAFF_ROLES.find((r) => r[0] === staff.role)?.[2]}>{(ids) => <Select ids={ids} value={staff.role} onChange={(e) => setStaff({ ...staff, role: e.target.value })}>{roles.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}</Field>
         <FormError error={invite.error} />
         <div className="flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancel</Button><Button type="submit" variant="navy" loading={invite.isPending} disabled={!ok}>Send invitation</Button></div>
       </form>
@@ -128,21 +136,29 @@ function Invite({ open, onClose, kind, org, onDone }: { open: boolean; onClose: 
 }
 
 function StaffEdit({ user, onClose, onDone }: { user: User | null; onClose: () => void; onDone: () => void }) {
-  const { me } = useSession();
+  const { can, me } = useSession();
+  const senior = can("staff.accounts");
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [seen, setSeen] = useState<string | null>(null);
-  if (user && seen !== user.id) { setSeen(user.id); setName(user.name); setRole(user.role); }
-  const save = useMutation({ mutationFn: () => patch<User>(`/staff/users/${user!.id}`, { name: name.trim(), role: user!.id === me?.user.id ? undefined : role }), onSuccess: () => { toast.success("Saved."); onDone(); onClose(); } });
+  if (user && seen !== user.id) { setSeen(user.id); setName(user.name); setEmail(user.email); setRole(user.role); }
+  const address = email.trim().toLowerCase();
+  const ok = name.trim().length >= 2 && (!senior || /^\S+@\S+\.\S+$/.test(address));
+  const save = useMutation({
+    mutationFn: () => patch<User>(`/staff/users/${user!.id}`, { name: name.trim(), role: user!.id === me?.user.id ? undefined : role, ...(senior ? { email: address } : {}) }),
+    onSuccess: () => { toast.success(senior && address !== user!.email ? "Saved. They sign in again with the new address." : "Saved."); onDone(); onClose(); },
+  });
   return (
-    <Modal open={!!user} onClose={onClose} title="Edit staff user">
-      <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); if (name.trim().length >= 2) save.mutate(); }}>
+    <Modal open={!!user} onClose={() => { save.reset(); setSeen(null); onClose(); }} title="Edit staff user">
+      <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); if (ok) save.mutate(); }}>
         <Field label="Full name">{(ids) => <Input ids={ids} value={name} maxLength={120} onChange={(e) => setName(e.target.value)} />}</Field>
+        {senior && <Field label="Sign-in email" hint="After a change they are signed out everywhere and sign in again with the new address.">{(ids) => <Input ids={ids} type="email" value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>}
         <Field label="Role" hint={user?.id === me?.user.id ? "You cannot change your own role." : STAFF_ROLES.find((r) => r[0] === role)?.[2]}>
-          {(ids) => <Select ids={ids} value={role} disabled={user?.id === me?.user.id} onChange={(e) => setRole(e.target.value)}>{STAFF_ROLES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}
+          {(ids) => <Select ids={ids} value={role} disabled={user?.id === me?.user.id} onChange={(e) => setRole(e.target.value)}>{(user?.id === me?.user.id ? STAFF_ROLES : rolesFor(senior)).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</Select>}
         </Field>
         <FormError error={save.error} />
-        <div className="flex justify-end gap-2"><Button variant="ghost" onClick={onClose}>Cancel</Button><Button type="submit" variant="navy" loading={save.isPending}>Save</Button></div>
+        <div className="flex justify-end gap-2"><Button variant="ghost" onClick={() => { save.reset(); setSeen(null); onClose(); }}>Cancel</Button><Button type="submit" variant="navy" loading={save.isPending} disabled={!ok}>Save</Button></div>
       </form>
     </Modal>
   );
