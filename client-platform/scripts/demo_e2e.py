@@ -162,8 +162,9 @@ def main():
         tid("start-email").wait_for(timeout=15000)
         portal.reload()
         expect(portal.get_by_role("heading", name=re.compile("Good (morning|afternoon|evening), M"))).to_be_visible(timeout=15000)
-        me = portal.request.get(API + "/me")
-        assert me.status == 200 and me.json()["user"]["email"] == COLLEAGUE, "signing out in the app signed the portal out"
+        # Asked from inside the page, so the browser's own cookie rules apply (also on a host with secure cookies).
+        me = portal.evaluate("() => fetch('/api/v1/me').then((r) => r.ok ? r.json() : { user: { email: 'status ' + r.status } })")
+        assert me["user"]["email"] == COLLEAGUE, f"signing out in the app signed the portal out ({me['user']['email']})"
         step("signing out in the phone app leaves the portal signed in")
 
         # ------------------------------------------------------------- 3. the service worker keeps to the portal
