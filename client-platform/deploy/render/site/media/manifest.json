@@ -11,8 +11,8 @@
       "width": 1920,
       "height": 1080,
       "title": "The client portal and the staff console",
-      "length": "2 min 1 s",
-      "text": "A manager sends a request. The service desk takes it, answers and resolves it, and the manager sees every step at once. Then the admin side: clients, switches and publishing a notice."
+      "length": "2 min 4 s",
+      "text": "A manager sends a request. The service desk takes it, answers and resolves it, and the manager sees every step at once. Then the admin side: clients, switches, publishing a notice and your team's accounts."
     },
     {
       "file": "phone-app.mp4",
@@ -21,7 +21,7 @@
       "width": 780,
       "height": 1688,
       "title": "The phone app",
-      "length": "2 min 9 s",
+      "length": "2 min 13 s",
       "text": "An employee asks for help, follows the request live and rates it. Then a suspicious email, the news and a manager's approvals."
     }
   ],
@@ -31,8 +31,8 @@
       "cover": "visual-tour-cover.jpg",
       "cover_width": 702,
       "cover_height": 497,
-      "pages": 30,
-      "size": "8.7 MB",
+      "pages": 31,
+      "size": "8.8 MB",
       "title": "Visual tour",
       "text": "Every screen of the phone app, the portal, the staff console and the Windows app, with a line on what each one is for."
     },
