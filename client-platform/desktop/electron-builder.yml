@@ -1,0 +1,40 @@
+# Packaging of the desktop app. Build on Windows (or a Windows build machine):  npm run dist
+# The identifier and the publisher name belong to Intrinsic Technology Group; confirm both before
+# the first release, because Windows uses them to recognise updates of the same program.
+appId: com.intrinsicamerica.clientdesktop
+productName: Intrinsic Technology Group
+copyright: Copyright © Intrinsic Technology Group
+directories:
+  output: dist
+  buildResources: build
+files:
+  - src/**
+  - build/icon.png
+  - build/tray.ico
+  - build/tray.png
+  - build/badge.png
+  - app.config.json
+  - package.json
+asar: true
+win:
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+  icon: build/icon.ico
+  # Sign the installer with the organisation's code-signing certificate, or Windows shows a warning.
+  # The certificate is given to the build machine through CSC_LINK / CSC_KEY_PASSWORD, never stored here.
+nsis:
+  oneClick: true
+  perMachine: false            # installs for the signed-in person, no administrator rights needed
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Intrinsic Technology Group
+  uninstallDisplayName: Intrinsic Technology Group
+mac:
+  target: dmg
+  category: public.app-category.business
+  icon: build/icon.png
+  hardenedRuntime: true
+  extendInfo:
+    NSScreenCaptureUsageDescription: Take a picture of your screen to add to a request.
+publish: null                  # no automatic updates until the way of distribution is decided

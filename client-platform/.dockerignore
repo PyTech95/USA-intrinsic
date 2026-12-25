@@ -1,0 +1,22 @@
+# Build context of deploy/render/Dockerfile: the client-platform folder. Only source goes in.
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.expo
+**/dist
+**/dist-web
+**/coverage
+**/htmlcov
+**/*.gz
+api/uploads
+api/tests
+api/.env
+desktop
+docs
+scripts
+mobile/__tests__
+mobile/ios
+mobile/android
+portal/src/test

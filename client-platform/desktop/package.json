@@ -1,0 +1,25 @@
+{
+  "name": "client-platform-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Intrinsic Technology Group client app for Windows",
+  "author": "Intrinsic Technology Group",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/policy.test.js",
+    "test:smoke": "node --test test/smoke.test.js",
+    "lint": "eslint src test",
+    "pack": "electron-builder --win --dir",
+    "dist": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "eslint": "10.17.0",
+    "globals": "17.4.0",
+    "playwright-core": "1.66.1"
+  }
+}

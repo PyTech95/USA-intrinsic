@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#00388e">
+  <title>Intrinsic Technology Group client platform: review demo</title>
+  <meta name="description" content="A working demo of the client app, the client portal and the staff console built for Intrinsic Technology Group. Sample data only.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/review/static/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/review/static/fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/review/static/review.css">
+  <script src="/review/static/review.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#sign-in">Skip to how to sign in</a>
+
+  <header class="top">
+    <div class="wrap top-row">
+      <img class="logo" src="/review/static/logo-white.webp" width="728" height="180" alt="Intrinsic Technology Group">
+      <p class="chip">Sample data only</p>
+    </div>
+
+    <div class="wrap opening">
+      <div class="opening-text">
+        <p class="label">Review demo</p>
+        <h1>Client app, portal and staff console</h1>
+        <p class="lead">A working demo built for Intrinsic Technology Group. Open it, sign in as one of the
+          sample people and use it the way your clients and your service desk would. About 15 minutes
+          shows the whole of it.</p>
+
+        <nav class="doors" aria-label="Open the demo">
+          <a class="door" href="/">
+            <span class="door-name">Client portal</span>
+            <span class="door-what">What your clients see in a browser: requests, approvals, security, documents.</span>
+            <span class="door-who" data-who="portal">Sign in as a manager.</span>
+            <svg class="door-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </a>
+          <a class="door" href="/staff">
+            <span class="door-name">Staff console</span>
+            <span class="door-what">Where your service desk answers, and your administrators manage every client.</span>
+            <span class="door-who" data-who="staff">Sign in as a technician or an administrator.</span>
+            <svg class="door-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </a>
+          <a class="door" href="/review/phone" data-phone-door>
+            <span class="door-name">Phone app</span>
+            <span class="door-what">The iPhone and Android app, shown in a phone-sized preview.</span>
+            <span class="door-who" data-who="phone">Sign in as an employee.</span>
+            <svg class="door-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </a>
+        </nav>
+      </div>
+
+      <figure class="handset" data-loop hidden>
+        <div class="handset-body">
+          <video class="handset-screen" muted loop playsinline preload="metadata" width="600" height="1298"
+                 aria-label="Recording of the phone app: a request moves from received to assigned to working on it, then a message arrives."></video>
+        </div>
+        <figcaption>
+          <span>Recorded in this demo: a request, followed live.</span>
+          <button class="quiet" type="button" data-loop-toggle aria-pressed="false">Pause</button>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <section class="band" id="sign-in" aria-labelledby="sign-in-title">
+      <div class="wrap two">
+        <div>
+          <h2 id="sign-in-title">How to sign in</h2>
+          <ol class="steps">
+            <li>
+              <h3>Choose a sample person</h3>
+              <p>Every sign-in screen lists them. Choose one, then press Send me a code.</p>
+            </li>
+            <li>
+              <h3>Enter the demo code</h3>
+              <p>It is the six-digit code in the message PyTech Digital sent you with this link.</p>
+            </li>
+            <li>
+              <h3>Enter it once more</h3>
+              <p>The second step asks for the code from an authenticator app. In this demo it is the
+                same six digits. Real accounts use their own authenticator app.</p>
+            </li>
+          </ol>
+          <p class="aside">The client portal and the staff console share one sign-in per browser. To keep
+            both open side by side, open one of them in a private window. The phone app signs in on its own.</p>
+        </div>
+
+        <div class="people" aria-live="polite">
+          <h3>The sample people</h3>
+          <p class="people-note" data-people-note>Loading the list…</p>
+          <table class="people-table" role="table" data-people hidden>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Name</th><th scope="col" role="columnheader">Role</th><th scope="col" role="columnheader">Good for looking at</th></tr></thead>
+            <tbody role="rowgroup"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band tint" id="watch" aria-labelledby="watch-title" data-films hidden>
+      <div class="wrap">
+        <h2 id="watch-title">Watch first</h2>
+        <p class="intro">Two short screen recordings of this demo, without sound. Four minutes together.</p>
+        <div class="films" data-films-list></div>
+      </div>
+    </section>
+
+    <section class="band" id="path" aria-labelledby="path-title">
+      <div class="wrap">
+        <h2 id="path-title">A 15-minute path through it</h2>
+        <p class="intro">One request, from the employee who sends it to the technician who solves it, and
+          then what a manager and an administrator see.</p>
+        <ol class="path">
+          <li>
+            <p class="path-where">Phone app <span data-who-name="employee">as an employee</span></p>
+            <h3>Send a request</h3>
+            <p>Tap Get help now, choose what it is about and describe it in a sentence. Add a photo if you
+              like. The request appears under My requests at once.</p>
+          </li>
+          <li>
+            <p class="path-where">Staff console <span data-who-name="technician">as a technician</span>, in a private window</p>
+            <h3>Take it and answer</h3>
+            <p>The new request is in the queue. Open it, choose Assign to me and write a reply in the
+              chat. When you are done, set the status to Resolved.</p>
+          </li>
+          <li>
+            <p class="path-where">Back in the phone app</p>
+            <h3>Watch it arrive</h3>
+            <p>The progress and the technician's message have arrived without reloading. Confirm with
+              It works now and rate the help.</p>
+          </li>
+          <li>
+            <p class="path-where">Client portal <span data-who-name="manager">as a manager</span></p>
+            <h3>See what a manager sees</h3>
+            <p>Home shows the open requests and the approvals that are waiting. Approve the new employee,
+              then open Overview for the month's numbers and press Monthly report (PDF).</p>
+          </li>
+          <li>
+            <p class="path-where">Staff console <span data-who-name="administrator">as an administrator</span></p>
+            <h3>Run it from the admin side</h3>
+            <p>Under Organizations, open Sample Client LLC and look at its switches, users and devices.
+              Under Publish, write a notice. It is on the client's Home a moment later.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band tint" id="read" aria-labelledby="read-title" data-documents hidden>
+      <div class="wrap">
+        <h2 id="read-title">Read</h2>
+        <div class="documents" data-documents-list></div>
+      </div>
+    </section>
+
+    <section class="band" id="good-to-know" aria-labelledby="know-title">
+      <div class="wrap narrow">
+        <h2 id="know-title">Good to know</h2>
+        <ul class="notes">
+          <li><strong>Everything is sample data.</strong> Sample Client LLC, its people, requests, devices
+            and invoices are invented. Nothing here is connected to your website, your clients or your email.</li>
+          <li data-sleeps hidden><strong>The demo rests when nobody uses it.</strong> After about 15 quiet
+            minutes it goes to sleep. The next visit takes up to a minute to open, and the sample data starts
+            fresh: anything you added is gone.</li>
+          <li><strong>No email leaves this demo.</strong> Sample people never receive mail, and invitations
+            you send from the Users page are not delivered.</li>
+          <li><strong>The phone app here is a preview.</strong> It runs the app's own code in your browser.
+            Notifications on the lock screen, Face ID and voice notes belong to the installed app on an
+            iPhone or an Android phone, which is the next step.</li>
+          <li><strong>Nothing is live.</strong> Your website is unchanged, nothing is in an app store and no
+            real client has an account. Each of those steps waits for your written approval.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <img src="/review/static/logo-white.webp" width="728" height="180" alt="Intrinsic Technology Group" class="logo small">
+      <p>Review demo prepared by PyTech Digital for Intrinsic Technology Group. Sample data only.</p>
+    </div>
+  </footer>
+</body>
+</html>

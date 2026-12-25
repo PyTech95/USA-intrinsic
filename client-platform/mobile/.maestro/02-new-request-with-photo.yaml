@@ -1,0 +1,38 @@
+# Get help: a new request with a photo, sent in under a minute, visible in the list at once.
+appId: com.pytechdigital.intrinsicdemo
+---
+- runFlow:
+    file: common/sign-in.yaml
+    env:
+      EMAIL: r.gomez@sampleclient.example
+- addMedia:
+    - "../assets/splash-logo.png"
+- tapOn:
+    id: "get-help"
+- tapOn:
+    id: "category-printer"
+- tapOn:
+    id: "description"
+- inputText: "The front desk printer shows a paper jam. It started after lunch."
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Add: Library"
+- tapOn: "Add: Library"
+# The phone's own photo picker: choose the first picture.
+- tapOn:
+    point: "17%,30%"
+- runFlow:
+    when:
+      visible: "Add"
+    commands:
+      - tapOn: "Add"
+- assertVisible: "photo-.*"
+- tapOn:
+    id: "send-request"
+- assertVisible: "Progress"
+- assertVisible: "Received"
+- assertVisible: "The front desk printer shows a paper jam"
+# The new request is in the list.
+- back
+- tapOn: "Requests"
+- assertVisible: "The front desk printer shows a paper jam"

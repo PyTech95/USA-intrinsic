@@ -1,0 +1,37 @@
+# Signs in with an email code and, when asked, the second step. Used by the other flows.
+appId: com.pytechdigital.intrinsicdemo
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "start-email"
+- tapOn:
+    id: "email"
+- inputText: ${EMAIL}
+- tapOn:
+    id: "send-code"
+- tapOn:
+    id: "code"
+- inputText: ${DEMO_CODE}
+- tapOn:
+    id: "verify-code"
+- runFlow:
+    when:
+      visible:
+        id: "verify-totp"
+    commands:
+      - tapOn:
+          id: "code"
+      - inputText: ${DEMO_CODE}
+      - tapOn:
+          id: "verify-totp"
+# First time on this phone: the app offers the app lock and notifications.
+- repeat:
+    while:
+      visible:
+        id: "setup-continue"
+    commands:
+      - tapOn:
+          id: "setup-continue"
+- assertVisible:
+    id: "get-help"

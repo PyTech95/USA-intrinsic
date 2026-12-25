@@ -1,0 +1,27 @@
+# A manager approves a request in one tap, and declines another with a reason.
+appId: com.pytechdigital.intrinsicdemo
+---
+- runFlow:
+    file: common/sign-in.yaml
+    env:
+      EMAIL: sarah.patel@sampleclient.example
+- tapOn: "More"
+- tapOn: "Approvals"
+- assertVisible: "PDF editor for M. Chen"
+- tapOn:
+    id: "approve"
+    index: 0
+- assertVisible: "Approved. The service desk can start now."
+# The second one is declined with a note for the requester.
+- tapOn:
+    id: "decline"
+    index: 0
+- tapOn:
+    id: "decline-reason"
+- inputText: "Please wait for the new budget."
+- tapOn:
+    id: "confirm-decline"
+- assertVisible: "Declined. The requester has been told."
+- tapOn:
+    id: "segment-decided"
+- assertVisible: "PDF editor for M. Chen"

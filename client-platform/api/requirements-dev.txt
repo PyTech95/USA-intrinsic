@@ -1,0 +1,7 @@
+-r requirements.txt
+# Tests, checks and the in-memory database stand-in (MONGO_URL=memory://).
+mongomock-motor==0.0.36
+pytest==9.2.0
+pytest-asyncio==1.5.0
+pytest-cov==7.1.0
+ruff==0.17.8

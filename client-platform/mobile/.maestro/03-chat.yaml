@@ -1,0 +1,21 @@
+# Chat with the service desk on an open request.
+appId: com.pytechdigital.intrinsicdemo
+---
+- runFlow:
+    file: common/sign-in.yaml
+    env:
+      EMAIL: sarah.patel@sampleclient.example
+- tapOn: "Requests"
+- tapOn:
+    id: "segment-mine"
+- tapOn: "Cannot open shared drive"
+- assertVisible: "Progress"
+- tapOn:
+    id: "open-chat"
+- tapOn:
+    id: "chat-input"
+- inputText: "Thank you. It is working again on my laptop."
+- tapOn:
+    id: "chat-send"
+- assertVisible: "Thank you. It is working again on my laptop."
+- assertVisible: "Sent"

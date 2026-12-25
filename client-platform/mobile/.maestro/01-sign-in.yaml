@@ -1,0 +1,27 @@
+# Sign-in: welcome screen, email code, second step, Home.
+appId: com.pytechdigital.intrinsicdemo
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Client app"
+- assertVisible: "Support, security and reports for your business"
+- assertVisible: "Protected by multi-factor sign-in"
+- runFlow:
+    file: common/sign-in.yaml
+    env:
+      EMAIL: r.gomez@sampleclient.example
+- assertVisible: "Get help now"
+- assertVisible: "Home"
+- assertVisible: "Requests"
+- assertVisible: "Security"
+- assertVisible: "News"
+- assertVisible: "More"
+# Signing out returns to the welcome screen.
+- tapOn: "More"
+- scrollUntilVisible:
+    element:
+      id: "sign-out"
+- tapOn:
+    id: "sign-out"
+- assertVisible:
+    id: "start-email"

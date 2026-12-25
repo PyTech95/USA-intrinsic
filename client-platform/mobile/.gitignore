@@ -1,0 +1,15 @@
+node_modules/
+.expo/
+.expo-export-check/
+dist/
+ios/
+android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.env
+.env.*
+!.env.example
+expo-env.d.ts

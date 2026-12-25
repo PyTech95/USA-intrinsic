@@ -1,0 +1,42 @@
+# Dependencies and build output
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+dist-web/
+.expo/
+.expo-export-check/
+expo-env.d.ts
+ios/
+android/
+
+# Test and tool caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage/
+
+# Files people upload while the API runs locally
+uploads/
+backups/
+
+# Secrets and local settings: only the *.example files are kept
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db

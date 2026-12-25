@@ -1,0 +1,4 @@
+# The review demo keeps its sample data in memory (MONGO_URL=memory://), so it needs the API's
+# packages and the in-memory database stand-in that the tests use. Nothing else.
+-r ../../api/requirements.txt
+mongomock-motor==0.0.36

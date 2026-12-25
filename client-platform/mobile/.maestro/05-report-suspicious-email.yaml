@@ -1,0 +1,26 @@
+# Report a suspicious email. Saying "I entered my password" makes it urgent and shows the call button.
+appId: com.pytechdigital.intrinsicdemo
+---
+- runFlow:
+    file: common/sign-in.yaml
+    env:
+      EMAIL: r.gomez@sampleclient.example
+- tapOn:
+    id: "quick-phishing"
+- assertVisible: "Report a suspicious email"
+- tapOn:
+    id: "report-sender"
+- inputText: "billing@invoice-check.example"
+- tapOn:
+    id: "report-subject"
+- inputText: "Your invoice is overdue"
+- hideKeyboard
+- tapOn: "Did you enter your password?"
+- assertVisible: "We treat this as urgent. After you send this, please call the service desk."
+- tapOn:
+    id: "send-report"
+- assertVisible: "Good catch"
+- assertVisible: "Do not reply or open attachments. We will tell you what we find."
+- tapOn:
+    id: "follow-report"
+- assertVisible: "Urgent"

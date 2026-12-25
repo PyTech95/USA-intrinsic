@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.com.intrinsicamerica.clientapp"],
+        "components": [
+          { "/": "/requests/*", "comment": "A request or its chat" },
+          { "/": "/approvals", "comment": "Approvals" },
+          { "/": "/news/*", "comment": "Notices and events" },
+          { "/": "/security/*", "comment": "Advisories" }
+        ]
+      }
+    ]
+  }
+}

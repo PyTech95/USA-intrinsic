@@ -1,0 +1,37 @@
+# systemd unit for the client platform API. Install as /etc/systemd/system/client-platform-api.service
+#   systemctl daemon-reload && systemctl enable --now client-platform-api
+# The API listens on 127.0.0.1:8100 only; nginx (deploy/nginx-portal.conf) is the only way in.
+[Unit]
+Description=Intrinsic Technology Group client platform API
+After=network-online.target mongod.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clientplatform
+Group=clientplatform
+WorkingDirectory=/var/www/client-platform/current/api
+# Secrets and settings live outside the release folders, readable by this user only (chmod 600).
+EnvironmentFile=/etc/client-platform/api.env
+# The monthly PDF report keeps a small font cache; the home folder is closed to this service.
+Environment=XDG_CACHE_HOME=/var/lib/client-platform/cache
+ExecStart=/var/www/client-platform/venv/bin/uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8100 --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+
+# One process: the live-update hub and the background jobs live in memory. See docs/ARCHITECTURE.md
+# before starting more than one.
+
+# Keep the service in its box.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/client-platform
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

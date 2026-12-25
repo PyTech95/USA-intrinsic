@@ -1,0 +1,10 @@
+line-length = 120
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
+ignore = ["S101", "B008", "S311", "S105", "S106", "S108", "UP017"]
+
+[lint.per-file-ignores]
+"tests/*" = ["S", "B", "BLE"]
+"app/seed/*" = ["S"]
