@@ -1,0 +1,50 @@
+{
+  "loop": {
+    "file": "app-loop.mp4",
+    "poster": "app-loop-poster.jpg"
+  },
+  "films": [
+    {
+      "file": "portal-and-staff-console.mp4",
+      "poster": "portal-and-staff-console-poster.jpg",
+      "shape": "wide",
+      "width": 1920,
+      "height": 1080,
+      "title": "The client portal and the staff console",
+      "length": "2 min 1 s",
+      "text": "A manager sends a request. The service desk takes it, answers and resolves it, and the manager sees every step at once. Then the admin side: clients, switches and publishing a notice."
+    },
+    {
+      "file": "phone-app.mp4",
+      "poster": "phone-app-poster.jpg",
+      "shape": "tall",
+      "width": 780,
+      "height": 1688,
+      "title": "The phone app",
+      "length": "2 min 9 s",
+      "text": "An employee asks for help, follows the request live and rates it. Then a suspicious email, the news and a manager's approvals."
+    }
+  ],
+  "documents": [
+    {
+      "file": "client-platform-visual-tour.pdf",
+      "cover": "visual-tour-cover.jpg",
+      "cover_width": 702,
+      "cover_height": 497,
+      "pages": 30,
+      "size": "8.7 MB",
+      "title": "Visual tour",
+      "text": "Every screen of the phone app, the portal, the staff console and the Windows app, with a line on what each one is for."
+    },
+    {
+      "file": "client-login-and-app-page-design.pdf",
+      "cover": "design-cover.jpg",
+      "cover_width": 660,
+      "cover_height": 510,
+      "pages": 15,
+      "size": "3.5 MB",
+      "title": "Client Login and the client app page",
+      "text": "The design of the two additions to your website, shown for your approval before anything is built."
+    }
+  ]
+}
