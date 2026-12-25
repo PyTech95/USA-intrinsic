@@ -16,7 +16,5 @@ api/.env
 desktop
 docs
 scripts
-mobile/__tests__
 mobile/ios
 mobile/android
-portal/src/test
