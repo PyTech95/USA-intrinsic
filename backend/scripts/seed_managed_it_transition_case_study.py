@@ -1,274 +1,154 @@
-"""Case study: Managed IT Transition and Client Onboarding (supplied by the client, Dec 2026).
+"""Case study: Managed IT Transition for a Multi-Site Organization (supplied by the client).
 
-The client sent two Word documents for the same case study: an abridged overview and the full
-case study. Both are on one page, the overview first and the full case study below it, so the
-site has one address for the subject instead of two near-identical pages.
+This is the client's revised version ("Final Revised", received 29 Dec 2026) of the Month 1 case
+study. It replaces the longer two-document version prepared on 22 Dec 2026 ("Managed IT Transition
+and Client Onboarding"), which was never published.
 
-Wording is the client's. Two things differ from the documents, on purpose:
-- "ITG" is written out as "Intrinsic Technology Group" (the company name is written in full
-  everywhere on the site).
-- The company paragraph appears once, in the page's "About Intrinsic Technology Group" block.
-  The abridged document's "Why Intrinsic Technology Group" paragraph says the same thing and
-  is not repeated.
+Wording is the client's, checked word for word against the Word file. Differences, on purpose:
+- The section "Intended Transition Outcomes" of the Word file is replaced by "The Outcome", three
+  paragraphs the client sent on 29 Dec 2026 for the Case Studies version.
+- The company is named in full. The supplied outcome text says "Intrinsic's managed IT services"
+  and the brief's SEO title and meta description say "Intrinsic"; the client confirmed on
+  29 Dec 2026 to use "Intrinsic Technology Group" everywhere. See SUPPLIED below for the originals.
+- The bold line under the title in the Word file is the page's category line (`tag`).
 
-It describes a representative engagement, not a named client, so it carries no result figures.
+The opening calls this a representative scenario and the exhibits illustrative planning documents.
+That wording is the client's and stays until the client changes it. It carries no result figures.
 Do not add any.
+
+Publishing brief (internal part of the Word file), followed here: address, card text, callout,
+hero and exhibit asset names, alt texts and positions (Exhibit 2 large, 1 and 3 as previews, all
+three open at full size), captions as visible text, links to Managed IT Services, vCIO & vCISO
+and Contact.
 
 `sections` is a list of {"heading", "level", "blocks"} read by frontend/src/pages/CaseStudy.jsx
 and backend/ssr_render.py. A block is one of:
-  {"type": "p", "text": str}
+  {"type": "p", "text": str}                      text may carry links written as [text](/address)
   {"type": "list", "ordered": bool, "items": [str | {"lead": str, "text": str}], "style": "cards" (optional)}
   {"type": "table", "columns": [str], "rows": [[str]]}
+  {"type": "exhibit", "number": int, "title": str, "text": str, "image": str, "alt": str,
+   "width": int, "height": int, "display": "wide" | "compact"}
 """
 import asyncio
 
 NAME = "Intrinsic Technology Group"
+SLUG = "transitioning-to-managed-it-services"          # the address the brief proposes
+PATH = f"/case-studies/{SLUG}"
+
+# What the client supplied where the page differs (see the notes above).
+SUPPLIED = {
+    "seo_title": "Managed IT Transition and Client Onboarding | Intrinsic",
+    "seo_description": "Explore Intrinsic’s approach to managed IT transitions for multi-site organizations, including discovery, security, support onboarding and ongoing oversight.",
+    "outcome_first_paragraph": "The structured transition enabled the client to move to Intrinsic’s managed IT services while maintaining continuity of IT support across its business locations and remote workforce.",
+}
 
 
 def p(text):
     return {"type": "p", "text": text}
 
 
-def ul(*items):
-    return {"type": "list", "ordered": False, "items": list(items)}
+def exhibit(number, title, text, image, alt, display):
+    """One of the three planning documents (2400 x 1560 in the Word file, exported without loss)."""
+    return {"type": "exhibit", "number": number, "title": title, "text": text, "image": image, "alt": alt,
+            "width": 2400, "height": 1560, "display": display}
 
 
-def ol(*items):
-    return {"type": "list", "ordered": True, "items": list(items)}
-
-
-def lead(label, text):
-    return {"lead": label, "text": text}
-
-
-def table(columns, *rows):
-    return {"type": "table", "columns": list(columns), "rows": [list(r) for r in rows]}
-
-
-# ---- Overview (the abridged document) ----
-OVERVIEW = [
-    {"heading": "The challenge", "level": 2, "blocks": [
-        p("Undocumented access, incomplete inventories, unverified backups and informal user processes put a change of IT support at risk."),
-        p("The risk grows when a long-time IT lead or outgoing provider holds knowledge that was never written down. The organization needs a handover that captures it without interrupting daily work."),
+SECTIONS = [
+    {"heading": "The Challenge", "level": 2, "blocks": [
+        p("Incomplete infrastructure inventories, undocumented administrative access, unverified backups and informal user support processes can complicate the transfer of IT responsibilities."),
+        p("These challenges become particularly significant when knowledge of critical systems and their dependencies resides with an internal IT lead or an outgoing service provider."),
+        p("The transition requires a structured approach to capturing this knowledge, establishing visibility across the technology environment and minimizing disruption to daily operations."),
     ]},
-    {"heading": "Our approach", "level": 2, "blocks": [
-        ol(
-            lead("Discover", "secure the access handover and inventory users, devices, servers and network."),
-            lead("Stabilize", "deploy monitoring and automated patching, piloting before full rollout."),
-            lead("Protect", "review endpoint security, Microsoft 365 and Entra ID controls, and backups."),
-            lead("Go live", "launch help desk support with a client portal and clear instructions for staff."),
-            lead("Improve", "guide planning and budgets through virtual CIO (vCIO) reviews."),
-        ),
-        p("A project manager leads the transition, with a weekly client check-in and a named owner for every action item."),
+    {"heading": "The Transition Approach", "level": 2, "blocks": [
+        p("Intrinsic Technology Group's transition process begins with discovery and documentation. Administrative access, users, endpoints, servers, network infrastructure and existing system configurations are reviewed to establish an understanding of the technology environment."),
+        exhibit(1, "Exhibit 1 — Transition Readiness & Dependencies.",
+                "The illustrative plan identifies administrative access, inventories, management tools, backup documentation and knowledge transfer as readiness inputs.",
+                "/images/cases/transition-readiness-dependencies.webp",
+                "Pre-deployment dependency register showing required inputs, verification evidence and the monitoring pilot readiness decision.",
+                display="compact"),
+        p("Monitoring and automated patch management are introduced through a phased deployment. Initial pilot implementations help identify technical dependencies and potential operational issues before management capabilities are extended across the organization."),
+        p("The security review addresses endpoint protection, Microsoft 365, Microsoft Entra ID and existing backup arrangements. Identified gaps inform remediation priorities and ongoing management requirements."),
+        exhibit(2, "Exhibit 2 — Technical Deployment & Validation Plan.",
+                "The illustrative plan covers monitoring and patching pilots, endpoint security, Microsoft 365, Entra ID and backup validation.",
+                "/images/cases/technical-deployment-validation-plan.webp",
+                "Technical deployment register for monitoring, patching, endpoint security, Microsoft 365 and Entra ID, and backup oversight.",
+                display="wide"),
+        p("The help desk transition establishes a centralized support channel, providing employees with access to a client portal, service request procedures and escalation arrangements."),
+        p("The transition approach includes a dedicated project manager, weekly client meetings, documented action items and clearly assigned responsibilities."),
+        p("Following onboarding, ongoing [managed IT services](/services/managed-it) encompass user support, infrastructure, cloud services, cybersecurity and backup oversight. Regular [vCIO reviews](/services/vcio-vciso) support technology roadmap development, budgeting and the prioritization of future technology initiatives."),
+        exhibit(3, "Exhibit 3 — Operational Handover & Service Readiness.",
+                "The illustrative plan covers support routing, user onboarding, service ownership, documentation and ongoing technology reviews.",
+                "/images/cases/operational-handover-service-readiness.webp",
+                "Operational handover register covering help desk routing, user onboarding, service ownership, documentation and acceptance criteria.",
+                display="compact"),
     ]},
-    {"heading": "What we manage", "level": 2, "blocks": [
-        ul(
-            lead("Help desk", "user support, ticketing portal, onboarding and offboarding"),
-            lead("Network and servers", "monitoring, patching, firewalls, switches and wireless"),
-            lead("Cloud and identity", "Microsoft 365, Azure, Entra ID and Intune"),
-            lead("Security", "endpoint detection and response, email security and awareness training"),
-            lead("Continuity", "backup oversight and disaster recovery planning"),
-            lead("Strategy", "technology roadmap, budgeting and procurement"),
-        ),
-    ]},
-    {"heading": "What the client gains", "level": 2, "blocks": [
-        {**ul(
-            "A documented view of the IT environment",
-            "Consistent monitoring, patching and backup oversight",
-            "One support channel with tracked tickets",
-            "A technology roadmap tied to budget",
-        ), "style": "cards"},
+    {"heading": "The Outcome", "level": 2, "blocks": [
+        p("The structured transition enabled the client to move to Intrinsic Technology Group’s managed IT services while maintaining continuity of IT support across its business locations and remote workforce."),
+        p("The transfer of critical technical knowledge reduced dependency on the outgoing provider, while defined service responsibilities gave employees and leadership clarity on how their technology environment was supported and managed."),
+        p("The client gained greater visibility into its IT environment, clearer operational accountability, and a foundation for ongoing technology planning aligned with its business priorities."),
     ]},
 ]
 
-# ---- Full case study (the full document) ----
-FULL = [
-    {"heading": "Full case study", "level": 2, "id": "full-case-study", "divider": True, "blocks": []},
-    {"heading": "Executive summary", "level": 3, "blocks": [
-        p(f"{NAME}'s phased onboarding moves a multi-site organization to managed IT while day-to-day support continues. The work covers access handover, discovery, tooling, security, backup, help desk go-live and ongoing strategy. The goal is a documented, monitored and supportable environment with clear ownership."),
-    ]},
-    {"heading": "Engagement profile", "level": 3, "blocks": [
-        p("This case study describes a representative engagement rather than a single named client."),
-        table(
-            ("Environment", "Typical scope"),
-            ("Users and sites", "Multi-site, office and remote staff"),
-            ("Endpoints", "Windows and macOS laptops and desktops"),
-            ("Servers", "Hyper-V or VMware virtual servers, some on-premises file services"),
-            ("Cloud", "Microsoft 365, Entra ID, Azure"),
-            ("Network", "Firewalls, switches, wireless, VPN"),
-            ("Services", "Help desk, network operations (NOC), virtual CIO (vCIO)"),
-        ),
-    ]},
-    {"heading": "The challenge", "level": 3, "blocks": [
-        p("A change of IT support carries most risk where knowledge and access are undocumented."),
-        ul(
-            lead("Access", "admin credentials spread across staff, vendors or a previous provider."),
-            lead("Visibility", "incomplete asset, server and application inventories."),
-            lead("Overlap", "old and new monitoring or security agents can conflict."),
-            lead("Recovery", "backup coverage and restore ability are often unverified."),
-            lead("People processes", "user onboarding and offboarding handled informally."),
-        ),
-    ]},
-    {"heading": "Transition approach", "level": 3, "blocks": [
-        table(
-            ("Phase", "Technical work", "Deliverable"),
-            ("0. Pre-transition", "Collect runbooks, admin credentials and asset records by secure link; walk through sites; confirm vendor and ISP contacts", "Transition plan and access register"),
-            ("1. Discovery and tooling", "Deploy monitoring agents; map the network with Auvik; audit servers and applications; apply patch policies; remove conflicting tools", "Asset inventory and network map"),
-            ("2. Security and cloud", "Deploy or coordinate endpoint detection and response (EDR/MDR); add email security and DNS filtering; review backups; transfer cloud and software billing", "Security and backup baseline"),
-            ("3. Help desk go-live", "Enable ticketing portal; tell staff how to get support; finalize onboarding and offboarding procedures", "Live support"),
-            ("4. Steady state", "Hold operations reviews; build the technology roadmap; update the disaster recovery plan; plan budgets", "Roadmap and regular reporting"),
-        ),
-    ]},
-    {"heading": "Indicative timeline", "level": 3, "blocks": [
-        p("Timing depends on size, number of sites and how quickly access is handed over."),
-        table(
-            ("Period", "Milestone"),
-            ("Before start", "Kickoff, access requests, site walkthrough planning"),
-            ("Weeks 1\u20132", "Discovery and monitoring deployment"),
-            ("Weeks 2\u20133", "Security, backup and cloud review"),
-            ("Weeks 3\u20134", "Help desk go-live"),
-            ("First 90 days", "Stabilization, operations meetings, roadmap development"),
-        ),
-        p("Larger or more complex environments can need two to three months before go-live."),
-    ]},
-    {"heading": "Roles and responsibilities", "level": 3, "blocks": [
-        table(
-            ("Role", f"{NAME} responsibility"),
-            ("Project manager", "Transition plan, milestones, action items, status reporting"),
-            ("Onboarding engineer", "Agent deployment, discovery, configuration"),
-            ("Systems administrator", "Servers, network, cloud, escalations"),
-            ("Help desk", "Ticket triage, user support, onboarding and offboarding"),
-            ("vCIO", "Roadmap, budget planning, executive reviews"),
-            ("Account manager", "Relationship and service oversight"),
-        ),
-        p("The client names a primary contact and backup, supplies access and records, and approves changes."),
-    ]},
-    {"heading": "Risks and mitigations", "level": 3, "blocks": [
-        table(
-            ("Risk", "Mitigation"),
-            ("Missing or outdated credentials", "Request early, verify each login, store in a vault"),
-            ("Key knowledge holder leaves", "Overlap period and written runbooks"),
-            ("Agent or security tool conflicts", "Pilot first, then remove replaced tools"),
-            ("Gap in backup coverage", "Keep existing backups until new coverage passes a restore test"),
-            ("Service disruption", "Parallel operation and off-hours changes"),
-            ("Staff unsure how to get help", "Go-live notice and help desk guide"),
-        ),
-    ]},
-    {"heading": "Technical details", "level": 3, "blocks": []},
-    {"heading": "Monitoring and patching", "level": 4, "blocks": [
-        ul(
-            "Pilot the remote monitoring agent on a small set of servers, then roll out to all servers and workstations.",
-            "Install a network monitoring collector on a suitable host at each main site.",
-            "Automate operating system, security and third-party application updates.",
-        ),
-    ]},
-    {"heading": "Identity and devices", "level": 4, "blocks": [
-        ul(
-            "Administer Microsoft 365 and Entra ID, including Conditional Access policies.",
-            "Enroll and provision devices with Microsoft Intune, using standard builds.",
-            "Support remote access through VPN, Azure Virtual Desktop or Global Secure Access.",
-        ),
-    ]},
-    {"heading": "Security", "level": 4, "blocks": [
-        ul(
-            "Coordinate EDR/MDR, whether newly deployed or under an existing contract.",
-            "Run security awareness training and phishing simulations, for example with KnowBe4.",
-            "Review Microsoft Secure Score and remediate gaps.",
-        ),
-    ]},
-    {"heading": "Backup and recovery", "level": 4, "blocks": [
-        ul(
-            "Review servers, Microsoft 365 data and offsite copies, using tools such as Veeam or Datto.",
-            "Test restores and write the business continuity and disaster recovery procedures.",
-        ),
-    ]},
-    {"heading": "Documentation", "level": 4, "blocks": [
-        ul(
-            "Keep administrative credentials in a password vault with role-based access.",
-            "Maintain asset inventory, network diagrams, vendor contacts and a change log.",
-        ),
-    ]},
-    {"heading": "Governance and communication", "level": 3, "blocks": [
-        ul(
-            "A project manager owns the plan, with a weekly client sync during transition.",
-            "Every action item has a named owner.",
-            "Offboarding requests create an auditable ticket, including urgent account disables.",
-        ),
-    ]},
-    {"heading": "Intended outcomes", "level": 3, "blocks": [
-        ul(
-            "A single documented view of users, devices, servers and vendors.",
-            "Consistent patching, monitoring and backup oversight.",
-            "One support channel with tracked tickets.",
-            "A technology roadmap tied to budget planning.",
-        ),
-    ]},
-    {"heading": "Measuring success", "level": 3, "blocks": [
-        table(
-            ("Measure", "What it shows"),
-            ("Monitoring coverage", "Share of servers and workstations reporting"),
-            ("Patch compliance", "Share of devices current on updates"),
-            ("Restore test results", "Whether backups can be recovered"),
-            ("SLA attainment", "Response and resolution against targets"),
-            ("User satisfaction", "Feedback on closed tickets"),
-            ("Documentation completeness", "Credentials, assets and procedures recorded"),
-        ),
-    ]},
-    {"heading": "Next steps", "level": 3, "blocks": [
-        p("A transition starts with a discovery conversation covering sites, users, systems, current support arrangements and target dates."),
-    ]},
-]
-
-SUMMARY = f"How {NAME} moves a multi-site organization to managed IT while support keeps running."
+SUMMARY = "A structured managed IT transition for a multi-site environment, covering discovery, access handover, security review and support onboarding."
 
 CASE_STUDY = {
-    "tag": "Multi-Site Organization \u00b7 Managed IT Transition",
-    "title": "Managed IT Transition and Client Onboarding",
-    "card_title": "Managed IT Transition and Client Onboarding",
+    "slug": SLUG,
+    "title": "Managed IT Transition for a Multi-Site Organization",
+    "card_title": "Managed IT Transition for a Multi-Site Organization",
+    "tag": "Managed IT Services — Client Transition and Onboarding",
     "previous_titles": [],
-    "content_revision": "managed-it-transition-v1",
-    # A representative engagement: no result figure to show.
-    "stat": "Representative engagement",
+    "content_revision": "managed-it-transition-v2",
+    # Callout beside the "Case Study" label: the brief allows a verified outcome, none, or this.
+    "stat": "Structured IT Transition",
     "summary": SUMMARY,
-    "seo_title": f"Managed IT Transition and Onboarding | {NAME}",
-    "seo_description": f"How {NAME} moves a multi-site organization to managed IT while support keeps running: phases, timeline, roles and risks.",
+    "seo_title": "Managed IT Transition and Client Onboarding | Intrinsic Technology Group",
+    "seo_description": "Explore Intrinsic Technology Group’s approach to managed IT transitions for multi-site organizations, including discovery, security, support onboarding and ongoing oversight.",
+    "seo_keywords": "managed IT transition, IT onboarding, switching IT providers, multi-site managed IT, managed IT services, IT transition plan",
     "body": "\n".join([
-        SUMMARY,
-        "This overview describes a representative engagement: an organization with several locations, office and remote staff, on-premises servers and Microsoft 365.",
+        "Transitioning a multi-site organization to a new managed IT services provider requires a coordinated transfer of administrative access, technical documentation, infrastructure management, cybersecurity responsibilities and user support.",
+        "This representative scenario illustrates Intrinsic Technology Group’s approach to onboarding an organization with office-based and remote employees, on-premises infrastructure and a Microsoft 365 environment. The exhibits are illustrative planning documents, not completed client records.",
     ]),
-    # The fixed "Challenge / Solution and Impact / Results" blocks are not used: the page shows `sections`.
     "challenge": "",
     "approach": "",
     "results": [],
-    "sections": OVERVIEW + FULL,
-    "cta": {
-        "title": "Planning a change in IT support?",
-        "link_text": f"Talk to {NAME}",
-        "text": "about a transition plan for your organization.",
-        "to": "/contact",
-    },
-    "related": [
-        {"kind": "Article", "label": "When Is It Time to Change Your IT Service Provider?", "to": "/blog/when-to-change-it-service-provider"},
-        {"kind": "Service", "label": "Managed IT Services", "to": "/services/managed-it"},
-        {"kind": "Pricing", "label": "Managed IT Pricing", "to": "/managed-it-pricing"},
-    ],
-    "image": "/images/cases/case-managed-it-transition.webp",
-    "heroBg": "#e9eef6",
-    "about": f"{NAME} is a New York managed IT services provider founded in 2006. It is a certified Minority and Women-Owned Business Enterprise (MWBE). Its services span managed IT, cybersecurity, cloud and AI.",
-    "contact_phone": "212-643-4808",
-    "contact_linkedin": "https://www.linkedin.com/company/intrinsic",
+    "sections": SECTIONS,
+    "image": "/images/cases/managed-it-transition-onboarding.webp",
+    # The brief asks for alt text that describes the final artwork; this one is PyTech's.
+    "image_alt": "Abstract illustration in blue and sage: many separate record cards on the left flow along lines into one organized central list, with servers, layered platforms and devices on the right.",
+    "heroBg": "#ffffff",
+    "about": "\n".join([
+        "Intrinsic Technology Group is a managed IT services and cybersecurity partner headquartered in New York City. We help organizations manage technology as a critical business function, bringing together infrastructure, cloud services, cybersecurity, user support and business continuity under one accountable team.",
+        "We serve as an outsourced IT partner or work alongside internal teams, combining experienced professionals, defined processes and ongoing oversight. From 24/7 IT support and monitoring to long-term planning, we help keep technology secure, reliable and aligned with business priorities.",
+    ]),
+    # The last line of the copy, with its link: the page's call to action.
+    "closing": "[Speak with our team](/contact) about transitioning your organization to managed IT services.",
 }
 
-# Same name as in the other case-study scripts, for server.py.
+# Type sizes of the published case study pages (set there with the site's visual editor: title 28,
+# section headings 22 to 28, About heading 22, opening line 18 to 22). A new page starts from the
+# theme's larger sizes, so the same settings are stored for this page. The admin can change them
+# in the visual editor like any other.
+PAGE_STYLE = [
+    ('[data-testid="case-study-title"]', {"fontSize": "28"}),
+    ('[data-testid="case-study-intro"] p:nth-of-type(1)', {"fontSize": "20"}),
+    ('[data-testid="case-study-section-0"] h2', {"fontSize": "24"}),
+    ('[data-testid="case-study-section-1"] h2', {"fontSize": "24"}),
+    ('[data-testid="case-study-section-2"] h2', {"fontSize": "24"}),
+    ('[data-testid="case-study-about"] h2', {"fontSize": "22"}),
+]
+
+
+# Same name as in the other case-study scripts.
 UPDATE = CASE_STUDY
 
 
 async def main():
+    """Apply the update to the database named in backend/.env (the same step runs on server start)."""
     import server
     import content_updates
 
     try:
-        print(await content_updates.insert_case_study(server.db, CASE_STUDY))
+        print(await content_updates.apply_managed_it_transition_case_study_v2(server.db, "manual"))
     finally:
         server.client.close()
 

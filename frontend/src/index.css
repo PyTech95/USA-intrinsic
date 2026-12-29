@@ -1695,3 +1695,40 @@ html { scroll-behavior: smooth; }
 }
 .page-in main h1 + p, .page-in main h2 + p { margin-top: 1.25rem; }
 
+/* ---- Case study: links in the copy, supporting documents (exhibits) and their full-size viewer ---- */
+.cs-link { color: #084c98; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color 0.2s ease; }
+.cs-link:hover { color: #00388e; }
+/* The copy column spaces its children itself (space-y); an exhibit needs more air than a paragraph. */
+.cs-exhibit { margin-top: 2.6rem !important; margin-bottom: 2.6rem; }
+.cs-exhibit-frame { display: block; background: #fff; border: 1px solid #c8d2de; padding: 10px; cursor: zoom-in; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.cs-exhibit-frame:hover, .cs-exhibit-frame:focus-visible { border-color: #084c98; box-shadow: 0 10px 24px -18px rgba(8, 76, 152, 0.55); }
+.cs-exhibit-frame img { display: block; width: 100%; height: auto; }
+.cs-exhibit .cs-exhibit-caption { margin: 0; }
+.cs-exhibit .cs-exhibit-caption strong { color: #1a1a2e; font-weight: 700; }
+.cs-exhibit-open { display: inline-flex; align-items: center; gap: 0.55rem; flex: none; white-space: nowrap; font-family: 'DM Sans', system-ui, sans-serif; font-size: 13px; font-weight: 700; line-height: 1; color: #084c98; background: #fff; border: 1px solid #084c98; padding: 0.62rem 0.95rem; transition: background 0.2s ease, color 0.2s ease; }
+.cs-exhibit-open:hover, .cs-exhibit-open:focus-visible { background: #084c98; color: #fff; }
+.cs-exhibit--wide figcaption { display: flex; align-items: flex-start; justify-content: space-between; gap: 2.5rem; margin-top: 0.95rem; }
+.cs-exhibit--compact { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: 1.9rem; align-items: center; background: #f5f7fb; padding: 1.25rem; }
+.cs-exhibit--compact figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+.cs-closing { margin-top: 2rem; background: #f5f7fb; border-left: 3px solid #f2a91c; padding: 1.35rem 1.6rem 1.4rem; }
+.cs-viewer { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; background: rgba(13, 23, 42, 0.97); font-family: 'DM Sans', system-ui, sans-serif; }
+.cs-viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1.25rem; }
+.cs-viewer-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35; color: #fff; }
+.cs-viewer-actions { display: flex; gap: 0.6rem; flex: none; }
+.cs-viewer-btn { display: inline-flex; align-items: center; gap: 0.5rem; font-family: inherit; font-size: 13px; font-weight: 700; line-height: 1; color: #fff; background: transparent; border: 1px solid rgba(255, 255, 255, 0.55); padding: 0.58rem 0.85rem; cursor: pointer; transition: background 0.2s ease, color 0.2s ease; }
+.cs-viewer-btn:hover { background: #fff; color: #084c98; }
+.cs-viewer-btn:focus-visible { outline: 2px solid #f2a91c; outline-offset: 2px; }
+.cs-viewer-stage { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 1.25rem; cursor: zoom-out; }
+.cs-viewer-stage img { display: block; width: 100%; max-width: 1500px; height: auto; margin: 0 auto; background: #fff; cursor: default; }
+.cs-viewer-stage.is-actual img { width: auto; max-width: none; }
+.cs-viewer-caption { margin: 0; padding: 0.85rem 1.25rem 1rem; font-size: 14px; line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
+.cs-viewer-caption strong { color: #fff; font-weight: 700; }
+@media (max-width: 640px) {
+  .cs-exhibit--compact { grid-template-columns: 1fr; gap: 1rem; padding: 0.9rem; }
+  .cs-exhibit--wide figcaption { flex-direction: column; gap: 0.9rem; }
+  .cs-exhibit-frame { padding: 6px; }
+  .cs-closing { padding: 1.1rem 1.15rem 1.15rem; }
+  .cs-viewer-bar { flex-direction: column; align-items: flex-start; padding: 0.75rem 0.9rem; }
+  .cs-viewer-stage { padding: 0 0.9rem; }
+  .cs-viewer-caption { padding: 0.75rem 0.9rem 0.9rem; }
+}

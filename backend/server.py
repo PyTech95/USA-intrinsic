@@ -714,8 +714,8 @@ async def sitemap_xml(request: Request):
     seo = await get_seo_settings()
     base = _seo_base_url(request, seo)
     urls, seen, items = list(SEO_STATIC_ROUTES), set(), []
-    async for c in db.case_studies.find({}, {"title": 1}):
-        slug = _slugify_py(c.get("title", ""))
+    async for c in db.case_studies.find({}, {"title": 1, "slug": 1}):
+        slug = ssr_render._case_slug(c)
         if slug:
             urls.append(f"/case-studies/{slug}")
     async for b in db.blogs.find({"published": True}, {"title": 1, "slug": 1}):
@@ -758,7 +758,7 @@ async def llms_txt(request: Request):
     seo = await get_seo_settings()
     base = _seo_base_url(request, seo)
     posts = [b async for b in db.blogs.find({"published": True}, {"_id": 0, "title": 1, "slug": 1, "excerpt": 1}).sort("order", 1)]
-    cases = [c async for c in db.case_studies.find({}, {"_id": 0, "title": 1, "summary": 1, "stat": 1}).sort("order", 1)]
+    cases = [c async for c in db.case_studies.find({}, {"_id": 0, "title": 1, "slug": 1, "summary": 1, "stat": 1}).sort("order", 1)]
     return PlainTextResponse(ssr_render.llms_text(seo, base, posts, cases))
 
 # ---- Server-side rendering for public pages (SSR; always fresh from DB) ----
@@ -924,6 +924,7 @@ async def og_image(coll: str, slug: str):
         raise HTTPException(status_code=404, detail="Unknown collection")
     items = await db[cname].find({}, {"_id": 0}).to_list(1000)
     item = next((x for x in items if (cname == "blogs" and _blog_slug(x) == slug)
+                 or (cname == "case_studies" and x.get("slug") and ssr_render._case_slug(x) == slug)
                  or _slugify_py(x.get("title", "")) == slug or x.get("id") == slug), None)
     if not item:
         raise HTTPException(status_code=404, detail="Not found")

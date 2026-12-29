@@ -260,28 +260,43 @@ Approved by the client on 20 Dec 2026 (design PDFs sent the same day).
   land on the new H1 label. After deploy, open those pages with `?edit=1` and check the hero; remove or re-save any
   edit that moved.
 
-## Release notes — Case study: Managed IT Transition and Client Onboarding (Dec 2026)
+## Release notes — Case study: Managed IT Transition for a Multi-Site Organization (29 Dec 2026)
 
-- New page `/case-studies/managed-it-transition-and-client-onboarding`, from the client's two Word documents for the
-  same case study (an abridged overview and the full version). Both are on one page: the overview first, the full case
-  study below it with its six tables. Wording is the client's. "ITG" is written as "Intrinsic Technology Group", and
-  the company paragraph appears once, in the About block. It describes a representative engagement, so it shows no
-  result figures.
-- Content: `backend/scripts/seed_managed_it_transition_case_study.py` (new field `sections`). Cover picture:
-  `frontend/public/images/cases/case-managed-it-transition.webp`.
-- Page: `frontend/src/pages/CaseStudy.jsx` shows `sections` (paragraphs, lists, tables; on phones a table becomes one
-  card per row), a closing call to action and related links. A case study without `sections` looks as before.
-- Page source: `backend/ssr_render.py` writes the same sections, tables included. For every case study the breadcrumb
-  is now Home / Resources and Insights / the real title (it was rebuilt from the address, for example "Managed It
-  Transition ..."), and the Article headline is the title shown on the page.
-- Link-share images (`/api/og/...`) no longer print "| Intrinsic Technology Group" after the title, because the logo is
-  already on the image. This also tidies the share images of the three articles whose SEO title ends with the name.
-- **One-time database update** (`backend/content_updates.py`, key `case-study-managed-it-transition-v1`, runs once at
-  backend start, logged as `Content update case-study-managed-it-transition-v1 applied (inserted)`): adds the case
-  study at the end of the list, unless one with the same address is already there. No existing case study is changed
-  and nothing is removed.
+- New page `/case-studies/transitioning-to-managed-it-services`: the client's revised case study ("Final Revised",
+  29 Dec 2026), approved for the Case Studies section with the section "The Outcome" the client sent the same day.
+  It replaces the longer version prepared on 22 Dec ("Managed IT Transition and Client Onboarding"), which was never
+  released. Wording is the client's; the company is named in full, as the client confirmed for the whole site.
+- Content: `backend/scripts/seed_managed_it_transition_case_study.py`. A case study can now carry:
+  - `slug`: its own address. Without it the address comes from the title, as before. With it, the title-based
+    address answers 301 to the slug address.
+  - `sections`: the copy's own headings, with blocks `p` (text may carry links written as `[text](/address)`),
+    `list`, `table` and `exhibit` (a supporting document: picture, description, caption, shown large or as a preview).
+  - `image_alt` (description of the top picture), `about` with several paragraphs, `closing` (last line with its link).
+- Page: `frontend/src/pages/CaseStudy.jsx`. Exhibit 2 is shown at the width of the text, Exhibits 1 and 3 as previews
+  beside their captions. "View full document" (and the picture itself) opens the document in a viewer over the page:
+  whole document, "Actual size" for the full 2400 px, Esc or Close returns to the same place. Without JavaScript the
+  control is a link to the picture. A case study without these fields looks as before.
+- Pictures: `frontend/public/images/cases/managed-it-transition-onboarding.webp` (top picture) and the three exhibits
+  `transition-readiness-dependencies.webp`, `technical-deployment-validation-plan.webp`,
+  `operational-handover-service-readiness.webp` (2400 x 1560, exported without loss from the Word file).
+- Page source: `backend/ssr_render.py` writes the same copy, the exhibits as `<figure>` with their captions as text,
+  the links, and Article data with publication and change dates. A search description written for a case study is used
+  as written (it was cut at 155 characters); one taken from the page text is still fitted.
+- Links to the case study, as its brief asks: "Related case study" on Managed IT Services and on the articles
+  "When Is It Time to Change Your IT Service Provider?", "What to Look for in an IT Services Partner" and
+  "Managed IT vs. Co-Managed IT" (`RELATED_CASE_STUDIES` in `backend/ssr_render.py`,
+  `frontend/src/components/shared/RelatedCaseStudy.jsx`). A link shows only while the case study exists.
+- Also from the 22 Dec work, kept: the breadcrumb of every case study is Home / Resources and Insights / the real
+  title, and link-share images no longer print "| Intrinsic Technology Group" after the title.
+- **One-time database update** (`backend/content_updates.py`, key `case-study-managed-it-transition-v2`, runs once at
+  backend start, logged as `Content update case-study-managed-it-transition-v2 applied (inserted; ...)`): adds the case
+  study at the end of the list, unless one with the same address is there, and stores the type sizes the other case
+  study pages use (six visual-editor settings for this page; the admin can change them in the visual editor). No
+  existing case study is changed. Only a test copy that ran the 22 Dec version loses that version (backed up first).
 - Admin: the case-study form does not show `sections`. Saving other fields there keeps them. To change the section
   text, change the script and register it under a new update key.
-- Deploy: rebuild the frontend, restart the backend, then **re-run the prerender** so the new address is included.
-  The sitemap goes from 56 to 57 addresses.
+- Deploy: rebuild the frontend and restart the backend. Pages are rendered from the database on each request, so the
+  page, the sitemap (56 to 57 addresses), llms.txt and the Resources page show it as soon as the backend has started.
+- After deploy: open `/case-studies/transitioning-to-managed-it-services`, open each exhibit, then request indexing
+  in Search Console and send the live address to the client.
 - Unit tests: `cd backend && python -m pytest tests/test_managed_it_transition_case_study.py tests/test_content_updates.py -n 0`.

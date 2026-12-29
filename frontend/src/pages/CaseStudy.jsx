@@ -1,17 +1,36 @@
-import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
-import { ArrowRight, ArrowDown } from "lucide-react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { ArrowRight, ArrowDown, Maximize2, Minimize2, X } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
 import { api, imgUrl, API } from "../lib/api";
-import { slugify } from "../lib/slug";
+import { slugify, caseSlug, casePath } from "../lib/slug";
 import { usePageSeo } from "../lib/SeoContext";
 import { fitTitle, fitDescription } from "../lib/seoText";
 
 const FALLBACK_ART = ["/images/cases/case-bi.webp", "/images/cases/case-crm.webp", "/images/cases/case-m365.webp"];
 
 const paras = (text) => String(text || "").split(/\n+/).filter(Boolean);
+
+// Copy may carry links written as [text](address). Addresses on this website become in-site links.
+const OWN_SITE = /^https?:\/\/(www\.)?intrinsicamerica\.com/i;
+const rich = (text) => {
+  const str = String(text || "");
+  const out = []; const re = /\[([^\]]+)\]\(([^)\s]+)\)/g; let last = 0; let m;
+  while ((m = re.exec(str))) {
+    if (m.index > last) out.push(str.slice(last, m.index));
+    const href = m[2].replace(OWN_SITE, "") || "/";
+    out.push(href.startsWith("/")
+      ? <Link key={m.index} to={href} className="cs-link">{m[1]}</Link>
+      : <a key={m.index} href={href} target="_blank" rel="noopener noreferrer" className="cs-link">{m[1]}</a>);
+    last = re.lastIndex;
+  }
+  if (!out.length) return str;
+  if (last < str.length) out.push(str.slice(last));
+  return out;
+};
 
 const Block = ({ label, children, testId }) => (
   <Reveal className="mt-11" data-testid={testId}>
@@ -118,7 +137,78 @@ const SectionTable = ({ block, label }) => {
   );
 };
 
-const Section = ({ sec, index, afterDivider }) => {
+/* ---- Exhibits ----
+   A supporting document shown inside the story: {type: "exhibit", number, title, text, image, alt,
+   width, height, display: "wide" | "compact"}. "wide" fills the column; "compact" is a preview
+   beside its caption. The whole document is always shown (never cropped) and opens in a viewer
+   at full size. Without JavaScript the control is a plain link to the picture. */
+const Exhibit = ({ ex, onOpen }) => {
+  const src = imgUrl(ex.image);
+  const open = (e) => { e.preventDefault(); onOpen(ex, e.currentTarget); };
+  return (
+    <figure className={`cs-exhibit ${ex.display === "wide" ? "cs-exhibit--wide" : "cs-exhibit--compact"}`} data-testid={`case-study-exhibit-${ex.number}`}>
+      <a href={src} onClick={open} className="cs-exhibit-frame" aria-haspopup="dialog" aria-label={`View full document: ${ex.title}`} data-testid={`case-study-exhibit-frame-${ex.number}`}>
+        <img src={src} alt={ex.alt} width={ex.width} height={ex.height} loading="lazy" decoding="async" />
+      </a>
+      <figcaption>
+        <p className="cs-exhibit-caption" data-type-role="small" data-testid={`case-study-exhibit-caption-${ex.number}`}><strong>{ex.title}</strong> {ex.text}</p>
+        <a href={src} onClick={open} className="cs-exhibit-open" aria-haspopup="dialog" data-testid={`case-study-exhibit-open-${ex.number}`}>
+          <Maximize2 size={14} aria-hidden="true" /><span>View full document</span>
+        </a>
+      </figcaption>
+    </figure>
+  );
+};
+
+// The full-size viewer: a dialog over the page. Esc or Close returns to where the reader was.
+const ExhibitViewer = ({ ex, onClose }) => {
+  const closeRef = useRef(null);
+  const boxRef = useRef(null);
+  const [actual, setActual] = useState(false);
+
+  useEffect(() => {
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const onKey = (e) => {
+      if (e.key === "Escape") { e.preventDefault(); onClose(); return; }
+      if (e.key !== "Tab") return;
+      const items = boxRef.current ? [...boxRef.current.querySelectorAll("button, a[href]")] : [];
+      if (!items.length) return;
+      const first = items[0]; const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = before; document.removeEventListener("keydown", onKey); };
+  }, [onClose]);
+
+  // Rendered on <body>, outside the page's own layout and text styles.
+  return createPortal(
+    <div className="cs-viewer" role="dialog" aria-modal="true" aria-label={ex.title} ref={boxRef} data-testid="case-study-exhibit-viewer"
+      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="cs-viewer-bar">
+        <p className="cs-viewer-title" data-type-role="none">{ex.title}</p>
+        <div className="cs-viewer-actions">
+          <button type="button" className="cs-viewer-btn" onClick={() => setActual((v) => !v)} aria-pressed={actual} data-testid="case-study-exhibit-zoom">
+            {actual ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
+            <span>{actual ? "Fit to width" : "Actual size"}</span>
+          </button>
+          <button type="button" className="cs-viewer-btn cs-viewer-close" onClick={onClose} ref={closeRef} data-testid="case-study-exhibit-close">
+            <X size={16} aria-hidden="true" /><span>Close</span>
+          </button>
+        </div>
+      </div>
+      <div className={`cs-viewer-stage ${actual ? "is-actual" : ""}`} data-testid="case-study-exhibit-stage" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+        <img src={imgUrl(ex.image)} alt={ex.alt} width={ex.width} height={ex.height} data-testid="case-study-exhibit-full" />
+      </div>
+      <p className="cs-viewer-caption" data-type-role="none"><strong>{ex.title}</strong> {ex.text}</p>
+    </div>,
+    document.body
+  );
+};
+
+const Section = ({ sec, index, afterDivider, onOpenExhibit }) => {
   const level = Math.min(Math.max(Number(sec.level) || 2, 2), 4);
   const Heading = `h${level}`;
   const blocks = sec.blocks || [];
@@ -129,7 +219,8 @@ const Section = ({ sec, index, afterDivider }) => {
       {blocks.length > 0 && (
         <div className="text-[#2e3745] text-[16.5px] leading-[1.8] space-y-5 mt-4">
           {blocks.map((b, i) => {
-            if (b.type === "p") return <p key={i}>{b.text}</p>;
+            if (b.type === "p") return <p key={i}>{rich(b.text)}</p>;
+            if (b.type === "exhibit") return <Exhibit key={i} ex={b} onOpen={onOpenExhibit} />;
             if (b.type === "list") return <SectionList key={i} block={b} />;
             if (b.type === "table") return <SectionTable key={i} block={b} label={sec.heading} />;
             return null;
@@ -142,25 +233,43 @@ const Section = ({ sec, index, afterDivider }) => {
 
 export default function CaseStudy() {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [list, setList] = useState(null);
+  const [viewer, setViewer] = useState(null);           // the exhibit open in the viewer
+  const opener = useRef(null);                          // the control that opened it (focus returns there)
+  const openExhibit = useCallback((ex, from) => { opener.current = from; setViewer(ex); }, []);
+  const closeExhibit = useCallback(() => {
+    setViewer(null);
+    const from = opener.current;
+    if (from) window.requestAnimationFrame(() => from.focus({ preventScroll: true }));
+  }, []);
 
   useEffect(() => {
     api.get("/content/case-studies").then(({ data }) => setList(data || [])).catch(() => setList([]));
   }, []);
 
   const all = list || [];
-  const cs = all.find((c) => slugify(c.title) === slug || c.id === slug || c.previous_titles?.some((title) => slugify(title) === slug));
+  const cs = all.find((c) => caseSlug(c) === slug)
+    || all.find((c) => slugify(c.title) === slug || c.id === slug || c.previous_titles?.some((title) => slugify(title) === slug));
+  const ownSlug = cs ? caseSlug(cs) : "";
   const others = all.filter((c) => c !== cs).slice(0, 3);
   const hero = cs?.image ? imgUrl(cs.image) : FALLBACK_ART[Math.max(all.indexOf(cs), 0) % 3];
   const sections = Array.isArray(cs?.sections) ? cs.sections : [];
   const fullAnchor = sections.find((s) => s.divider && s.id)?.id;
+  const ogImage = cs ? (cs.og_image ? imgUrl(cs.og_image) : `${API}/og/case-studies/${ownSlug}.png`) : "";
+
+  // A case study with its own address (slug) has only that one: its title-based address moves there.
+  useEffect(() => {
+    if (cs?.slug && ownSlug && slug !== ownSlug) navigate(`/case-studies/${ownSlug}`, { replace: true });
+  }, [cs, ownSlug, slug, navigate]);
 
   usePageSeo(cs ? {
     title: fitTitle(cs.seo_title || cs.title),
     titleExact: true,
-    description: fitDescription(cs.seo_description || cs.geo_summary || cs.summary || cs.body),
+    // A description written for the page is used as written; one taken from the page's text is fitted.
+    description: cs.seo_description ? String(cs.seo_description).replace(/\s+/g, " ").trim().slice(0, 300) : fitDescription(cs.geo_summary || cs.summary || cs.body),
     keywords: cs.seo_keywords || cs.tag,
-    image: cs.og_image ? imgUrl(cs.og_image) : `${API}/og/case-studies/${slugify(cs.title)}.png`,
+    image: ogImage,
     type: "article",
     robots: cs.seo_noindex ? "noindex, nofollow" : undefined,
     jsonLd: [{
@@ -168,7 +277,9 @@ export default function CaseStudy() {
       "@type": "Article",
       headline: cs.title || cs.seo_title,
       description: cs.seo_description || cs.geo_summary || cs.summary,
-      image: (cs.og_image ? imgUrl(cs.og_image) : `${API}/og/case-studies/${slugify(cs.title)}.png`),
+      image: ogImage,
+      datePublished: cs.created_at || undefined,
+      dateModified: cs.updated_at || cs.created_at || undefined,
       author: { "@type": "Organization", name: "Intrinsic Technology Group" },
       publisher: { "@type": "Organization", name: "Intrinsic Technology Group" },
       articleSection: cs.tag || undefined,
@@ -205,14 +316,14 @@ export default function CaseStudy() {
               <div className="mx-auto w-full max-w-[1000px] px-6 lg:px-10">
                 <Reveal>
                   <div className="w-full flex items-center justify-center overflow-hidden" style={{ backgroundColor: cs.heroBg || "#eef2f8" }}>
-                    <img src={hero} alt={cs.title} className="w-full h-auto object-contain" data-testid="case-study-image" />
+                    <img src={hero} alt={cs.image_alt || cs.title} className="w-full h-auto object-contain" data-testid="case-study-image" />
                   </div>
                 </Reveal>
               </div>
             </section>
 
             {/* Body */}
-            <section className="mt-8 lg:mt-10 pb-4" data-testid="case-study-body">
+            <section className={`mt-8 lg:mt-10 ${cs.closing ? "pb-12 lg:pb-14" : "pb-4"}`} data-testid="case-study-body">
               <div className="mx-auto w-full max-w-[1000px] px-6 lg:px-10">
                 <div className="flex flex-wrap items-center justify-between gap-4 pb-7 border-b border-powder/70">
                   <div className="flex items-center gap-4">
@@ -239,7 +350,7 @@ export default function CaseStudy() {
                   </a>
                 )}
 
-                {sections.map((sec, i) => <Section key={`${sec.heading}-${i}`} sec={sec} index={i} afterDivider={i > 0 && Boolean(sections[i - 1].divider)} />)}
+                {sections.map((sec, i) => <Section key={`${sec.heading}-${i}`} sec={sec} index={i} afterDivider={i > 0 && Boolean(sections[i - 1].divider)} onOpenExhibit={openExhibit} />)}
 
                 {cs.challenge && <Block label="The Challenge" testId="case-study-challenge">{paras(cs.challenge).map((p, i) => <p key={i}>{p}</p>)}</Block>}
                 {cs.approach && <Block label="The Solution and Impact" testId="case-study-approach">{paras(cs.approach).map((p, i) => <p key={i}>{p}</p>)}</Block>}
@@ -293,14 +404,20 @@ export default function CaseStudy() {
 
                 <Reveal className="mt-14 pt-10 border-t border-powder/70" data-testid="case-study-about">
                   <h2 className="font-serif font-semibold text-[21px] text-midnight">About Intrinsic Technology Group</h2>
-                  <p className="text-[#2e3745] text-[15px] leading-[1.75] mt-4" data-testid="case-study-about-copy">
-                    {cs.about || `Intrinsic Technology Group provides managed IT services, cybersecurity, cloud services, infrastructure
-                    management, endpoint protection, managed print, help desk services, and onsite IT support to small and
-                    midsize organizations. Headquartered in New York City, Intrinsic Technology Group works with businesses across healthcare,
-                    financial services, legal, construction, nonprofit, and retail sectors through a coordinated technology
-                    relationship that reduces the cost and complexity of working with multiple vendors. Intrinsic Technology
-                    Group is a proud women-owned and minority-owned business.`}
-                  </p>
+                  {cs.about ? paras(cs.about).map((p, i) => (
+                    <p key={i} className="text-[#2e3745] text-[15px] leading-[1.75] mt-4" data-testid={i === 0 ? "case-study-about-copy" : `case-study-about-copy-${i}`}>{rich(p)}</p>
+                  )) : (
+                    <p className="text-[#2e3745] text-[15px] leading-[1.75] mt-4" data-testid="case-study-about-copy">
+                      Intrinsic Technology Group provides managed IT services, cybersecurity, cloud services, infrastructure
+                      management, endpoint protection, managed print, help desk services, and onsite IT support to small and
+                      midsize organizations. Headquartered in New York City, Intrinsic Technology Group works with businesses across healthcare,
+                      financial services, legal, construction, nonprofit, and retail sectors through a coordinated technology
+                      relationship that reduces the cost and complexity of working with multiple vendors. Intrinsic Technology
+                      Group is a proud women-owned and minority-owned business.
+                    </p>
+                  )}
+                  {/* Closing line of the copy, with its link(s): the page's call to action */}
+                  {cs.closing && <p className="cs-closing font-serif font-medium text-royal text-[18px] sm:text-[20px] leading-[1.5]" data-testid="case-study-closing">{rich(cs.closing)}</p>}
                   {cs.contact_phone && (
                     <p className="text-[#2e3745] text-[15px] leading-[1.75] mt-4" data-testid="case-study-contact">
                       Contact us at <a href={`tel:${cs.contact_phone.replace(/[^+\d]/g, "")}`} className="text-navy underline underline-offset-4 hover:text-royal transition-colors" data-testid="case-study-phone">{cs.contact_phone}</a>
@@ -318,7 +435,7 @@ export default function CaseStudy() {
                   <p className="eyebrow text-[#c07f11] mb-8">More client results</p>
                   <div className="grid md:grid-cols-3 gap-6">
                     {others.map((o, i) => (
-                      <Link key={o.id} to={`/case-studies/${slugify(o.title)}`} className="group border border-powder/70 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-navy/30" data-testid={`case-study-more-${i}`}>
+                      <Link key={o.id} to={casePath(o)} className="group border border-powder/70 p-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-navy/30" data-testid={`case-study-more-${i}`}>
                         {o.stat && <p className="font-sans font-bold text-[12.5px] tracking-[0.1em] uppercase text-royal">{o.stat}</p>}
                         <h3 className="font-serif text-[20px] text-midnight mt-3 leading-snug group-hover:text-navy transition-colors">{o.title}</h3>
                       </Link>
@@ -327,6 +444,7 @@ export default function CaseStudy() {
                 </div>
               </section>
             )}
+            {viewer && <ExhibitViewer ex={viewer} onClose={closeExhibit} />}
           </>
         ) : (
           <section className="container-x py-24" />

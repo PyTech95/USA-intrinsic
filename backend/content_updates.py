@@ -26,6 +26,11 @@ Every document is copied to `content_backups` before it is changed or removed.
 Case studies (Dec 2026): the live site was seeded once, so a case study supplied later is added
 here (see insert_case_study). It is added at the end of the list and only if no case study with
 the same address exists; an existing one is never changed.
+
+Page style (Dec 2026): the published article and case study pages carry type sizes set with the
+site's visual editor (stored per page in `live_edits`). A page added here gets the same settings
+(see add_page_style), only where the page has none for that element; the admin can change them in
+the visual editor afterwards.
 """
 from __future__ import annotations
 import logging
@@ -40,7 +45,9 @@ from scripts.seed_cybersecurity_article import ARTICLE as CYBERSECURITY_ARTICLE
 from scripts.seed_change_it_provider_article import ARTICLE as CHANGE_PROVIDER_ARTICLE
 from scripts.seed_wealth_management_cybersecurity_article import ARTICLE as WEALTH_MANAGEMENT_ARTICLE
 from scripts.seed_managed_vs_co_managed_article import ARTICLE as MANAGED_VS_CO_MANAGED_ARTICLE
-from scripts.seed_managed_it_transition_case_study import CASE_STUDY as MANAGED_IT_TRANSITION_CASE_STUDY
+from scripts.seed_managed_it_transition_case_study import (CASE_STUDY as MANAGED_IT_TRANSITION_CASE_STUDY,
+                                                           PATH as MANAGED_IT_TRANSITION_PATH,
+                                                           PAGE_STYLE as MANAGED_IT_TRANSITION_PAGE_STYLE)
 
 logger = logging.getLogger(__name__)
 
@@ -315,13 +322,18 @@ def _case_slug(title: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (title or "").lower().replace("&", "and")).strip("-")
 
 
+def case_study_slug(case_study: dict) -> str:
+    """The address of a case study: its own `slug` if it has one, else the one made from its title."""
+    return _case_slug(case_study.get("slug") or "") or _case_slug(case_study.get("title") or "")
+
+
 async def insert_case_study(db, case_study: dict) -> str:
     """Add a case study at the end of the list unless one with the same address is there already
-    (by its title or one of its earlier titles). An existing case study is left exactly as it is."""
-    slug = _case_slug(case_study["title"])
-    async for existing in db.case_studies.find({}, {"title": 1, "previous_titles": 1}):
+    (by its slug, its title or one of its earlier titles). An existing case study is left exactly as it is."""
+    wanted = {case_study_slug(case_study), _case_slug(case_study["title"])}
+    async for existing in db.case_studies.find({}, {"title": 1, "slug": 1, "previous_titles": 1}):
         titles = [existing.get("title") or "", *(existing.get("previous_titles") or [])]
-        if slug in {_case_slug(t) for t in titles}:
+        if wanted & ({_case_slug(t) for t in titles} | {case_study_slug(existing)}):
             return "already present"
     last = await db.case_studies.find_one({}, {"_id": 0, "order": 1}, sort=[("order", -1)])
     doc = {
@@ -334,8 +346,32 @@ async def insert_case_study(db, case_study: dict) -> str:
     return "inserted"
 
 
-async def apply_managed_it_transition_case_study(db, key: str) -> str:
-    return await insert_case_study(db, MANAGED_IT_TRANSITION_CASE_STUDY)
+async def add_page_style(db, path: str, settings) -> int:
+    """Store the house type sizes for a new page: one visual-editor setting per (selector, props)
+    in `settings`. A setting the page already has for that element is never changed. Returns how
+    many were added."""
+    added = 0
+    for selector, props in settings:
+        if await db.live_edits.find_one({"path": path, "selector": selector}):
+            continue
+        await db.live_edits.insert_one({"id": str(uuid.uuid4()), "path": path, "selector": selector, "label": "",
+                                        "props": dict(props), "updated_at": datetime.now(timezone.utc).isoformat()})
+        added += 1
+    return added
+
+
+async def apply_managed_it_transition_case_study_v2(db, key: str) -> str:
+    """Publish the revised case study "Managed IT Transition for a Multi-Site Organization".
+    The earlier, longer version (22 Dec 2026) was never released. Where a copy of the site has it
+    (its update ran on a test copy), it is backed up and removed first, so the two never show together."""
+    removed = 0
+    async for old in db.case_studies.find({"content_revision": "managed-it-transition-v1"}):
+        await _backup(db, key, "case_studies", old)
+        await db.case_studies.delete_one({"_id": old["_id"]})
+        removed += 1
+    result = await insert_case_study(db, MANAGED_IT_TRANSITION_CASE_STUDY)
+    styled = await add_page_style(db, MANAGED_IT_TRANSITION_PATH, MANAGED_IT_TRANSITION_PAGE_STYLE) if result == "inserted" else 0
+    return f"{result}; earlier version removed: {removed}; page style settings added: {styled}"
 
 
 # (update key, coroutine). Add new entries at the end; never reuse a key.
@@ -343,8 +379,10 @@ DATA_UPDATES = [
     ("brand-intrinsic-technology-group-v1", apply_brand_update),
     ("article-covers-v1", apply_article_covers),
     ("brand-full-name-everywhere-v2", apply_full_name_everywhere),
-    # 22 Dec 2026 release: case study "Managed IT Transition and Client Onboarding", supplied by the client.
-    ("case-study-managed-it-transition-v1", apply_managed_it_transition_case_study),
+    # 29 Dec 2026 release: case study "Managed IT Transition for a Multi-Site Organization", the client's
+    # revised version. ("case-study-managed-it-transition-v1" was the longer version of 22 Dec; it was
+    # never released and its key is not reused.)
+    ("case-study-managed-it-transition-v2", apply_managed_it_transition_case_study_v2),
 ]
 
 

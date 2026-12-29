@@ -8,6 +8,7 @@ import Markdown from "../components/Markdown";
 import { api, imgUrl, API } from "../lib/api";
 import { slugify, blogSlug, blogPath, isGuide } from "../lib/slug";
 import { usePageSeo } from "../lib/SeoContext";
+import RelatedCaseStudy, { ARTICLE_CASE_STUDIES } from "../components/shared/RelatedCaseStudy";
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -101,6 +102,7 @@ export default function BlogPost() {
                 {post.content && String(post.content).trim()
                   ? <Markdown>{post.content}</Markdown>
                   : <p className="text-[#2e3745] text-[16.5px] leading-[1.85] my-5">{post.excerpt}</p>}
+                <RelatedCaseStudy slugs={ARTICLE_CASE_STUDIES[canonicalSlug]} testId="blog-post-related-case-study" className="mt-9 pt-6 border-t border-powder/70" />
               </div>
             </section>
 

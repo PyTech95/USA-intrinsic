@@ -27,9 +27,9 @@ SLUG = "choosing-it-services-partner"
 DEC_2026_ARTICLES = ["article-when-to-change-it-service-provider-v1", "article-cybersecurity-wealth-management-firms-v1",
                      "article-managed-it-vs-co-managed-it-v1"]
 # database updates that are not articles, in the order they run (the last one adds the
-# "Managed IT Transition and Client Onboarding" case study, 22 Dec 2026)
+# "Managed IT Transition for a Multi-Site Organization" case study, 29 Dec 2026)
 DATA_UPDATE_KEYS = ["brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2",
-                    "case-study-managed-it-transition-v1"]
+                    "case-study-managed-it-transition-v2"]
 
 
 def run(coro):

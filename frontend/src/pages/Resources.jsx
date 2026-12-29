@@ -5,7 +5,7 @@ import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
 import { ArrowRight } from "lucide-react";
 import { api, imgUrl } from "../lib/api";
-import { slugify, blogPath, isGuide } from "../lib/slug";
+import { slugify, blogPath, isGuide, casePath } from "../lib/slug";
 
 const ts = (v) => {
   if (!v) return 0;
@@ -106,7 +106,7 @@ const Resources = () => {
       type: "Case studies", kind: "Case Study",
       tag: c.tag, title: c.card_title || c.stat || c.title, desc: c.summary || c.body,
       image: c.image, tint: c.heroBg || "#eef2f8", fit: "object-contain", pos: "",
-      to: `/case-studies/${slugify(c.title)}`, action: "Read the Case Study",
+      to: casePath(c), action: "Read the Case Study",
       order: 0, date: ts(c.created_at) || (Date.now() - i * 1000),
     }));
     const sb = briefs

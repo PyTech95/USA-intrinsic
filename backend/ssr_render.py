@@ -24,6 +24,15 @@ RELATED_ARTICLES = {
     "/services/security-governance-compliance": [_WEALTH],
     "/industries/financial-services": [_WEALTH],
 }
+# Pages that link to a case study (rendered only while that case study exists): the pages its
+# publishing brief names. Keys are page paths; values are case study slugs.
+_TRANSITION_CASE = "transitioning-to-managed-it-services"
+RELATED_CASE_STUDIES = {
+    "/services/managed-it": [_TRANSITION_CASE],
+    "/blog/when-to-change-it-service-provider": [_TRANSITION_CASE],
+    "/blog/choosing-it-services-partner": [_TRANSITION_CASE],
+    "/blog/managed-it-vs-co-managed-it": [_TRANSITION_CASE],
+}
 
 
 def _city_page_sections(page: dict) -> tuple[list[str], str]:
@@ -92,6 +101,36 @@ def _slug(s: str) -> str:
 def _blog_slug(post: dict) -> str:
     """Canonical article slug: the custom slug if set, else derived from the title."""
     return _slug(post.get("slug") or "") or _slug(post.get("title", ""))
+
+
+def _case_slug(cs: dict) -> str:
+    """Canonical case study slug: its own slug if set, else derived from the title."""
+    return _slug(cs.get("slug") or "") or _slug(cs.get("title", ""))
+
+
+_INLINE_LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+_OWN_SITE = re.compile(r"^https?://(www\.)?intrinsicamerica\.com", re.I)
+
+
+def _rich(text) -> str:
+    """Escaped text in which links written as [text](address) become real links."""
+    out, last = [], 0
+    text = str(text or "")
+    for m in _INLINE_LINK.finditer(text):
+        href = _OWN_SITE.sub("", m.group(2)) or "/"
+        out.append(esc(text[last:m.start()]) + f'<a href="{esc(href)}">{esc(m.group(1))}</a>')
+        last = m.end()
+    return "".join(out) + esc(text[last:])
+
+
+async def _related_cases_html(db, p: str) -> str:
+    """"Related case study" links for page `p`, for the case studies that exist."""
+    links = []
+    for slug in RELATED_CASE_STUDIES.get(p, []):
+        cs = await _find_by_slug(db.case_studies, slug)
+        if cs:
+            links.append(f'<a href="/case-studies/{esc(_case_slug(cs))}">{esc(cs.get("title"))}</a>')
+    return f'<p>Related case study: {" · ".join(links)}</p>' if links else ""
 
 
 def _paras(text) -> list:
@@ -176,6 +215,9 @@ async def render(path: str, host: str, db, seo: dict, template: str) -> dict:
         slug = p.split("/case-studies/", 1)[1]
         cs = await _find_by_slug(db.case_studies, slug, include_prev=True)
         if cs:
+            canonical = f"/case-studies/{_case_slug(cs)}"
+            if cs.get("slug") and p != canonical:        # a case study with its own address has only that one
+                return {"status": 301, "location": base + canonical}
             return _dynamic_page(template, base, p, _case_study_view(cs, base), crumbs_ld=_trail_ld(_case_trail(cs), base))
 
     # 6) dynamic blog posts (published only)
@@ -186,7 +228,7 @@ async def render(path: str, host: str, db, seo: dict, template: str) -> dict:
             canonical = f"/blog/{_blog_slug(post)}"
             if p != canonical:
                 return {"status": 301, "location": base + canonical}
-            return _dynamic_page(template, base, p, _blog_view(post, base), crumbs_ld=_article_crumbs_ld(post, base))
+            return _dynamic_page(template, base, p, _blog_view(post, base, await _related_cases_html(db, p)), crumbs_ld=_article_crumbs_ld(post, base))
 
     # 7) dynamic job detail
     if p.startswith("/careers/") and p != "/careers":
@@ -247,7 +289,11 @@ def page_meta(p: str, r: dict, seo: dict, base: str, og_default: str) -> dict:
 
 async def _find_by_slug(coll, slug, include_prev=False, published_only=False):
     q = {"published": True} if published_only else {}
-    async for doc in coll.find(q, {"_id": 0}):
+    docs = [doc async for doc in coll.find(q, {"_id": 0})]
+    for doc in docs:                                   # its own address first
+        if doc.get("slug") and _slug(doc["slug"]) == slug:
+            return doc
+    for doc in docs:
         if _slug(doc.get("title", "")) == slug or doc.get("id") == slug:
             return doc
         if include_prev and any(_slug(t) == slug for t in (doc.get("previous_titles") or [])):
@@ -313,8 +359,8 @@ async def _static_body(p: str, r: dict, base: str, db, seo: dict):
                 item = f'<li><a href="/blog/{esc(_blog_slug(b))}">{esc(b.get("title"))}</a>{(" — " + esc(b["excerpt"][:160])) if b.get("excerpt") else ""}</li>'
                 (guides if str(b.get("resource_type") or "").lower() in ("guide", "checklist") else articles).append(item)
             cases = []
-            async for c in db.case_studies.find({}, {"_id": 0, "title": 1, "summary": 1, "stat": 1}).sort("order", 1):
-                cases.append(f'<li><a href="/case-studies/{_slug(c.get("title", ""))}">{esc(c.get("title"))}</a>{(" — " + esc((c.get("summary") or c.get("stat") or "")[:160])) if (c.get("summary") or c.get("stat")) else ""}</li>')
+            async for c in db.case_studies.find({}, {"_id": 0, "title": 1, "slug": 1, "summary": 1, "stat": 1}).sort("order", 1):
+                cases.append(f'<li><a href="/case-studies/{_case_slug(c)}">{esc(c.get("title"))}</a>{(" — " + esc((c.get("summary") or c.get("stat") or "")[:160])) if (c.get("summary") or c.get("stat")) else ""}</li>')
             briefs = []
             async for s in db.service_briefs.find({"available": {"$ne": False}}, {"_id": 0, "title": 1, "summary": 1, "subtitle": 1}).sort("order", 1):
                 if s.get("title"):
@@ -330,6 +376,7 @@ async def _static_body(p: str, r: dict, base: str, db, seo: dict):
                 links.append(f'<a href="/blog/{esc(_blog_slug(post))}">{esc(label)}</a>')
         if links:
             parts.append(f'<p>Related reading: {" · ".join(links)}</p>')
+        parts.append(await _related_cases_html(db, p))
         if kind == "careers":
             jobs = []
             async for j in db.jobs.find({"published": {"$ne": False}}, {"_id": 0}):
@@ -367,7 +414,7 @@ def llms_text(seo: dict, base: str, posts: list[dict], cases: list[dict]) -> str
     articles = [entry(b.get("title"), f"/blog/{_blog_slug(b)}", b.get("excerpt")) for b in posts if b.get("title")]
     if articles:
         out += ["", "## Articles and insights", *articles]
-    studies = [entry(c.get("title"), f"/case-studies/{_slug(c['title'])}", c.get("summary") or c.get("stat")) for c in cases if c.get("title")]
+    studies = [entry(c.get("title"), f"/case-studies/{_case_slug(c)}", c.get("summary") or c.get("stat")) for c in cases if c.get("title")]
     if studies:
         out += ["", "## Case studies", *studies]
     faqs = [f for f in (geo.get("faqs") or []) if f.get("q")]
@@ -425,7 +472,11 @@ def _case_blocks_html(blocks) -> str:
     for b in blocks or []:
         kind = b.get("type")
         if kind == "p":
-            out.append(f"<p>{esc(b.get('text'))}</p>")
+            out.append(f"<p>{_rich(b.get('text'))}</p>")
+        elif kind == "exhibit":                       # the document as a picture, its caption as real text
+            size = f' width="{int(b["width"])}" height="{int(b["height"])}"' if b.get("width") and b.get("height") else ""
+            out.append(f'<figure><a href="{esc(b.get("image"))}"><img src="{esc(b.get("image"))}" alt="{esc(b.get("alt"))}"{size} loading="lazy" /></a>'
+                       f'<figcaption><strong>{esc(b.get("title"))}</strong> {esc(b.get("text"))}</figcaption></figure>')
         elif kind == "list":
             tag = "ol" if b.get("ordered") else "ul"
             items = "".join(
@@ -456,17 +507,23 @@ def _case_sections_html(cs) -> list:
         links = "".join(f'<li><a href="{esc(r["to"])}">{esc(r["label"])}</a></li>' for r in cs["related"] if r.get("to") and r.get("label"))
         out.append(f'<nav aria-label="Related pages"><ul>{links}</ul></nav>')
     if cs.get("about"):
-        out.append(f"<h2>About {esc(COMPANY)}</h2><p>{esc(cs['about'])}</p>")
+        out.append(f"<h2>About {esc(COMPANY)}</h2>" + "".join(f"<p>{_rich(x)}</p>" for x in _paras(cs["about"])))
+    if cs.get("closing"):
+        out.append(f"<p>{_rich(cs['closing'])}</p>")
     return out
 
 
 def _case_study_view(cs, base):
-    slug = _slug(cs.get("title", ""))
+    slug = _case_slug(cs)
     title = fit_title(cs.get("seo_title") or cs.get("title"))
-    desc = fit_description(cs.get("seo_description") or cs.get("geo_summary") or cs.get("summary") or str(cs.get("body") or ""))
+    # A description written for the page is used as written; one taken from the page's text is fitted.
+    written = re.sub(r"\s+", " ", str(cs.get("seo_description") or "")).strip()
+    desc = written[:300] if written else fit_description(cs.get("geo_summary") or cs.get("summary") or str(cs.get("body") or ""))
     og = cs.get("og_image") or f"{base}/api/og/case-studies/{slug}.png"
     crumbs = " / ".join(f'<a href="{path}">{esc(name)}</a>' for path, name in _case_trail(cs))
     sec = [f'<nav aria-label="Breadcrumb">{crumbs}</nav>', f"<h1>{esc(cs.get('title'))}</h1>"]
+    if cs.get("image") and cs.get("image_alt"):
+        sec.append(f'<img src="{esc(cs["image"])}" alt="{esc(cs["image_alt"])}" />')
     if cs.get("stat"):
         sec.append(f"<p><strong>{esc(cs['stat'])}</strong></p>")
     for para in _paras(cs.get("body")):
@@ -486,6 +543,9 @@ def _case_study_view(cs, base):
            "description": desc, "image": og, "author": {"@type": "Organization", "name": ORG["name"]},
            "publisher": {"@type": "Organization", "name": ORG["name"]}, "articleSection": cs.get("tag") or None,
            "mainEntityOfPage": base + f"/case-studies/{slug}"}]
+    if cs.get("created_at"):                           # the day it was added to the site, and its last change
+        ld[0]["datePublished"] = cs["created_at"]
+        ld[0]["dateModified"] = cs.get("updated_at") or cs["created_at"]
     return title, desc, "\n".join(sec), ld, og
 
 
@@ -509,10 +569,10 @@ def _case_trail(cs):
     a page; it redirects to /resources): Home / Resources and Insights / <title>. The title is
     the real one, not rebuilt from the address ("Managed It Transition ...")."""
     return [("/", "Home"), ("/resources", ROUTES["/resources"]["label"]),
-            (f"/case-studies/{_slug(cs.get('title', ''))}", cs.get("title") or "Case Study")]
+            (f"/case-studies/{_case_slug(cs)}", cs.get("title") or "Case Study")]
 
 
-def _blog_view(post, base):
+def _blog_view(post, base, related_html: str = ""):
     slug = _blog_slug(post)
     title = post.get("seo_title") or post.get("title") or ""
     if "|" not in title:                      # an SEO title that already carries the brand is used as written
@@ -527,6 +587,8 @@ def _blog_view(post, base):
         sec.append(f"<p>{esc(post['excerpt'])}</p>")
     if post.get("content"):                   # Markdown body -> real headings, lists and crawlable links
         sec.append(f"<article>{md_html.to_html(post['content'])}</article>")
+    if related_html:
+        sec.append(related_html)
     sec.append(_nav_and_contact(base))
     author = post.get("author") or ORG["name"]
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": post.get("title") or post.get("seo_title"),
