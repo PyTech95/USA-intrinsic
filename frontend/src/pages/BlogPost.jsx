@@ -8,6 +8,7 @@ import Markdown from "../components/Markdown";
 import { api, imgUrl, API } from "../lib/api";
 import { slugify, blogSlug, blogPath, isGuide } from "../lib/slug";
 import { usePageSeo } from "../lib/SeoContext";
+import RelatedArticle, { ARTICLE_RELATED_READING } from "../components/shared/RelatedArticle";
 import RelatedCaseStudy, { ARTICLE_CASE_STUDIES } from "../components/shared/RelatedCaseStudy";
 
 export default function BlogPost() {
@@ -26,6 +27,10 @@ export default function BlogPost() {
   const hero = post?.image ? imgUrl(post.image) : "";
   const ogImage = post ? (post.og_image ? imgUrl(post.og_image) : `${API}/og/blogs/${canonicalSlug}.png`) : "";
   const guide = isGuide(post);
+  // "image_fit: contain" shows the whole cover picture on white instead of cropping it to the frame (illustrations).
+  const wholeImage = String(post?.image_fit || "").toLowerCase() === "contain";
+  // The company's description, shown as a block of its own under the article (not an article section).
+  const company = String(post?.company || "").trim();
   const listPath = guide ? "/resources#guides" : "/resources#articles";
   const listLabel = guide ? "Guides and checklists" : "Articles and insights";
   // An SEO title that already carries the brand (e.g. "… | Intrinsic Technology Group") is used exactly as written.
@@ -89,8 +94,8 @@ export default function BlogPost() {
               <section className="mt-8 lg:mt-10" data-testid="blog-post-hero">
                 <div className="mx-auto w-full max-w-[1000px] px-6 lg:px-10">
                   <Reveal>
-                    <div className="w-full overflow-hidden" style={{ backgroundColor: post.catColor || "#eef2f8" }}>
-                      <img src={hero} alt={post.title} className="w-full h-auto object-cover max-h-[460px]" data-testid="blog-post-image" />
+                    <div className="w-full overflow-hidden" style={{ backgroundColor: wholeImage ? "#ffffff" : (post.catColor || "#eef2f8") }}>
+                      <img src={hero} alt={post.image_alt || post.title} className={`w-full h-auto max-h-[460px] ${wholeImage ? "object-contain" : "object-cover"}`} data-testid="blog-post-image" />
                     </div>
                   </Reveal>
                 </div>
@@ -102,9 +107,22 @@ export default function BlogPost() {
                 {post.content && String(post.content).trim()
                   ? <Markdown>{post.content}</Markdown>
                   : <p className="text-[#2e3745] text-[16.5px] leading-[1.85] my-5">{post.excerpt}</p>}
-                <RelatedCaseStudy slugs={ARTICLE_CASE_STUDIES[canonicalSlug]} testId="blog-post-related-case-study" className="mt-9 pt-6 border-t border-powder/70" />
+                <div className="blog-post-related" data-testid="blog-post-related">
+                  <RelatedArticle items={ARTICLE_RELATED_READING[canonicalSlug]} testId="blog-post-related-reading" className="" />
+                  <RelatedCaseStudy slugs={ARTICLE_CASE_STUDIES[canonicalSlug]} testId="blog-post-related-case-study" className="" />
+                </div>
               </div>
             </section>
+
+            {company && (
+              <section className="pb-10 lg:pb-14" data-testid="blog-post-company">
+                <div className="mx-auto w-full max-w-[760px] px-6 lg:px-10">
+                  <aside className="company-block" aria-label="About Intrinsic Technology Group">
+                    <Markdown>{company}</Markdown>
+                  </aside>
+                </div>
+              </section>
+            )}
 
             {others.length > 0 && (
               <section className="py-12 lg:py-16 border-t border-powder/60" data-testid="blog-post-more">

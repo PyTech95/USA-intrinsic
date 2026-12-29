@@ -300,3 +300,49 @@ Approved by the client on 20 Dec 2026 (design PDFs sent the same day).
 - After deploy: open `/case-studies/transitioning-to-managed-it-services`, open each exhibit, then request indexing
   in Search Console and send the live address to the client.
 - Unit tests: `cd backend && python -m pytest tests/test_managed_it_transition_case_study.py tests/test_content_updates.py -n 0`.
+
+## Release notes — Scheduled articles, and the six Month 2 articles for January 2027 (30 Dec 2026)
+
+- **Scheduling.** An article can carry a publication time (`publish_at`). An article that is published with a later
+  time is "scheduled": the admin sees it under Blogs with a "Scheduled" label, but it is not on the site, in the
+  sitemap, in llms.txt, in a link-share image or in any page source until that time. At that time it goes public by
+  itself. Nothing has to run then: pages are rendered from the database on each request (`/api/ssr`, cached for 60
+  seconds). Rules in `backend/publishing.py`; every public reading of articles uses them (`/api/content/blogs`,
+  sitemap, llms.txt, `/api/og/blogs/...`, `backend/ssr_render.py`).
+- Admin (Blogs): new field "Publication time". It is edited in the admin's own time zone and the note under it gives
+  New York time as well. Blank = public as soon as the article is published. While the time lies ahead, the date
+  printed on the article follows it. To hold an article back, untick "Publish on the website" or move the time.
+  Also new: "Image description", "Cover picture" (fill the frame, or show the whole picture on white) and "Company
+  block under the article".
+- Article page (`frontend/src/pages/BlogPost.jsx`): the company's description as a block of its own under the article
+  (`company`), a cover illustration shown whole (`image_fit: "contain"`), the cover's own description (`image_alt`),
+  and "Related reading" links to other articles. The page source carries the same, with BlogPosting data
+  (publication time, change time, publisher logo) and the breadcrumb.
+- **Six articles** supplied by the client, approved on 29 Dec 2026 with corrections (see
+  `backend/scripts/seed_month2_articles.py`), each scheduled for 9:00 in New York (14:00 UTC, 7:30 pm in India):
+
+  | Day | Article | Address |
+  | --- | --- | --- |
+  | Tue 5 Jan 2027 | The Operational Impact of Ineffective IT Support | `/blog/operational-impact-of-ineffective-it-support` |
+  | Fri 8 Jan 2027 | What Should Managed IT Services Include? | `/blog/what-should-managed-it-services-include` |
+  | Thu 14 Jan 2027 | HIPAA Compliance for Healthcare Organizations: IT and Cybersecurity Responsibilities | `/blog/hipaa-compliance-healthcare-it-cybersecurity` |
+  | Tue 19 Jan 2027 | How a 24/7 Security Operations Center (SOC) Works | `/blog/how-24-7-security-operations-center-works` |
+  | Fri 22 Jan 2027 | Ransomware Recovery: Is Your Business Prepared? | `/blog/ransomware-recovery-business-preparedness` |
+  | Thu 28 Jan 2027 | Building a Technology Roadmap That Supports Business Growth | `/blog/building-a-technology-roadmap` |
+
+- Covers: `frontend/public/images/articles/*.webp` (the client's artwork, whole).
+- Links that appear with each article, as its brief asks: "Related reading" on Managed IT Services (article 2),
+  Healthcare (3), Managed Detection and Response (4, 5), Cybersecurity (4), Backup and Disaster Recovery (5) and
+  vCIO & vCISO (6), and under articles 1, 2, 3 and 5 to the articles their briefs name. A link shows only while its
+  article is public, so nothing links to an article before its day.
+- **One-time database updates** (`backend/content_updates.py`, keys `article-<slug>-v1`, mode "schedule", run once at
+  backend start, logged as `Content update article-... applied (inserted; scheduled for 2027-01-05T14:00:00Z; page
+  style settings added: 9)`): each article is entered as published with its publication time and the type sizes the
+  other article pages use (visual-editor settings for its page). An article with the same address that is already
+  published is left alone; an unpublished draft of it is backed up and replaced.
+- Deploy: rebuild the frontend and restart the backend, before 5 January. If the release is deployed after one of the
+  days, that article is public at once, dated on its day.
+- After each day: open the article, request indexing in Search Console and Bing, and send the address to the client.
+  The client's own reviews of articles 3 to 6 were with the client on 29 Dec 2026; a wording change goes in through
+  the admin before the article's day.
+- Unit tests: `cd backend && python -m pytest tests/test_scheduled_articles.py tests/test_content_updates.py -n 0`.

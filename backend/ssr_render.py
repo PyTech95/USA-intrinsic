@@ -7,6 +7,7 @@ from ssr import (ROUTES, INTRO, FAQS, REDIRECTS, REDIRECT_PREFIXES, OLD_JOB_PATH
 from location_pages import LOCATION_PAGES
 from pricing_page import PRICING_PAGE
 import md_html
+import publishing
 
 COMPANY = "Intrinsic Technology Group"
 
@@ -16,13 +17,30 @@ _CYBER = ("cybersecurity-managed-it", "Cybersecurity as part of effective IT man
 _CHANGE = ("when-to-change-it-service-provider", "When to change your IT service provider")
 _MODELS = ("managed-it-vs-co-managed-it", "Managed IT vs. co-managed IT")
 _WEALTH = ("cybersecurity-wealth-management-firms", "Cybersecurity for wealth management firms")
+# Month 2 articles (Jan 2027). They are scheduled, so each link appears on the day its article goes public.
+_SUPPORT = ("operational-impact-of-ineffective-it-support", "The operational impact of ineffective IT support")
+_INCLUDE = ("what-should-managed-it-services-include", "What managed IT services should include")
+_HIPAA = ("hipaa-compliance-healthcare-it-cybersecurity", "HIPAA compliance: IT and cybersecurity responsibilities")
+_SOC = ("how-24-7-security-operations-center-works", "How a 24/7 security operations center works")
+_RANSOMWARE = ("ransomware-recovery-business-preparedness", "Ransomware recovery: is your business prepared?")
+_ROADMAP = ("building-a-technology-roadmap", "Building a technology roadmap")
 # The pages each article's publishing brief asks to link from ("Links into the article").
 RELATED_ARTICLES = {
-    "/services/managed-it": [_PARTNER, _CYBER, _CHANGE, _MODELS],
+    "/services/managed-it": [_PARTNER, _CYBER, _CHANGE, _MODELS, _INCLUDE],
     "/services/co-managed-it": [_PARTNER, _CYBER, _MODELS, _CHANGE],
-    "/services/cybersecurity": [_CYBER, _WEALTH],
+    "/services/cybersecurity": [_CYBER, _WEALTH, _SOC],
     "/services/security-governance-compliance": [_WEALTH],
     "/industries/financial-services": [_WEALTH],
+    "/industries/healthcare": [_HIPAA],
+    "/services/threat-detection-response": [_SOC, _RANSOMWARE],
+    "/services/backup-disaster-recovery": [_RANSOMWARE],
+    "/services/vcio-vciso": [_ROADMAP],
+    # Articles that point to other articles, as their briefs ask ("cross-links"). Shown under the
+    # article as "Related reading"; nothing is added to the client's copy.
+    "/blog/operational-impact-of-ineffective-it-support": [_PARTNER, _CHANGE, _MODELS],
+    "/blog/what-should-managed-it-services-include": [_PARTNER, _MODELS, _SUPPORT, _ROADMAP],
+    "/blog/hipaa-compliance-healthcare-it-cybersecurity": [_INCLUDE],
+    "/blog/ransomware-recovery-business-preparedness": [_SOC],
 }
 # Pages that link to a case study (rendered only while that case study exists): the pages its
 # publishing brief names. Keys are page paths; values are case study slugs.
@@ -121,6 +139,16 @@ def _rich(text) -> str:
         out.append(esc(text[last:m.start()]) + f'<a href="{esc(href)}">{esc(m.group(1))}</a>')
         last = m.end()
     return "".join(out) + esc(text[last:])
+
+
+async def _related_articles_html(db, p: str) -> str:
+    """"Related reading" links for page `p`, for the articles that are public."""
+    links = []
+    for slug, label in RELATED_ARTICLES.get(p, []):
+        post = await _find_blog(db, slug)
+        if post:
+            links.append(f'<a href="/blog/{esc(_blog_slug(post))}">{esc(label)}</a>')
+    return f'<p>Related reading: {" · ".join(links)}</p>' if links else ""
 
 
 async def _related_cases_html(db, p: str) -> str:
@@ -228,7 +256,8 @@ async def render(path: str, host: str, db, seo: dict, template: str) -> dict:
             canonical = f"/blog/{_blog_slug(post)}"
             if p != canonical:
                 return {"status": 301, "location": base + canonical}
-            return _dynamic_page(template, base, p, _blog_view(post, base, await _related_cases_html(db, p)), crumbs_ld=_article_crumbs_ld(post, base))
+            related = (await _related_articles_html(db, p)) + (await _related_cases_html(db, p))
+            return _dynamic_page(template, base, p, _blog_view(post, base, related), crumbs_ld=_article_crumbs_ld(post, base))
 
     # 7) dynamic job detail
     if p.startswith("/careers/") and p != "/careers":
@@ -302,8 +331,8 @@ async def _find_by_slug(coll, slug, include_prev=False, published_only=False):
 
 
 async def _find_blog(db, slug):
-    """Published article by custom slug first, then by title slug or id."""
-    posts = [doc async for doc in db.blogs.find({"published": True}, {"_id": 0})]
+    """Public article (published and, if scheduled, due) by custom slug first, then by title slug or id."""
+    posts = [doc async for doc in db.blogs.find(publishing.live_query(), {"_id": 0})]
     return (next((d for d in posts if _blog_slug(d) == slug), None)
             or next((d for d in posts if _slug(d.get("title", "")) == slug or d.get("id") == slug), None))
 
@@ -355,7 +384,7 @@ async def _static_body(p: str, r: dict, base: str, db, seo: dict):
                              "areaServed": city["city"] if city else "US", "url": base + p})
         if kind == "resources":
             articles, guides = [], []
-            async for b in db.blogs.find({"published": True}, {"_id": 0}).sort("order", 1):
+            async for b in db.blogs.find(publishing.live_query(), {"_id": 0}).sort("order", 1):
                 item = f'<li><a href="/blog/{esc(_blog_slug(b))}">{esc(b.get("title"))}</a>{(" — " + esc(b["excerpt"][:160])) if b.get("excerpt") else ""}</li>'
                 (guides if str(b.get("resource_type") or "").lower() in ("guide", "checklist") else articles).append(item)
             cases = []
@@ -369,13 +398,7 @@ async def _static_body(p: str, r: dict, base: str, db, seo: dict):
                                            ("service-briefs", "Service briefs", briefs), ("guides", "Guides and checklists", guides)):
                 if items:
                     parts.append(f'<section id="{anchor}" aria-label="{heading}"><h2>{heading}</h2><ul>{"".join(items)}</ul></section>')
-        links = []
-        for slug, label in RELATED_ARTICLES.get(p, []):
-            post = await _find_blog(db, slug)
-            if post:
-                links.append(f'<a href="/blog/{esc(_blog_slug(post))}">{esc(label)}</a>')
-        if links:
-            parts.append(f'<p>Related reading: {" · ".join(links)}</p>')
+        parts.append(await _related_articles_html(db, p))
         parts.append(await _related_cases_html(db, p))
         if kind == "careers":
             jobs = []
@@ -583,19 +606,28 @@ def _blog_view(post, base, related_html: str = ""):
     sec = [f'<nav aria-label="Breadcrumb">{crumbs}</nav>', f"<h1>{esc(post.get('title'))}</h1>"]
     if post.get("author"):
         sec.append(f'<p>By {esc(post["author"])}{(" · " + esc(post.get("date"))) if post.get("date") else ""}</p>')
+    if post.get("image") and post.get("image_alt"):          # the cover, with the description written for it
+        sec.append(f'<img src="{esc(post["image"])}" alt="{esc(post["image_alt"])}" />')
     if post.get("excerpt"):
         sec.append(f"<p>{esc(post['excerpt'])}</p>")
     if post.get("content"):                   # Markdown body -> real headings, lists and crawlable links
         sec.append(f"<article>{md_html.to_html(post['content'])}</article>")
     if related_html:
         sec.append(related_html)
+    if str(post.get("company") or "").strip():               # the company's description, set apart from the article
+        sec.append(f'<aside aria-label="About {esc(COMPANY)}">{md_html.to_html(post["company"])}</aside>')
     sec.append(_nav_and_contact(base))
     author = post.get("author") or ORG["name"]
+    # A scheduled article is published at its publication time, not when it was entered.
+    published = post.get("publish_at") or post.get("created_at") or post.get("date") or None
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": post.get("title") or post.get("seo_title"),
-           "description": desc, "image": og, "datePublished": post.get("created_at") or post.get("date") or None,
+           "description": desc, "image": og, "datePublished": published,
            "author": {"@type": "Organization" if "intrinsic" in author.lower() else "Person", "name": author},
            "publisher": {"@type": "Organization", "name": ORG["name"]}, "articleSection": post.get("category") or None,
            "mainEntityOfPage": base + f"/blog/{slug}"}]
+    if post.get("publish_at") or post.get("updated_at"):     # articles entered with these fields carry the fuller data
+        ld[0]["dateModified"] = post.get("updated_at") or published
+        ld[0]["publisher"]["logo"] = {"@type": "ImageObject", "url": f"{base}/favicon-512.png"}
     return title, desc, "\n".join(sec), ld, og
 
 

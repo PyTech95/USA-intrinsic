@@ -37,7 +37,7 @@ export default function RelatedCaseStudy({ slugs, lead = "Related case study:", 
 
   if (!cases.length) return null;
   return (
-    <p className={`${className} text-[14.5px] leading-[1.7] text-[#4a5568]`} data-type-role="small" data-testid={testId}>
+    <p className={`${className} text-[14.5px] leading-[1.7] text-[#4a5568]`} data-testid={testId}>
       {lead}{" "}
       {cases.map((c, i) => (
         <React.Fragment key={c.id || c.title}>

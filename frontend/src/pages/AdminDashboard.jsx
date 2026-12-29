@@ -22,6 +22,15 @@ const SEO_FIELDS = [
   { k: "og_image", label: "Social share image (Open Graph / Twitter)", type: "image" },
 ];
 
+// ---- Publication time of an article (see backend/publishing.py) ----
+const NEW_YORK = "America/New_York";
+const two = (n) => String(n).padStart(2, "0");
+// A moment as the value of a datetime-local input (the admin's own time zone), and back to stored UTC text.
+const toLocalInput = (d) => `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}`;
+const fromLocalInput = (v) => { const d = v ? new Date(v) : null; return d && !Number.isNaN(d.getTime()) ? `${d.toISOString().slice(0, 19)}Z` : ""; };
+const whenText = (d, timeZone) => new Intl.DateTimeFormat("en-US", { timeZone, weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" }).format(d);
+const isScheduled = (post) => Boolean(post && post.published !== false && post.publish_at && new Date(post.publish_at).getTime() > Date.now());
+
 const SCHEMAS = {
   blogs: {
     label: "Blogs",
@@ -30,6 +39,7 @@ const SCHEMAS = {
       { k: "catColor", label: "Tag Color", type: "color" },
       { k: "title", label: "Title", type: "text" },
       { k: "published", label: "Publish on the website", type: "checkbox", onLabel: "Published", offLabel: "Draft" },
+      { k: "publish_at", label: "Publication time — leave blank to publish now, or set a later time to schedule", type: "schedule" },
       { k: "slug", label: "URL slug — the page address after /blog/ (blank = made from the title)", type: "text" },
       { k: "resource_type", label: "Show under (Resources and Insights menu)", type: "select", options: [
         { value: "article", label: "Articles and insights" },
@@ -42,6 +52,12 @@ const SCHEMAS = {
       { k: "date", label: "Date", type: "text" },
       { k: "read", label: "Read time", type: "text" },
       { k: "image", label: "Image", type: "image" },
+      { k: "image_alt", label: "Image description for screen readers (blank = the title)", type: "text" },
+      { k: "image_fit", label: "Cover picture", type: "select", options: [
+        { value: "", label: "Fill the frame (photo)" },
+        { value: "contain", label: "Show the whole picture on white (illustration)" },
+      ] },
+      { k: "company", label: "Company block under the article (optional; shown apart from the article text)", type: "richtext" },
       ...SEO_FIELDS,
     ],
   },
@@ -184,6 +200,29 @@ const Field = ({ f, value, onChange, testId }) => {
       </div>
     );
   }
+  if (f.type === "schedule") {
+    // Stored as UTC text (2027-01-05T14:00:00Z). Edited here in the admin's own time zone; the note
+    // also gives New York time, the company's time zone. The website decides what is public.
+    const when = value ? new Date(value) : null;
+    const valid = when && !Number.isNaN(when.getTime());
+    const ahead = valid && when.getTime() > Date.now();
+    return (
+      <div>
+        <label className="block text-[12px] font-semibold text-slatesage mb-1">{f.label}</label>
+        <div className="flex flex-wrap items-center gap-2">
+          <input type="datetime-local" value={valid ? toLocalInput(when) : ""} onChange={(e) => onChange(fromLocalInput(e.target.value))}
+            className="border border-powder px-3 py-2 text-[14px] focus:outline-none focus:border-navy" data-testid={testId} aria-label={f.label} />
+          {value && <button type="button" onClick={() => onChange("")} className="text-[12.5px] font-semibold text-navy underline" data-testid={`${testId}-clear`}>Clear</button>}
+          {ahead && <span className="eyebrow text-[10px] px-2 py-0.5 bg-[#fdf0d0] text-[#7a4f00]" data-testid={`${testId}-status`}>Scheduled</span>}
+        </div>
+        <p className="text-[12.5px] text-slatesage mt-1.5" data-testid={`${testId}-note`}>
+          {!valid && "Blank: the article is public as soon as it is published."}
+          {ahead && `Goes public by itself on ${whenText(when, NEW_YORK)} New York time (${whenText(when)} your time), if “Publish on the website” is ticked. Until then it is not on the website, in the sitemap or in llms.txt.`}
+          {valid && !ahead && `This time has passed (${whenText(when, NEW_YORK)} New York time): the article is public if “Publish on the website” is ticked.`}
+        </p>
+      </div>
+    );
+  }
   if (f.type === "richtext") {
     return (
       <div>
@@ -302,14 +341,19 @@ const CollectionEditor = ({ name }) => {
             {name === "blogs" && (it.title || it.slug) && (
               <p className="mb-4 text-[12.5px] text-slatesage break-all" data-testid={`blog-url-${idx}`}>
                 Page address: <span className="font-mono text-midnight">{blogPath(it)}</span>
-                {it.id && it.published !== false && (
+                {it.id && it.published !== false && !isScheduled(it) && (
                   <a href={blogPath(it)} target="_blank" rel="noopener noreferrer" className="ml-3 inline-flex items-center gap-1 text-navy underline">View page<ExternalLink size={12} /></a>
+                )}
+                {isScheduled(it) && (
+                  <span className="ml-3 eyebrow text-[10px] px-2 py-0.5 bg-[#fdf0d0] text-[#7a4f00]" data-testid={`blog-scheduled-${idx}`}>
+                    Scheduled: {whenText(new Date(it.publish_at), NEW_YORK)} New York time
+                  </span>
                 )}
               </p>
             )}
             <div className="grid sm:grid-cols-2 gap-4">
               {schema.fields.map((f) => (
-                <div key={f.k} className={f.type === "textarea" || f.type === "image" || f.type === "list" || f.type === "pdf" || f.type === "richtext" ? "sm:col-span-2" : ""}>
+                <div key={f.k} className={f.type === "textarea" || f.type === "image" || f.type === "list" || f.type === "pdf" || f.type === "richtext" || f.type === "schedule" ? "sm:col-span-2" : ""}>
                   <Field f={f} value={it[f.k]} onChange={(v) => setField(idx, f.k, v)} testId={`field-${name}-${idx}-${f.k}`} />
                 </div>
               ))}

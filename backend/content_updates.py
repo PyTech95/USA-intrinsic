@@ -13,6 +13,9 @@ Rules:
 - One exception, for an article that never went live: a "publish" update (see below) may
   replace an UNPUBLISHED draft of the same article. The draft is copied to the
   `content_backups` collection first, so nothing is lost. A published article is never touched.
+- A "schedule" update is a "publish" update for an article with a publication time
+  (`publish_at`): it is entered now and goes public by itself at that time (see publishing.py).
+  The date printed on it is its publication day, and its page gets the house type sizes.
 
 Brand update (Dec 2026): the client supplied the final logo and asked for the company name to
 be written in full, "Intrinsic Technology Group". The code carries the new logo and name, but
@@ -40,11 +43,14 @@ from datetime import datetime, timezone
 
 from pymongo.errors import DuplicateKeyError
 
+import publishing
+
 from scripts.seed_it_partner_article import ARTICLE as IT_PARTNER_ARTICLE
 from scripts.seed_cybersecurity_article import ARTICLE as CYBERSECURITY_ARTICLE
 from scripts.seed_change_it_provider_article import ARTICLE as CHANGE_PROVIDER_ARTICLE
 from scripts.seed_wealth_management_cybersecurity_article import ARTICLE as WEALTH_MANAGEMENT_ARTICLE
 from scripts.seed_managed_vs_co_managed_article import ARTICLE as MANAGED_VS_CO_MANAGED_ARTICLE
+from scripts.seed_month2_articles import ARTICLES as MONTH2_ARTICLES, page_style as month2_page_style
 from scripts.seed_managed_it_transition_case_study import (CASE_STUDY as MANAGED_IT_TRANSITION_CASE_STUDY,
                                                            PATH as MANAGED_IT_TRANSITION_PATH,
                                                            PAGE_STYLE as MANAGED_IT_TRANSITION_PAGE_STYLE)
@@ -55,6 +61,7 @@ logger = logging.getLogger(__name__)
 #   "insert"  - add the article unless one with the same slug or title exists.
 #   "publish" - as "insert", and if the existing one is an unpublished draft, back it up,
 #               replace it with this article and publish it.
+#   "schedule" - as "publish", for an article with a publication time: public from that time on.
 ARTICLE_UPDATES = [
     ("article-choosing-it-services-partner-v1", IT_PARTNER_ARTICLE, "insert"),
     ("article-cybersecurity-managed-it-v1", CYBERSECURITY_ARTICLE, "insert"),
@@ -66,6 +73,9 @@ ARTICLE_UPDATES = [
     ("article-when-to-change-it-service-provider-v1", CHANGE_PROVIDER_ARTICLE, "publish"),
     ("article-cybersecurity-wealth-management-firms-v1", WEALTH_MANAGEMENT_ARTICLE, "publish"),
     ("article-managed-it-vs-co-managed-it-v1", MANAGED_VS_CO_MANAGED_ARTICLE, "publish"),
+    # 30 Dec 2026 release: the six Month 2 articles, approved by the client on 29 Dec 2026 and
+    # scheduled on the days the client chose (5, 8, 14, 19, 22 and 28 January 2027, 9:00 New York).
+    *[(key, article, "schedule") for key, article in MONTH2_ARTICLES],
 ]
 
 
@@ -80,11 +90,16 @@ async def _insert_article(db, article: dict) -> bool:
         **article,
         "id": str(uuid.uuid4()),
         "order": (last["order"] + 1) if last and isinstance(last.get("order"), int) else 0,
-        "date": now.strftime("%d %b %Y"),          # publication date = the day it goes live
+        "date": _publication_date(article, now),   # publication date = the day it goes live
         "created_at": now.isoformat(),
     }
     await db.blogs.insert_one(doc)
     return True
+
+
+def _publication_date(article: dict, now: datetime) -> str:
+    """The date printed on the article: its scheduled day if it has a publication time, else today."""
+    return publishing.display_date(article.get("publish_at")) or now.strftime("%d %b %Y")
 
 
 async def _publish_article(db, key: str, article: dict) -> str:
@@ -99,7 +114,7 @@ async def _publish_article(db, key: str, article: dict) -> str:
     now = datetime.now(timezone.utc)
     backup = {k: v for k, v in existing.items() if k != "_id"}
     await db.content_backups.insert_one({"collection": "blogs", "update_key": key, "saved_at": now.isoformat(), "doc": backup})
-    fields = {**article, "date": now.strftime("%d %b %Y")}          # publication date = the day it goes live
+    fields = {**article, "date": _publication_date(article, now)}   # publication date = the day it goes live
     if not existing.get("id"):
         fields["id"] = str(uuid.uuid4())
     if not existing.get("created_at"):
@@ -398,12 +413,17 @@ async def apply_content_updates(db) -> list[str]:
         try:
             if mode == "publish":
                 result = await _publish_article(db, key, article)
+            elif mode == "schedule":
+                result = await _publish_article(db, key, article)
+                if result != "already published":
+                    styled = await add_page_style(db, f"/blog/{article['slug']}", month2_page_style(article))
+                    result += f"; scheduled for {article['publish_at']}; page style settings added: {styled}"
             else:
                 result = "inserted" if await _insert_article(db, article) else "already present"
         except Exception:
             await db.content_updates.delete_one({"key": key})   # let the next start retry
             raise
-        await db.content_updates.update_one({"key": key}, {"$set": {"inserted": result == "inserted", "result": result}})
+        await db.content_updates.update_one({"key": key}, {"$set": {"inserted": result.startswith("inserted"), "result": result}})
         logger.info("Content update %s applied (%s)", key, result)
         applied.append(key)
     for key, update in DATA_UPDATES:

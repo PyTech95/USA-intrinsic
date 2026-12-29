@@ -156,7 +156,7 @@ const CTA = () => (
         <p className="ai-p">We'll begin by understanding your current technology environment, how IT responsibilities are managed today, and where additional ownership, capacity, or expertise is required.</p>
         <p className="ai-p mt-4">From there, we can define the service model and capabilities that best align with your organization.</p>
         <div className="mt-8"><GoldBtn testId="managed-cta-btn">Talk to Our Team</GoldBtn></div>
-        <RelatedArticle items={[ARTICLES.partner, ARTICLES.cybersecurity, ARTICLES.changeProvider, ARTICLES.serviceModels]} testId="managed-related-article" />
+        <RelatedArticle items={[ARTICLES.partner, ARTICLES.cybersecurity, ARTICLES.changeProvider, ARTICLES.serviceModels, ARTICLES.managedItIncludes]} testId="managed-related-article" />
         <RelatedCaseStudy slugs={[CASE_STUDIES.managedItTransition]} testId="managed-related-case-study" className="mt-3" />
       </Reveal>
     </div>

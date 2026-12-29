@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
+import RelatedArticle, { ARTICLES } from "../components/shared/RelatedArticle";
 
 const NAVY = "#0b2c8c", INK = "#2d5197", AMBER = "#f2a91c", SKY = "#d9f3fd", CREAM = "#f6f1e7", GREEN = "#2f564d", GREEN2 = "#30584e";
 const SERIF = "'Playfair Display', Georgia, serif";
@@ -137,6 +138,7 @@ const CTA = () => (
           <h2 className="text-white">A More Resilient, Secure, and<br className="hidden sm:block" /> Well-Managed Environment</h2>
           <Copy className="mt-5 max-w-[540px]">Intrinsic Technology Group begins by understanding the systems your organization depends on, how technology supports clinical and administrative operations, and the security and regulatory requirements surrounding patient information.</Copy>
           <div className="mt-7"><Btn testId="hc-cta-btn">Talk to Our Team</Btn></div>
+          <RelatedArticle items={[ARTICLES.hipaa]} testId="hc-related-article" tone="dark" />
         </Reveal>
         <div className="lg:col-span-6 flex justify-center lg:justify-end"><Pic src="/images/hc2/hospital-transparent.webp" alt="A hospital campus with connected facilities" max={460} testId="hc-cta-diagram" /></div>
       </Wrap>

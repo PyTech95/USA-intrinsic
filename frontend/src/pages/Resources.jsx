@@ -118,6 +118,8 @@ const Resources = () => {
         to: `/contact?brief=${encodeURIComponent(b.id)}#contact-form-section`, action: "Request the Brief", meta: b.pages || null,
         order: 1, date: ts(b.created_at),
       }));
+    // "image_fit: contain" = an illustration that is shown whole on white, not cropped to the card.
+    const wholeCover = (p) => String(p.image_fit || "").toLowerCase() === "contain";
     const bl = posts.map((p) => {
       const guide = isGuide(p);
       const checklist = String(p.resource_type || "").toLowerCase() === "checklist";
@@ -125,7 +127,7 @@ const Resources = () => {
         type: guide ? "Guides and checklists" : "Articles and insights",
         kind: checklist ? "Checklist" : guide ? "Guide" : "Article",
         tag: p.category, title: p.title, desc: p.excerpt,
-        image: p.image || null, tint: p.catColor || "#eef2f8", fit: "object-cover", pos: "",
+        image: p.image || null, tint: wholeCover(p) ? "#ffffff" : (p.catColor || "#eef2f8"), fit: wholeCover(p) ? "object-contain" : "object-cover", pos: "",
         to: p.to || blogPath(p), action: checklist ? "View Checklist" : guide ? "Read Guide" : "Read Article", meta: p.read || p.date,
         order: guide ? 3 : 2, date: ts(p.date) || ts(p.created_at),
       };
