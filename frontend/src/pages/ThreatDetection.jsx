@@ -3,6 +3,7 @@ import { ArrowRight, Clock, FileSearch, Crosshair, ShieldCheck, Zap, ClipboardLi
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { ScrollProgress, Reveal } from "../components/common";
+import RelatedArticle, { ARTICLES } from "../components/shared/RelatedArticle";
 import { Eyebrow, H2, Paras } from "../components/industry/IndustrySections";
 import { ThreatHeroMotion } from "../components/threat/ThreatHeroMotion";
 import { SocDashboardLive } from "../components/threat/SocDashboardLive";
@@ -134,6 +135,7 @@ const CTA = () => (
       <Reveal className="lg:col-span-7">
         <p className="eyebrow eyebrow-line text-[#f2a91c] mb-4">Ready to Strengthen Your Security?</p>
         <h2 className="font-serif text-white font-semibold text-[34px] sm:text-[48px] leading-[1.08]">Let's Talk About Your Security</h2>
+        <RelatedArticle items={[ARTICLES.soc, ARTICLES.ransomwareRecovery]} testId="threat-related-article" tone="dark" />
       </Reveal>
       <Reveal delay={120} className="lg:col-span-5 lg:justify-self-end">
         <button type="button" data-assessment className="btn-amber cyber-cta" data-testid="threat-cta-btn"><span>Talk to Our Team</span><span className="btn-arrow"><ArrowRight size={14} strokeWidth={2.5} /></span></button>

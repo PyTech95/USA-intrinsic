@@ -26,6 +26,14 @@ SLUG = "choosing-it-services-partner"
 # articles 03, 04 and 05, registered on 15 Dec 2026
 DEC_2026_ARTICLES = ["article-when-to-change-it-service-provider-v1", "article-cybersecurity-wealth-management-firms-v1",
                      "article-managed-it-vs-co-managed-it-v1"]
+# the six Month 2 articles, scheduled for January 2027 (registered on 30 Dec 2026)
+MONTH2_ARTICLES = ["article-operational-impact-of-ineffective-it-support-v1", "article-what-should-managed-it-services-include-v1",
+                   "article-hipaa-compliance-healthcare-it-cybersecurity-v1", "article-how-24-7-security-operations-center-works-v1",
+                   "article-ransomware-recovery-business-preparedness-v1", "article-building-a-technology-roadmap-v1"]
+# database updates that are not articles, in the order they run (the last one adds the
+# "Managed IT Transition for a Multi-Site Organization" case study, 29 Dec 2026)
+DATA_UPDATE_KEYS = ["brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2",
+                    "case-study-managed-it-transition-v2"]
 
 
 def run(coro):
@@ -48,8 +56,8 @@ class TestArticleUpdate:
             return first, second, posts, other
         first, second, posts, second_article = run(go())
         assert first == ["article-choosing-it-services-partner-v1", "article-cybersecurity-managed-it-v1",
-                         "article-choosing-it-services-partner-v2", *DEC_2026_ARTICLES,
-                         "brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2"] and second == []
+                         "article-choosing-it-services-partner-v2", *DEC_2026_ARTICLES, *MONTH2_ARTICLES,
+                         *DATA_UPDATE_KEYS] and second == []
         assert len(posts) == 1
         post = posts[0]
         assert post["published"] is True and post["order"] == 3
@@ -75,11 +83,11 @@ class TestArticleUpdate:
             db = fresh_db()
             await db.blogs.insert_one({"id": "x", "title": ARTICLE["title"], "content": "Admin's own version", "published": True, "order": 0})
             await content_updates.apply_content_updates(db)
-            return await db.blogs.find({}).to_list(10), await db.content_backups.count_documents({})
+            return await db.blogs.find({}).to_list(30), await db.content_backups.count_documents({})
         posts, backups = run(go())
         partner = [p for p in posts if p["title"] == ARTICLE["title"]]
         assert len(partner) == 1 and partner[0]["content"] == "Admin's own version"     # not duplicated, not overwritten
-        assert len(posts) == 5 and backups == 0                                          # the other four articles are still added
+        assert len(posts) == 11 and backups == 0                         # the other four articles and the six scheduled ones are still added
 
     def test_unpublished_draft_is_backed_up_replaced_and_published(self):
         """What happened on the live site on 20 Nov 2026: the first update found a draft with this
@@ -93,12 +101,12 @@ class TestArticleUpdate:
             await db.blogs.insert_one({"id": "draft-9", "title": ARTICLE["title"], "content": "Half-finished draft", "published": False, "order": 4})
             first = await content_updates.apply_content_updates(db)
             second = await content_updates.apply_content_updates(db)
-            return first, second, await db.blogs.find({}).to_list(10), await db.content_backups.find({}).to_list(10)
+            return first, second, await db.blogs.find({}).to_list(30), await db.content_backups.find({}).to_list(10)
         first, second, posts, backups = run(go())
-        assert first == ["article-choosing-it-services-partner-v2", *DEC_2026_ARTICLES,
-                         "brand-intrinsic-technology-group-v1", "article-covers-v1", "brand-full-name-everywhere-v2"] and second == []
+        assert first == ["article-choosing-it-services-partner-v2", *DEC_2026_ARTICLES, *MONTH2_ARTICLES,
+                         *DATA_UPDATE_KEYS] and second == []
         partner = [p for p in posts if p["title"] == ARTICLE["title"]]
-        assert len(partner) == 1 and len(posts) == 4                   # replaced in place, not duplicated; three new articles added
+        assert len(partner) == 1 and len(posts) == 10                  # replaced in place, not duplicated; three new and six scheduled articles added
         post = partner[0]
         assert post["published"] is True and post["slug"] == SLUG and post["id"] == "draft-9" and post["order"] == 4
         assert post["content"] == ARTICLE["content"] and post["seo_title"] == ARTICLE["seo_title"]

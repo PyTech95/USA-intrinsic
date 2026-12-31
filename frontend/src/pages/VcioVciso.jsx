@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PageFaqs from "../components/PageFaqs";
 import { ScrollProgress, Reveal } from "../components/common";
+import RelatedArticle, { ARTICLES } from "../components/shared/RelatedArticle";
 import { Eyebrow, H2, Paras } from "../components/industry/IndustrySections";
 
 const CREAM = "#f7f4ee";
@@ -115,6 +116,7 @@ const Action = () => (
         <Eyebrow color="text-[#f2a91c]">From Direction to Action</Eyebrow>
         <H2 className="text-white">Plans that stay connected to the work</H2>
         <div className="mt-8"><Cta testId="vcio-action-cta" label="Schedule a Conversation" /></div>
+        <RelatedArticle items={[ARTICLES.technologyRoadmap]} testId="vcio-related-article" tone="dark" />
       </Reveal>
       <Reveal delay={120} className="lg:col-span-6">
         <Paras className="text-white/85" items={[

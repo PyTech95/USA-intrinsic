@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Reveal } from "../common";
 import { Eyebrow, H2, TextLink, C } from "./HomeUi";
 import { api, imgUrl } from "../../lib/api";
-import { slugify } from "../../lib/slug";
+import { casePath } from "../../lib/slug";
 
 const FALLBACK = [
   { stat: "40+ Hours Saved Monthly", tag: "Nonprofit · Business Intelligence", title: "Turning Data into Actionable Insights", summary: "Interactive reporting replaced manual spreadsheets across multiple locations and reduced licensing costs by an estimated 40%." },
@@ -40,7 +40,7 @@ const HomeResults = () => {
           {cases.map((c, i) => (
             <Reveal key={c.id || c.title} delay={i * 90}>
               <Link
-                to={`/case-studies/${slugify(c.title)}`}
+                to={casePath(c)}
                 className="group flex flex-col h-full overflow-hidden transition-transform duration-500 hover:-translate-y-1.5"
                 style={{ background: TINT[i % 3] }}
                 data-testid={`home-case-card-${i}`}

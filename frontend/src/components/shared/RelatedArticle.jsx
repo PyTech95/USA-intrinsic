@@ -11,12 +11,29 @@ export const ARTICLES = {
   changeProvider: { slug: "when-to-change-it-service-provider", label: "When to change your IT service provider" },
   serviceModels: { slug: "managed-it-vs-co-managed-it", label: "Managed IT vs. co-managed IT" },
   wealthManagement: { slug: "cybersecurity-wealth-management-firms", label: "Cybersecurity for wealth management firms" },
+  // Month 2 articles (Jan 2027). They are scheduled: each link appears on the day its article goes public.
+  itSupportImpact: { slug: "operational-impact-of-ineffective-it-support", label: "The operational impact of ineffective IT support" },
+  managedItIncludes: { slug: "what-should-managed-it-services-include", label: "What managed IT services should include" },
+  hipaa: { slug: "hipaa-compliance-healthcare-it-cybersecurity", label: "HIPAA compliance: IT and cybersecurity responsibilities" },
+  soc: { slug: "how-24-7-security-operations-center-works", label: "How a 24/7 security operations center works" },
+  ransomwareRecovery: { slug: "ransomware-recovery-business-preparedness", label: "Ransomware recovery: is your business prepared?" },
+  technologyRoadmap: { slug: "building-a-technology-roadmap", label: "Building a technology roadmap" },
+};
+
+// Articles that point to other articles, as their publishing briefs ask (keys are article slugs).
+// Shown under the article as "Related reading"; nothing is added to the client's copy.
+// The same links are written to the page source by backend/ssr_render.py (RELATED_ARTICLES).
+export const ARTICLE_RELATED_READING = {
+  "operational-impact-of-ineffective-it-support": [ARTICLES.partner, ARTICLES.changeProvider, ARTICLES.serviceModels],
+  "what-should-managed-it-services-include": [ARTICLES.partner, ARTICLES.serviceModels, ARTICLES.itSupportImpact, ARTICLES.technologyRoadmap],
+  "hipaa-compliance-healthcare-it-cybersecurity": [ARTICLES.managedItIncludes],
+  "ransomware-recovery-business-preparedness": [ARTICLES.soc],
 };
 
 // "Related reading" links from a service page to published articles.
 // Each link renders only while its article is published, so a page never links to a missing post.
 // tone="dark" is for sections with a dark background.
-export default function RelatedArticle({ items, slug, label, lead = "Related reading:", testId = "related-article", tone = "light" }) {
+export default function RelatedArticle({ items, slug, label, lead = "Related reading:", testId = "related-article", tone = "light", className = "mt-7" }) {
   const wanted = items || (slug ? [{ slug, label }] : []);
   const key = wanted.map((w) => w.slug).join(",");
   const [posts, setPosts] = useState([]);
@@ -35,7 +52,7 @@ export default function RelatedArticle({ items, slug, label, lead = "Related rea
   if (!posts.length) return null;
   const dark = tone === "dark";
   return (
-    <p className={`mt-7 text-[14.5px] leading-[1.7] ${dark ? "text-white/80" : "text-[#4a5568]"}`} data-testid={testId}>
+    <p className={`${className} text-[14.5px] leading-[1.7] ${dark ? "text-white/80" : "text-[#4a5568]"}`} data-testid={testId}>
       {lead}{" "}
       {posts.map((w, i) => (
         <React.Fragment key={w.slug}>

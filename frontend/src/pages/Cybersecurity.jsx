@@ -158,7 +158,7 @@ const CTA = () => (
         <h2 className="font-serif text-white text-[32px] sm:text-[40px] leading-[1.12]">Strengthen Your Security Program</h2>
         <p className="text-white/90 text-[15px] leading-[1.6] mt-5">Intrinsic Technology Group evaluates your technology environment, existing controls and areas of risk—then establishes practical priorities, defined responsibility and an ongoing plan for strengthening security.</p>
         <div className="mt-8"><AssessBtn testId="cyber-cta-btn" /></div>
-        <RelatedArticle items={[ARTICLES.cybersecurity, ARTICLES.wealthManagement]} testId="cyber-related-article" tone="dark" />
+        <RelatedArticle items={[ARTICLES.cybersecurity, ARTICLES.wealthManagement, ARTICLES.soc]} testId="cyber-related-article" tone="dark" />
       </Reveal>
       <Reveal delay={120} className="hidden lg:flex lg:col-span-5 justify-end">
         <ImageMotion paths={[{ d: "M981 460 L1112 460", dur: 2.6, r: 6 }]} pulses={[[981, 460], [1112, 460]]} pulseR={9} className="w-full" src="/images/cy-cta.png" alt="Rising panels — people, ideas, secure progress" testId="cyber-cta-image" max={420} w={1395} h={989} />

@@ -122,7 +122,8 @@ class TestNewArticles:
         async def go():
             db = fresh_db()
             applied = await content_updates.apply_content_updates(db)
-            return db, applied, [p async for p in db.blogs.find({"published": True}, {"_id": 0}).sort("order", 1)]
+            # the articles of this release; the scheduled January 2027 articles have their own tests
+            return db, applied, [p async for p in db.blogs.find({"published": True, "publish_at": {"$exists": False}}, {"_id": 0}).sort("order", 1)]
         return run(go())
 
     def test_three_articles_are_published_with_the_brief_setup(self):

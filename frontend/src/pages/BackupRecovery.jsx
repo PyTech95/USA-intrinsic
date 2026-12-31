@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import PageFaqs from "../components/PageFaqs";
 import BcHeroMotion from "../components/BcHeroMotion";
 import { ScrollProgress, Reveal } from "../components/common";
+import RelatedArticle, { ARTICLES } from "../components/shared/RelatedArticle";
 import { Eyebrow, H2, Paras } from "../components/industry/IndustrySections";
 
 const SERVICES = [
@@ -122,6 +123,7 @@ const Assess = () => (
         <H2 className="text-white">Understand Your Current Backup and Recovery Capabilities</H2>
         <p className="text-white/85 text-[16px] leading-[1.72] mt-6">Intrinsic Technology Group can assess your existing backup architecture, data protection, recovery objectives, documentation, testing, and continuity requirements to identify gaps and establish priorities. From there, we can define an approach aligned with your technology environment, operational requirements, and business priorities.</p>
         <div className="mt-8"><Cta testId="bdr-plan-cta" /></div>
+        <RelatedArticle items={[ARTICLES.ransomwareRecovery]} testId="bdr-related-article" tone="dark" />
       </Reveal>
       <Reveal delay={140} className="lg:col-span-6">
         <img src="/images/bc-continue.png" alt="Prepare, protect, recover, continue" className="w-full h-auto bc-feather" width="1600" height="533" data-testid="bdr-plan-image" />

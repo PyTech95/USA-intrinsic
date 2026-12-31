@@ -19,6 +19,7 @@ import requests
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, UploadFile, File, Form, Header, Response, BackgroundTasks, Request
 from fastapi.responses import PlainTextResponse, HTMLResponse, RedirectResponse
 import ssr_render
+import publishing
 from ssr import is_api_data
 from starlette.middleware.cors import CORSMiddleware
 from PIL import Image, ImageDraw, ImageFont
@@ -512,7 +513,7 @@ def coll(name: str):
 
 @api_router.get("/content/{name}")
 async def list_content(name: str):
-    query = {"published": True} if name == "blogs" else {}
+    query = publishing.live_query() if name == "blogs" else {}      # articles: published and, if scheduled, due
     items = await coll(name).find(query, {"_id": 0}).sort("order", 1).to_list(1000)
     if name == "service-briefs":
         for item in items:
@@ -524,9 +525,19 @@ async def list_admin_content(name: str, admin: dict = Depends(get_current_admin)
     return await coll(name).find({}, {"_id": 0}).sort("order", 1).to_list(1000)
 
 def _clean_blog_fields(body: dict) -> None:
-    """Blogs may carry a custom URL slug; keep it URL-safe (blank = derive from the title)."""
+    """Blogs may carry a custom URL slug; keep it URL-safe (blank = derive from the title).
+    They may also carry a publication time (`publish_at`): a published article with a later time
+    is scheduled and goes public by itself at that time (see publishing.py). It is kept in one
+    form, and while it lies ahead the date printed on the article follows it."""
     if "slug" in body:
         body["slug"] = _slugify_py(str(body.get("slug") or ""))
+    if "publish_at" in body:
+        try:
+            body["publish_at"] = publishing.normalize(body.get("publish_at"))
+        except (ValueError, TypeError):
+            raise HTTPException(status_code=400, detail="The publication time must be a date and time")
+        if body["publish_at"] > publishing.stamp():
+            body["date"] = publishing.display_date(body["publish_at"])
 
 @api_router.post("/content/{name}")
 async def create_content(name: str, body: dict, admin: dict = Depends(get_current_admin)):
@@ -714,11 +725,11 @@ async def sitemap_xml(request: Request):
     seo = await get_seo_settings()
     base = _seo_base_url(request, seo)
     urls, seen, items = list(SEO_STATIC_ROUTES), set(), []
-    async for c in db.case_studies.find({}, {"title": 1}):
-        slug = _slugify_py(c.get("title", ""))
+    async for c in db.case_studies.find({}, {"title": 1, "slug": 1}):
+        slug = ssr_render._case_slug(c)
         if slug:
             urls.append(f"/case-studies/{slug}")
-    async for b in db.blogs.find({"published": True}, {"title": 1, "slug": 1}):
+    async for b in db.blogs.find(publishing.live_query(), {"title": 1, "slug": 1}):
         slug = _blog_slug(b)
         if slug:
             urls.append(f"/blog/{slug}")
@@ -757,8 +768,8 @@ async def robots_txt(request: Request):
 async def llms_txt(request: Request):
     seo = await get_seo_settings()
     base = _seo_base_url(request, seo)
-    posts = [b async for b in db.blogs.find({"published": True}, {"_id": 0, "title": 1, "slug": 1, "excerpt": 1}).sort("order", 1)]
-    cases = [c async for c in db.case_studies.find({}, {"_id": 0, "title": 1, "summary": 1, "stat": 1}).sort("order", 1)]
+    posts = [b async for b in db.blogs.find(publishing.live_query(), {"_id": 0, "title": 1, "slug": 1, "excerpt": 1}).sort("order", 1)]
+    cases = [c async for c in db.case_studies.find({}, {"_id": 0, "title": 1, "slug": 1, "summary": 1, "stat": 1}).sort("order", 1)]
     return PlainTextResponse(ssr_render.llms_text(seo, base, posts, cases))
 
 # ---- Server-side rendering for public pages (SSR; always fresh from DB) ----
@@ -831,7 +842,7 @@ async def _with_boot_data(html: str, path: str) -> str:
 
 @api_router.get("/og/page.png")
 async def og_page(title: str = "Intrinsic Technology Group", label: str = "Intrinsic Technology Group"):
-    data = await asyncio.to_thread(_render_og, title[:160], label[:70])
+    data = await asyncio.to_thread(_render_og, ssr_render.og_title(title)[:160], label[:70])
     return Response(content=data, media_type="image/png", headers={"Cache-Control": "public, max-age=86400"})
 
 @api_router.get("/og/default.png")
@@ -922,12 +933,15 @@ async def og_image(coll: str, slug: str):
     cname = mapping.get(coll)
     if not cname:
         raise HTTPException(status_code=404, detail="Unknown collection")
-    items = await db[cname].find({}, {"_id": 0}).to_list(1000)
+    # an article has a share image once it is public (a scheduled one would give its title away)
+    items = await db[cname].find(publishing.live_query() if cname == "blogs" else {}, {"_id": 0}).to_list(1000)
     item = next((x for x in items if (cname == "blogs" and _blog_slug(x) == slug)
+                 or (cname == "case_studies" and x.get("slug") and ssr_render._case_slug(x) == slug)
                  or _slugify_py(x.get("title", "")) == slug or x.get("id") == slug), None)
     if not item:
         raise HTTPException(status_code=404, detail="Not found")
-    title = item.get("seo_title") or item.get("title") or "Intrinsic Technology Group"
+    # the logo is on the image, so the company name at the end of an SEO title is not printed twice
+    title = ssr_render.og_title(item.get("seo_title") or item.get("title") or "Intrinsic Technology Group")
     label = item.get("category") or item.get("tag") or ("Article" if cname == "blogs" else "Case Study")
     data = await asyncio.to_thread(_render_og, title, label)
     return Response(content=data, media_type="image/png", headers={"Cache-Control": "public, max-age=3600"})

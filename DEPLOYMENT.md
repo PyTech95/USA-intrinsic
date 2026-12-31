@@ -259,3 +259,90 @@ Approved by the client on 20 Dec 2026 (design PDFs sent the same day).
 - **Visual editor:** if saved visual edits target the hero heading of the eight service pages by position, they may now
   land on the new H1 label. After deploy, open those pages with `?edit=1` and check the hero; remove or re-save any
   edit that moved.
+
+## Release notes — Case study: Managed IT Transition for a Multi-Site Organization (29 Dec 2026)
+
+- New page `/case-studies/transitioning-to-managed-it-services`: the client's revised case study ("Final Revised",
+  29 Dec 2026), approved for the Case Studies section with the section "The Outcome" the client sent the same day.
+  It replaces the longer version prepared on 22 Dec ("Managed IT Transition and Client Onboarding"), which was never
+  released. Wording is the client's; the company is named in full, as the client confirmed for the whole site.
+- Content: `backend/scripts/seed_managed_it_transition_case_study.py`. A case study can now carry:
+  - `slug`: its own address. Without it the address comes from the title, as before. With it, the title-based
+    address answers 301 to the slug address.
+  - `sections`: the copy's own headings, with blocks `p` (text may carry links written as `[text](/address)`),
+    `list`, `table` and `exhibit` (a supporting document: picture, description, caption, shown large or as a preview).
+  - `image_alt` (description of the top picture), `about` with several paragraphs, `closing` (last line with its link).
+- Page: `frontend/src/pages/CaseStudy.jsx`. Exhibit 2 is shown at the width of the text, Exhibits 1 and 3 as previews
+  beside their captions. "View full document" (and the picture itself) opens the document in a viewer over the page:
+  whole document, "Actual size" for the full 2400 px, Esc or Close returns to the same place. Without JavaScript the
+  control is a link to the picture. A case study without these fields looks as before.
+- Pictures: `frontend/public/images/cases/managed-it-transition-onboarding.webp` (top picture) and the three exhibits
+  `transition-readiness-dependencies.webp`, `technical-deployment-validation-plan.webp`,
+  `operational-handover-service-readiness.webp` (2400 x 1560, exported without loss from the Word file).
+- Page source: `backend/ssr_render.py` writes the same copy, the exhibits as `<figure>` with their captions as text,
+  the links, and Article data with publication and change dates. A search description written for a case study is used
+  as written (it was cut at 155 characters); one taken from the page text is still fitted.
+- Links to the case study, as its brief asks: "Related case study" on Managed IT Services and on the articles
+  "When Is It Time to Change Your IT Service Provider?", "What to Look for in an IT Services Partner" and
+  "Managed IT vs. Co-Managed IT" (`RELATED_CASE_STUDIES` in `backend/ssr_render.py`,
+  `frontend/src/components/shared/RelatedCaseStudy.jsx`). A link shows only while the case study exists.
+- Also from the 22 Dec work, kept: the breadcrumb of every case study is Home / Resources and Insights / the real
+  title, and link-share images no longer print "| Intrinsic Technology Group" after the title.
+- **One-time database update** (`backend/content_updates.py`, key `case-study-managed-it-transition-v2`, runs once at
+  backend start, logged as `Content update case-study-managed-it-transition-v2 applied (inserted; ...)`): adds the case
+  study at the end of the list, unless one with the same address is there, and stores the type sizes the other case
+  study pages use (six visual-editor settings for this page; the admin can change them in the visual editor). No
+  existing case study is changed. Only a test copy that ran the 22 Dec version loses that version (backed up first).
+- Admin: the case-study form does not show `sections`. Saving other fields there keeps them. To change the section
+  text, change the script and register it under a new update key.
+- Deploy: rebuild the frontend and restart the backend. Pages are rendered from the database on each request, so the
+  page, the sitemap (56 to 57 addresses), llms.txt and the Resources page show it as soon as the backend has started.
+- After deploy: open `/case-studies/transitioning-to-managed-it-services`, open each exhibit, then request indexing
+  in Search Console and send the live address to the client.
+- Unit tests: `cd backend && python -m pytest tests/test_managed_it_transition_case_study.py tests/test_content_updates.py -n 0`.
+
+## Release notes — Scheduled articles, and the six Month 2 articles for January 2027 (30 Dec 2026)
+
+- **Scheduling.** An article can carry a publication time (`publish_at`). An article that is published with a later
+  time is "scheduled": the admin sees it under Blogs with a "Scheduled" label, but it is not on the site, in the
+  sitemap, in llms.txt, in a link-share image or in any page source until that time. At that time it goes public by
+  itself. Nothing has to run then: pages are rendered from the database on each request (`/api/ssr`, cached for 60
+  seconds). Rules in `backend/publishing.py`; every public reading of articles uses them (`/api/content/blogs`,
+  sitemap, llms.txt, `/api/og/blogs/...`, `backend/ssr_render.py`).
+- Admin (Blogs): new field "Publication time". It is edited in the admin's own time zone and the note under it gives
+  New York time as well. Blank = public as soon as the article is published. While the time lies ahead, the date
+  printed on the article follows it. To hold an article back, untick "Publish on the website" or move the time.
+  Also new: "Image description", "Cover picture" (fill the frame, or show the whole picture on white) and "Company
+  block under the article".
+- Article page (`frontend/src/pages/BlogPost.jsx`): the company's description as a block of its own under the article
+  (`company`), a cover illustration shown whole (`image_fit: "contain"`), the cover's own description (`image_alt`),
+  and "Related reading" links to other articles. The page source carries the same, with BlogPosting data
+  (publication time, change time, publisher logo) and the breadcrumb.
+- **Six articles** supplied by the client, approved on 29 Dec 2026 with corrections (see
+  `backend/scripts/seed_month2_articles.py`), each scheduled for 9:00 in New York (14:00 UTC, 7:30 pm in India):
+
+  | Day | Article | Address |
+  | --- | --- | --- |
+  | Tue 5 Jan 2027 | The Operational Impact of Ineffective IT Support | `/blog/operational-impact-of-ineffective-it-support` |
+  | Fri 8 Jan 2027 | What Should Managed IT Services Include? | `/blog/what-should-managed-it-services-include` |
+  | Thu 14 Jan 2027 | HIPAA Compliance for Healthcare Organizations: IT and Cybersecurity Responsibilities | `/blog/hipaa-compliance-healthcare-it-cybersecurity` |
+  | Tue 19 Jan 2027 | How a 24/7 Security Operations Center (SOC) Works | `/blog/how-24-7-security-operations-center-works` |
+  | Fri 22 Jan 2027 | Ransomware Recovery: Is Your Business Prepared? | `/blog/ransomware-recovery-business-preparedness` |
+  | Thu 28 Jan 2027 | Building a Technology Roadmap That Supports Business Growth | `/blog/building-a-technology-roadmap` |
+
+- Covers: `frontend/public/images/articles/*.webp` (the client's artwork, whole).
+- Links that appear with each article, as its brief asks: "Related reading" on Managed IT Services (article 2),
+  Healthcare (3), Managed Detection and Response (4, 5), Cybersecurity (4), Backup and Disaster Recovery (5) and
+  vCIO & vCISO (6), and under articles 1, 2, 3 and 5 to the articles their briefs name. A link shows only while its
+  article is public, so nothing links to an article before its day.
+- **One-time database updates** (`backend/content_updates.py`, keys `article-<slug>-v1`, mode "schedule", run once at
+  backend start, logged as `Content update article-... applied (inserted; scheduled for 2027-01-05T14:00:00Z; page
+  style settings added: 9)`): each article is entered as published with its publication time and the type sizes the
+  other article pages use (visual-editor settings for its page). An article with the same address that is already
+  published is left alone; an unpublished draft of it is backed up and replaced.
+- Deploy: rebuild the frontend and restart the backend, before 5 January. If the release is deployed after one of the
+  days, that article is public at once, dated on its day.
+- After each day: open the article, request indexing in Search Console and Bing, and send the address to the client.
+  The client's own reviews of articles 3 to 6 were with the client on 29 Dec 2026; a wording change goes in through
+  the admin before the article's day.
+- Unit tests: `cd backend && python -m pytest tests/test_scheduled_articles.py tests/test_content_updates.py -n 0`.
